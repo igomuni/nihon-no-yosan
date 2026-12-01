@@ -47,9 +47,9 @@ cp <出力ディレクトリ>/release.json datasets/mof-history-v0/release.json
 
 RS の支出先の CSV（5-1〜5-4）を、個人名の可能性がある名前を伏せて配る、4 つ目のデータセット。規則と限界は `rs-spend.md`。画面は読まない（`build:data` と CI は使わない）。
 
-- **作り方:** `node packages/pipeline/src/migrate/package-rs-spend.ts <RS の CSV のディレクトリ> datasets/terms.json <出力ディレクトリ>`（約 2 分）。`terms.json` で `rssystem.go.jp` と `houjin-bangou.nta.go.jp` が、どちらも本文を読んだ（`page-read`）PDL1.0 でなければ止まる。出力は `manifest.json`・`rs-spend-v0.tar.gz`・`release.json`・`kept-names-without-corp-number.txt`（確認用。tar.gz には入れない）。
-- **置くもの:** 4 ファイルと `manifest.json`（計 5 ファイル、8.3 MB（tar.gz））。サイトの配布物から、見出しとセルの NFKC・前後の空白の除去と、伏せ字をして作る（元号は変えない）。`manifest.json` は `datasets/rs-spend-v0/manifest.json` に置く。
-- **公開:** Releases（タグ `dataset-rs-spend-v0`、2026-11-04）に置いた。`release.json` は `datasets/rs-spend-v0/`。tar.gz の SHA-256 は、リリースに置いたものを正とする。中身を出し直すときは、タグを変える。
+- **作り方:** `node packages/pipeline/src/migrate/package-rs-spend.ts data/download/rs datasets/terms.json <出力ディレクトリ> <タグ> [版（既定 2025,2026）]`（第 1 引数は、`2025/`・`2026/` を持つ親のディレクトリ。約 2.5 分）。`terms.json` で `rssystem.go.jp` と `houjin-bangou.nta.go.jp` が、どちらも本文を読んだ（`page-read`）PDL1.0 でなければ止まる。出力は `manifest.json`・`rs-spend-v0.tar.gz`・`release.json`・`kept-names-without-corp-number.txt`（確認用。tar.gz には入れない）。
+- **置くもの:** 版（2025 年度版・2026 年度版）ごとに 4 ファイルと `manifest.json`（計 9 ファイル、15.7 MB（tar.gz）。tar.gz の中は `2025/`・`2026/`）。サイトの配布物から、見出しとセルの NFKC・前後の空白の除去と、伏せ字をして作る（元号は変えない。伏せる名前は版ごとに別々に決める）。`manifest.json` は `datasets/rs-spend-v0/manifest.json` に置く。
+- **公開:** Releases（タグ `dataset-rs-spend-v0-r3`、2026-12-02。前は `dataset-rs-spend-v0`・`-r2`）に置いた。`release.json` は `datasets/rs-spend-v0/`。tar.gz の SHA-256 は、リリースに置いたものを正とする。中身を出し直すときは、タグを変える。
 
 ## 調達ポータルの落札実績のデータ（`p-portal-v0`）
 

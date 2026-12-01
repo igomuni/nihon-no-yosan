@@ -1,8 +1,8 @@
 {
- "tag": "dataset-rs-spend-v0-r2",
+ "tag": "dataset-rs-spend-v0-r3",
  "asset": "rs-spend-v0.tar.gz",
- "sha256": "19f5d14a636aa39f1852fbe8e049dec6030abcd0100ac94c3be5ee1b94181291",
- "bytes": 8275361,
- "manifestSha256": "c1ec8568acc8993e9fe1e05ee7f9093fec087fa81f75cc94ef6bccf00074860a",
- "files": 5
+ "sha256": "cf8684a430c691936a2c5ea59fb5cd5f00299edbad1e9c561a33b0b06675f544",
+ "bytes": 15691560,
+ "manifestSha256": "4d0cdb1dd327d479204f9d8674023cbc98f7904cecb2082050c82da41666a73a",
+ "files": 9
 }

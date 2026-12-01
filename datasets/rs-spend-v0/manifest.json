@@ -1,72 +1,136 @@
 {
- "schema": "nihon-no-yosan/rs-spend-manifest/v0",
- "note": "行政事業レビュー見える化サイト（RS システム）の CSV（2025 年度版）のうち、支出先の 4 ファイル（5-1〜5-4）を加工した。加工は、(1) 見出しとセルの文字の正規化（NFKC。全角の英数字・かっこ・スペースを半角にする。元号は変えない）と前後の空白の除去、(2) 個人名の可能性がある名前を伏せること。伏せた箇所は「非表示（個人名の可能性あり）」。機械的な規則による加工で、取りこぼしや、伏せすぎがありうる。出典: 行政事業レビュー見える化サイト（https://rssystem.go.jp）を加工して作成。法人番号は、国税庁法人番号公表サイト（国税庁）（https://www.houjin-bangou.nta.go.jp/）を加工して作成。利用条件: https://rssystem.go.jp/terms と https://www.houjin-bangou.nta.go.jp/riyokiyaku/（いずれも PDL1.0 に準拠）。加工したものを、国（府省庁）が作ったように見せない。取得日の記録は無い（docs/guides/rs-link.md）",
+ "schema": "nihon-no-yosan/rs-spend-manifest/v1",
+ "note": "行政事業レビュー見える化サイト（RS システム）の CSV（2025・2026 年度版）のうち、支出先の 4 ファイル（5-1〜5-4）を加工した。いずれも 2026 年 11 月の様式変更（サイトの更新は 2026-11-27）のあとの版。加工は、(1) 見出しとセルの文字の正規化（NFKC。全角の英数字・かっこ・スペースを半角にする。元号は変えない）と前後の空白の除去、(2) 個人名の可能性がある名前を伏せること（版ごとに、別々に決める）。伏せた箇所は「非表示（個人名の可能性あり）」。機械的な規則による加工で、取りこぼしや、伏せすぎがありうる。出典: 行政事業レビュー見える化サイト（https://rssystem.go.jp）を加工して作成。法人番号は、国税庁法人番号公表サイト（国税庁）（https://www.houjin-bangou.nta.go.jp/）を加工して作成。利用条件: https://rssystem.go.jp/terms と https://www.houjin-bangou.nta.go.jp/riyokiyaku/（いずれも PDL1.0 に準拠）。加工したものを、国（府省庁）が作ったように見せない。取得日は datasets/rs-v0/inputs.json",
  "source": {
-  "page": "https://rssystem.go.jp/download-csv/2025",
+  "pages": {
+   "2025": "https://rssystem.go.jp/download-csv/2025",
+   "2026": "https://rssystem.go.jp/download-csv/2026"
+  },
   "terms": [
    "https://rssystem.go.jp/terms",
    "https://www.houjin-bangou.nta.go.jp/riyokiyaku/"
   ]
  },
  "redaction": {
-  "marker": "非表示（個人名の可能性あり）",
-  "maskedDistinctNames": 4404,
-  "freeTextNamesExcludedAsGeneric": 69,
-  "freeTextNamesUsed": 4279,
-  "corpNamesKeptByRule5": 20429,
-  "keptDistinctNamesWithoutCorpNumber": 2193,
-  "keptRowsWithoutCorpNumber": 18431,
-  "stat": {
-   "5-1": {
-    "rows": 193912,
-    "nameMaskedRows": 19861,
-    "addrMasked": 364,
-    "freeCellsChanged": 1822,
-    "freeReplacements": 1836
-   },
-   "5-2": {
-    "rows": 23381,
-    "nameMaskedRows": 0,
-    "addrMasked": 0,
-    "freeCellsChanged": 1217,
-    "freeReplacements": 1219
-   },
-   "5-3": {
-    "rows": 34307,
-    "nameMaskedRows": 1708,
-    "addrMasked": 0,
-    "freeCellsChanged": 278,
-    "freeReplacements": 281
-   },
-   "5-4": {
-    "rows": 9716,
-    "nameMaskedRows": 59,
-    "addrMasked": 1,
-    "freeCellsChanged": 7,
-    "freeReplacements": 7
+  "2025": {
+   "marker": "非表示（個人名の可能性あり）",
+   "maskedDistinctNames": 4405,
+   "freeTextNamesExcludedAsGeneric": 126,
+   "freeTextNamesUsed": 4223,
+   "corpNamesKeptByRule5": 20430,
+   "keptDistinctNamesWithoutCorpNumber": 2193,
+   "keptRowsWithoutCorpNumber": 10000,
+   "stat": {
+    "5-1": {
+     "rows": 100128,
+     "nameMaskedRows": 10474,
+     "addrMasked": 196,
+     "freeCellsChanged": 3440,
+     "freeReplacements": 3453
+    },
+    "5-2": {
+     "rows": 23381,
+     "nameMaskedRows": 0,
+     "addrMasked": 0,
+     "freeCellsChanged": 1060,
+     "freeReplacements": 1062
+    },
+    "5-3": {
+     "rows": 33581,
+     "nameMaskedRows": 1459,
+     "addrMasked": 0,
+     "freeCellsChanged": 196,
+     "freeReplacements": 199
+    },
+    "5-4": {
+     "rows": 9716,
+     "nameMaskedRows": 59,
+     "addrMasked": 1,
+     "freeCellsChanged": 6,
+     "freeReplacements": 6
+    }
+   }
+  },
+  "2026": {
+   "marker": "非表示（個人名の可能性あり）",
+   "maskedDistinctNames": 4614,
+   "freeTextNamesExcludedAsGeneric": 131,
+   "freeTextNamesUsed": 4416,
+   "corpNamesKeptByRule5": 20885,
+   "keptDistinctNamesWithoutCorpNumber": 2229,
+   "keptRowsWithoutCorpNumber": 9680,
+   "stat": {
+    "5-1": {
+     "rows": 102475,
+     "nameMaskedRows": 10887,
+     "addrMasked": 111,
+     "freeCellsChanged": 4090,
+     "freeReplacements": 4108
+    },
+    "5-2": {
+     "rows": 24499,
+     "nameMaskedRows": 0,
+     "addrMasked": 0,
+     "freeCellsChanged": 1178,
+     "freeReplacements": 1180
+    },
+    "5-3": {
+     "rows": 34671,
+     "nameMaskedRows": 1359,
+     "addrMasked": 0,
+     "freeCellsChanged": 243,
+     "freeReplacements": 260
+    },
+    "5-4": {
+     "rows": 9831,
+     "nameMaskedRows": 40,
+     "addrMasked": 7,
+     "freeCellsChanged": 11,
+     "freeReplacements": 11
+    }
    }
   }
  },
  "files": {
-  "5-1_RS_2025_支出先_支出情報.csv": {
-   "sha256": "9847fb609e2844ea323bb530c05fadf5216464a263c49e97fc86b61f4a546409",
-   "bytes": 64837414,
-   "rows": 193912
+  "2025/5-1_RS_2025_支出先_支出情報.csv": {
+   "sha256": "8201f3a192656a30f13ef0351a252f740e637410bec32e6caeddec9829c88420",
+   "bytes": 49953710,
+   "rows": 100128
   },
-  "5-2_RS_2025_支出先_支出ブロックのつながり.csv": {
-   "sha256": "dde3f46363f36643384717eb5dcb781293a2ea59ad34d8bddf2e58a78ae5dfa5",
-   "bytes": 5778193,
+  "2025/5-2_RS_2025_支出先_支出ブロックのつながり.csv": {
+   "sha256": "0c6373dd15acbc3145c38e04ed1b4203c7fdfcef7f4ff3859ab212ead096c230",
+   "bytes": 5774776,
    "rows": 23381
   },
-  "5-3_RS_2025_支出先_費目・使途.csv": {
-   "sha256": "47e4fe6d9a370f3d42a25fab0c5a836ad5fb887293d894ec69a872c39c52974e",
-   "bytes": 12881058,
-   "rows": 34307
+  "2025/5-3_RS_2025_支出先_費目・使途.csv": {
+   "sha256": "3d487e46400bd8a63a372b2179c0d6825950752af8bea9fa76da04ad641715a6",
+   "bytes": 12611913,
+   "rows": 33581
   },
-  "5-4_RS_2025_支出先_国庫債務負担行為等による契約.csv": {
-   "sha256": "93bbb277c5127358fe80d2284aeb4906284fac1e0b064349b108e7f732c1fff6",
-   "bytes": 2867126,
+  "2025/5-4_RS_2025_支出先_国庫債務負担行為等による契約.csv": {
+   "sha256": "e3a2311e220f42be6cdf40fecc129dbfd8bf4454bd622bf11fc4e744c86d9996",
+   "bytes": 2867120,
    "rows": 9716
+  },
+  "2026/5-1_RS_2026_支出先_支出情報.csv": {
+   "sha256": "b627fb5618b4ed0bf1845740e8eddbdee3e2b6df3b7234b77cbc006ad5869205",
+   "bytes": 51634495,
+   "rows": 102475
+  },
+  "2026/5-2_RS_2026_支出先_支出ブロックのつながり.csv": {
+   "sha256": "6cef2862971c1b83d3d405cf08977cfef859ae2f0147a7eac416caf979188f0d",
+   "bytes": 5893196,
+   "rows": 24499
+  },
+  "2026/5-3_RS_2026_支出先_費目・使途.csv": {
+   "sha256": "b5aed32d214862f366fe88f2f77e6d63c76fea8c87de2cb62eb92e08568c5797",
+   "bytes": 13097244,
+   "rows": 34671
+  },
+  "2026/5-4_RS_2026_支出先_国庫債務負担行為等による契約.csv": {
+   "sha256": "ef764a78fe121772ec2a9c5927c826571fe6fdd6f066b5df6ed394dbabf9822a",
+   "bytes": 2965279,
+   "rows": 9831
   }
  }
 }
