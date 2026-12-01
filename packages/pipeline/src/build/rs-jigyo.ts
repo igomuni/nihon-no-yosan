@@ -1,15 +1,36 @@
 /**
  * RS の事業の一覧データ（`lifecycle` の画面の RS タブ）を作る。仕様: docs/guides/rs-tab.md
  *
- * 事業: 1-2（事業概要等）から、予算事業 ID ごとに 1 件。同じ ID の行が複数あるとき（主要経費が複数あると行が分かれる）は、事業名・府省庁・局・庁が同じことを確かめ、主要経費を合わせる（違えば止まる）。
- * 額: 2-1（サマリ）の、会計区分が空の合計の行。同じ事業・年度に合計の行が複数あるときは、値のない行を除き、残りが 1 つか、同じ値でなければ止まる。
- * 項へのつなぎ: `rs-link.ts` で結べた行（`linked`）だけ。結べない事業も、事業の一覧には残る。
+ * 入力は、RS の CSV の版（`RsSource`）の列。古い版から新しい版の順に並べる（2025 年度版、2026 年度版）。同じものが複数の版にあるときは、新しい版を使う。
+ * 事業: 1-2（事業概要等）から、予算事業 ID ごとに 1 件。同じ ID の行が複数あるとき（主要経費が複数あると行が分かれる）は、事業名・府省庁・局・庁が同じことを確かめ、主要経費を合わせる（違えば止まる）。事業名・府省庁・局・庁は、その ID が出てくる最も新しい版のもの。
+ * 額: 2-1（サマリ）の、事業・予算年度ごとの合計の列（「…（一般会計・特別会計合計）」）。同じ事業・年度の合計の列に値のある行が複数あるときは、値が同じでなければ止まる。事業・予算年度ごとに、その行が出てくる最も新しい版のものを使う。
+ *   2026-11-27 以降の版は、翌年度への繰越しの合計の列が無く、0 の値が空欄になる（0 と空欄は区別できない。どちらも null）。
+ *   翌年度への繰越しは、同じ事業の**翌年度の「前年度から繰越し」**で代える（導出。旧の様式の列と、翌年度の前年度からの繰越しは、翌年度の行がある 17,241 件で一致した）。翌年度の行が無ければ null。
+ * 項へのつなぎ: `rs-link.ts` で結べた行（`linked`）だけ。結べない事業も、事業の一覧には残る。事業・予算年度ごとに、2-2 の行がある最も新しい版のもの。
  */
 import type { Rec, RsAmountRow, RsJigyoData, RsLinkEntry } from '@nihon-no-yosan/core';
 import type { RsLinkRow } from './rs-link.ts';
 
-/** 2-1 の合計の行の額の列（`RsAmountRow` の並びと同じ） */
-const AMOUNT_COLS = ['当初予算(合計)', '補正予算(合計)', '前年度からの繰越し(合計)', '予備費等(合計)', '計(歳出予算現額合計)', '執行額(合計)', '翌年度への繰越し(合計)', '翌年度要求額(合計)'] as const;
+/** RS の CSV の 1 つの版から作った入力 */
+export interface RsSource {
+  /** 1-2 の行 */
+  overview: readonly Rec[];
+  /** 2-1 の行 */
+  summary: readonly Rec[];
+  /** 2-2 から作ったつなぎの行（`buildRsLink`） */
+  links: readonly RsLinkRow[];
+}
+
+/** 2-1 の合計の列（`RsAmountRow` の 2〜7・9 番目の並び。翌年度への繰越し（8 番目）は、この版の CSV に列が無いので、翌年度の前年度から繰越し（`CARRY_IN`）から導出する） */
+const AMOUNT_COLS = [
+  '当初予算(一般会計・特別会計合計)',
+  '補正予算(一般会計・特別会計合計)',
+  '前年度から繰越し(一般会計・特別会計合計)',
+  '予備費等(一般会計・特別会計合計)',
+  '計(一般会計・特別会計歳出予算現額合計)',
+  '執行額(一般会計・特別会計合計)',
+  '翌年度要求額(一般会計・特別会計合計)',
+] as const;
 
 /** 円の額。空欄は null。`30000000.0` のような小数点以下が 0 の形は整数に直す。それ以外の小数・文字は止まる */
 function yenOf(s: string | undefined, where: string): number | null {
@@ -20,9 +41,14 @@ function yenOf(s: string | undefined, where: string): number | null {
   return Number(m[1]);
 }
 
-export function buildRsJigyo(overview: readonly Rec[], summary: readonly Rec[], links: readonly RsLinkRow[]): RsJigyoData {
-  // 事業
-  const byId = new Map<string, { name: string; ministry: string; bureau: string; major: string[] }>();
+/** `AMOUNT_COLS` の中の、前年度から繰越しの位置 */
+const CARRY_IN = 2;
+
+interface JigyoInfo { name: string; ministry: string; bureau: string; major: string[] }
+
+/** 1-2 の行を、予算事業 ID ごとの事業にする */
+function jigyoOf(overview: readonly Rec[]): Map<string, JigyoInfo> {
+  const byId = new Map<string, JigyoInfo>();
   for (const r of overview) {
     const id = r['予算事業ID'] ?? '';
     const cur = { name: r['事業名'] ?? '', ministry: r['府省庁'] ?? '', bureau: r['局・庁'] ?? '' };
@@ -33,42 +59,75 @@ export function buildRsJigyo(overview: readonly Rec[], summary: readonly Rec[], 
     const e = byId.get(id)!;
     if (major !== '' && !e.major.includes(major)) e.major.push(major);
   }
+  return byId;
+}
+
+/** 2-1 の行を、`事業 ID|予算年度` ごとの額（`AMOUNT_COLS` の並び）にする */
+function amountsOf(summary: readonly Rec[]): Map<string, (number | null)[]> {
+  const out = new Map<string, (number | null)[]>();
+  if (summary.length === 0) return out;
+  const missing = AMOUNT_COLS.filter(c => !(c in summary[0]!));
+  if (missing.length > 0) throw new Error(`2-1 に合計の列が無い（この版の様式ではない）: ${missing.join('、')}`);
+  const seen = new Set<string>();
+  for (const r of summary) {
+    const id = r['予算事業ID'] ?? '';
+    const y = r['予算年度'] ?? '';
+    const vals = AMOUNT_COLS.map(c => yenOf(r[c], `${id} ${y} ${c}`));
+    const filled = vals.some(v => v !== null);
+    if (y === '') {
+      // 予算年度の空の行は、事業の行だけ（予算が無い）。額があれば、どの年度か分からないので止まる
+      if (filled) throw new Error(`2-1 の予算年度が空の行に額がある: ${id}`);
+      continue;
+    }
+    const k = `${id}|${y}`;
+    seen.add(k);
+    if (!filled) continue;
+    const prev = out.get(k);
+    if (prev && prev.some((x, c) => x !== vals[c])) throw new Error(`同じ事業・年度の合計の行が、違う値で複数ある: ${id} ${y}`);
+    out.set(k, vals);
+  }
+  for (const k of seen) if (!out.has(k)) out.set(k, AMOUNT_COLS.map(() => null));
+  return out;
+}
+
+export function buildRsJigyo(sources: readonly RsSource[]): RsJigyoData {
+  // 事業: 新しい版の値を使う
+  const byId = new Map<string, JigyoInfo>();
+  for (const s of sources) for (const [id, e] of jigyoOf(s.overview)) byId.set(id, e);
   const ids = [...byId.keys()].sort((a, b) => Number(a) - Number(b) || a.localeCompare(b));
   const idx = new Map(ids.map((id, i) => [id, i]));
   const jigyo = ids.map(id => { const e = byId.get(id)!; return [id, e.name, e.ministry, e.bureau, e.major.join('|')] as [string, string, string, string, string]; });
 
-  // 額（合計の行）
-  const rowsOf = new Map<string, Rec[]>();
-  for (const r of summary) {
-    if ((r['会計区分'] ?? '') !== '') continue;
-    const k = `${r['予算事業ID']}|${r['予算年度']}`;
-    (rowsOf.get(k) ?? rowsOf.set(k, []).get(k)!).push(r);
-  }
+  // 額: 事業・年度ごとに新しい版の値を使う
+  const vals = new Map<string, (number | null)[]>();
+  for (const s of sources) for (const [k, v] of amountsOf(s.summary)) vals.set(k, v);
   const amounts: RsAmountRow[] = [];
-  for (const [k, rs] of rowsOf) {
+  for (const [k, v] of vals) {
     const [id, y] = k.split('|') as [string, string];
     const i = idx.get(id);
     if (i === undefined) throw new Error(`2-1 の事業が 1-2 に無い: ${id}`);
-    const vals = rs.map(r => AMOUNT_COLS.map(c => yenOf(r[c], `${id} ${y} ${c}`)));
-    const filled = vals.filter(v => v.some(x => x !== null));
-    const pick = filled.length === 0 ? vals[0]! : filled[0]!;
-    if (filled.some(v => v.some((x, c) => x !== pick[c]))) throw new Error(`同じ事業・年度の合計の行が、違う値で複数ある: ${id} ${y}`);
-    amounts.push([i, Number(y), ...pick] as RsAmountRow);
+    // 翌年度への繰越し: 翌年度の行の前年度から繰越し（翌年度の行が無い、または空欄なら null）
+    const carryOut = vals.get(`${id}|${Number(y) + 1}`)?.[CARRY_IN] ?? null;
+    amounts.push([i, Number(y), v[0]!, v[1]!, v[2]!, v[3]!, v[4]!, v[5]!, carryOut, v[6]!] as RsAmountRow);
   }
   amounts.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
   const years = [...new Set(amounts.map(a => a[1]))].sort((a, b) => a - b);
 
-  // 項へのつなぎ
+  // 項へのつなぎ: 事業・年度ごとに、2-2 の行がある最も新しい版の行
+  const newest = new Map<string, number>();
+  sources.forEach((s, n) => { for (const l of s.links) newest.set(`${l.id}|${l.year}`, n); });
   const kous: string[] = [];
   const kouIdx = new Map<string, number>();
   const entries: RsLinkEntry[] = [];
-  for (const l of links) {
-    if (l.status !== 'linked') continue;
-    const i = idx.get(l.id);
-    if (i === undefined) throw new Error(`2-2 の事業が 1-2 に無い: ${l.id}`);
-    let k = kouIdx.get(l.kouId);
-    if (k === undefined) { k = kous.length; kous.push(l.kouId); kouIdx.set(l.kouId, k); }
-    entries.push([i, l.year, k, l.moku, l.kind, l.yen]);
-  }
+  sources.forEach((s, n) => {
+    for (const l of s.links) {
+      if (l.status !== 'linked' || newest.get(`${l.id}|${l.year}`) !== n) continue;
+      const i = idx.get(l.id);
+      if (i === undefined) throw new Error(`2-2 の事業が 1-2 に無い: ${l.id}`);
+      let k = kouIdx.get(l.kouId);
+      if (k === undefined) { k = kous.length; kous.push(l.kouId); kouIdx.set(l.kouId, k); }
+      entries.push([i, l.year, k, l.moku, l.kind, l.yen]);
+    }
+  });
   return { years, kous, jigyo, amounts, links: entries };
 }

@@ -1,7 +1,7 @@
 /**
  * 画面（apps/web）が読む JSON を、基準データからまとめて作る。
  *
- * 使い方: node packages/pipeline/src/build/web-data-cli.ts <基準データのディレクトリ> <出力ディレクトリ> [terms.json] [過去年度のデータセットのディレクトリ] [RS の CSV のディレクトリ] [落札実績のデータセットのディレクトリ]
+ * 使い方: node packages/pipeline/src/build/web-data-cli.ts <基準データのディレクトリ> <出力ディレクトリ> [terms.json] [過去年度のデータセットのディレクトリ] [RS の CSV のディレクトリ（複数は `,` でつなぐ。古い版から新しい版の順）] [落札実績のデータセットのディレクトリ]
  * 基準データのディレクトリ直下の `manifest.json`（公開分の manifest でよい）と `terms.json` から、「出典と利用条件」の `about.json` も作る。
  * 出力:
  *   trend/{kou,jikou,detail}.json.gz   概算要求の年度推移（`docs/guides/trend.md`、`jikou-youkyu.md`、`trend-detail.md`）
@@ -39,7 +39,10 @@ if (!dataset || !outDir) throw new Error('usage: web-data-cli.ts <dataset> <outD
 const historyDir = historyArg && fs.existsSync(historyArg) ? historyArg : undefined;
 
 // RS の CSV（`docs/guides/rs-tab.md`）は、ディレクトリがあるときだけ使う（無ければ RS のタブを出さない）
-const rsDir = rsArg && fs.existsSync(rsArg) ? rsArg : undefined;
+// 複数の版（2025 年度版、2026 年度版）は、`,` でつなぎ、古い版から新しい版の順に書く。一部だけ無いときは止まる（黙って版を落とさない）
+const rsDirs = (rsArg ?? '').split(',').filter(d => d !== '');
+const rsDirsFound = rsDirs.filter(d => fs.existsSync(d));
+if (rsDirsFound.length > 0 && rsDirsFound.length < rsDirs.length) throw new Error(`RS の CSV のディレクトリが一部無い: ${rsDirs.filter(d => !fs.existsSync(d)).join(', ')}`);
 
 // 調達ポータルの落札実績（`docs/guides/procurement.md`）は、データセット（CSV と manifest）のディレクトリがあるときだけ使う（無ければ「調達を観る」のデータを作らない）
 const procurementDir = procurementArg && fs.existsSync(procurementArg) ? procurementArg : undefined;
@@ -90,17 +93,20 @@ const lifecycleMoku = buildLifecycleMoku({
 });
 
 // RS の事業の一覧。項・目へのつなぎ（`rs-link.ts`）は、結べない行も残し、結べた行だけを一覧のデータに入れる
-let rsLinkStats: ReturnType<typeof buildRsLink>['stats'] | null = null;
-const rsBuilt = rsDir ? (() => {
-  const csv = (re: RegExp): Rec[] => {
-    const f = fs.readdirSync(rsDir).find(x => re.test(x));
-    if (!f) throw new Error(`RS の CSV が無い: ${re} (${rsDir})`);
-    return readRsCsv(fs.readFileSync(path.join(rsDir, f), 'utf8'));
-  };
+const rsLinkStats: ReturnType<typeof buildRsLink>['stats'][] = [];
+const rsBuilt = rsDirsFound.length > 0 ? (() => {
   const mokuKeys = new Set(lifecycleMoku.data.nodes.map(n => `${lifecycleMoku.data.kous[n[0]]}|${nameKey(n[2])}`));
-  const link = buildRsLink(csv(/^2-2_.*予算・執行_予算種別・歳出予算項目\.csv$/), lifecycle.kous, (kouId, key) => mokuKeys.has(`${kouId}|${key}`));
-  rsLinkStats = link.stats;
-  return buildRsJigyo(csv(/^1-2_.*基本情報_事業概要等\.csv$/), csv(/^2-1_.*予算・執行_サマリ\.csv$/), link.rows);
+  const sources = rsDirsFound.map(rsDir => {
+    const csv = (re: RegExp): Rec[] => {
+      const f = fs.readdirSync(rsDir).find(x => re.test(x));
+      if (!f) throw new Error(`RS の CSV が無い: ${re} (${rsDir})`);
+      return readRsCsv(fs.readFileSync(path.join(rsDir, f), 'utf8'));
+    };
+    const link = buildRsLink(csv(/^2-2_.*予算・執行_予算種別・歳出予算項目\.csv$/), lifecycle.kous, (kouId, key) => mokuKeys.has(`${kouId}|${key}`));
+    rsLinkStats.push(link.stats);
+    return { overview: csv(/^1-2_.*基本情報_事業概要等\.csv$/), summary: csv(/^2-1_.*予算・執行_サマリ\.csv$/), links: link.rows };
+  });
+  return buildRsJigyo(sources);
 })() : null;
 
 // 調達ポータルの落札実績。コード表（仕様書の PDF から `procurement-codes-cli.ts` で作ったもの）と、取り込みの記録（`manifest.json`）と、全ファイルを照合して作る

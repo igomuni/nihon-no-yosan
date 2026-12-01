@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { RS_AMOUNTS, RS_SPENT_UNFILLED_NOTE, formatSen, rsAmountShown, type LifecycleKou, type RsIndex } from '@nihon-no-yosan/core';
+import { RS_AMOUNTS, RS_CARRY_OUT_NOTE, RS_SPENT_UNFILLED_NOTE, formatSen, rsAmountShown, type LifecycleKou, type RsIndex } from '@nihon-no-yosan/core';
 import { useYearKeys } from '../components/useListKeys.ts';
 import { TrendChart, type TrendPoint } from './charts.tsx';
 import { kouTitle, num, td, th } from './shared.ts';
@@ -60,7 +60,7 @@ export function RsDetail({ rs, loading, failed, id, year, kouOf, onYear, onOpenK
             <thead>
               <tr className="text-left">
                 <th className={th}>年度</th>
-                {RS_AMOUNTS.map(m => <th key={m.key} className={`${th} whitespace-nowrap text-right`}>{m.label}</th>)}
+                {RS_AMOUNTS.map(m => <th key={m.key} title={m.key === 'carryOut' ? RS_CARRY_OUT_NOTE : undefined} className={`${th} whitespace-nowrap text-right`}>{m.label}</th>)}
               </tr>
             </thead>
             <tbody>

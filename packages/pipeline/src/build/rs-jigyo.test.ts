@@ -1,42 +1,96 @@
 import { describe, expect, it } from 'vitest';
-import { buildRsJigyo } from './rs-jigyo.ts';
+import { buildRsJigyo, type RsSource } from './rs-jigyo.ts';
 import type { RsLinkRow } from './rs-link.ts';
 
 const ov = (o: Record<string, string>): Record<string, string> => ({ 予算事業ID: '1', 事業名: '研修事業', 府省庁: '内閣官房', '局・庁': '室', 主要経費: '', ...o });
-const sm = (o: Record<string, string>): Record<string, string> => ({ 予算事業ID: '1', 予算年度: '2025', 会計区分: '', '当初予算(合計)': '100', '補正予算(合計)': '', '前年度からの繰越し(合計)': '5', '予備費等(合計)': '0', '計(歳出予算現額合計)': '105', '執行額(合計)': '90', '翌年度への繰越し(合計)': '15', '翌年度要求額(合計)': '120.0', ...o });
+// 2-1 の様式（2026-11-27 以降）: 合計の列に値があるのは、事業・年度の最初の行（会計区分は一般会計または特別会計）。0 は空欄
+const sm = (o: Record<string, string>): Record<string, string> => ({
+  予算事業ID: '1', 予算年度: '2025', 会計区分: '一般会計',
+  '当初予算(一般会計・特別会計合計)': '100', '補正予算(一般会計・特別会計合計)': '', '前年度から繰越し(一般会計・特別会計合計)': '5', '予備費等(一般会計・特別会計合計)': '',
+  '計(一般会計・特別会計歳出予算現額合計)': '105', '執行額(一般会計・特別会計合計)': '90', '翌年度要求額(一般会計・特別会計合計)': '120.0', ...o,
+});
+const BLANK = { '当初予算(一般会計・特別会計合計)': '', '前年度から繰越し(一般会計・特別会計合計)': '', '計(一般会計・特別会計歳出予算現額合計)': '', '執行額(一般会計・特別会計合計)': '', '翌年度要求額(一般会計・特別会計合計)': '' };
 const lk = (o: Partial<RsLinkRow>): RsLinkRow => ({ id: '1', year: 2025, kind: '当初予算', status: 'linked', kouId: '2025:general:A', moku: '庁費', mokuHit: true, yen: 60, ...o });
+const src = (o: Partial<RsSource>): RsSource => ({ overview: [ov({})], summary: [], links: [], ...o });
 
 describe('buildRsJigyo', () => {
   it('makes one 事業 per ID, and merges the 主要経費 of the rows that are split by it', () => {
-    const d = buildRsJigyo([ov({ 主要経費: '一般歳出' }), ov({ 主要経費: 'その他' }), ov({ 予算事業ID: '10', 事業名: '調査事業' }), ov({ 予算事業ID: '2', 事業名: '別の事業' })], [], []);
+    const d = buildRsJigyo([src({ overview: [ov({ 主要経費: '一般歳出' }), ov({ 主要経費: 'その他' }), ov({ 予算事業ID: '10', 事業名: '調査事業' }), ov({ 予算事業ID: '2', 事業名: '別の事業' })] })]);
     expect(d.jigyo).toEqual([['1', '研修事業', '内閣官房', '室', '一般歳出|その他'], ['2', '別の事業', '内閣官房', '室', ''], ['10', '調査事業', '内閣官房', '室', '']]);
   });
 
   it('stops when the rows of one ID differ in the 事業名', () => {
-    expect(() => buildRsJigyo([ov({}), ov({ 事業名: '違う名前' })], [], [])).toThrow('事業名');
+    expect(() => buildRsJigyo([src({ overview: [ov({}), ov({ 事業名: '違う名前' })] })])).toThrow('事業名');
   });
 
-  it('reads the 合計 row of the 2-1 as 円 (a value like 120.0 is 120), keeping a blank as null; the rows by 会計区分 are not used', () => {
-    const d = buildRsJigyo([ov({})], [sm({}), sm({ 会計区分: '一般会計', '当初予算(合計)': '999' })], []);
-    expect(d.amounts).toEqual([[0, 2025, 100, null, 5, 0, 105, 90, 15, 120]]);
+  it('reads the 合計 columns of the 2-1 as 円 (120.0 is 120), keeping a blank as null; 翌年度への繰越し is null when there is no next-year row', () => {
+    const d = buildRsJigyo([src({ summary: [sm({}), sm({ 会計区分: '特別会計', 予算年度: '2025' })] })]);
+    expect(d.amounts).toEqual([[0, 2025, 100, null, 5, null, 105, 90, null, 120]]);
     expect(d.years).toEqual([2025]);
   });
 
-  it('drops the blank 合計 row when another row has values, and stops when two rows with values differ', () => {
-    const blank = sm({ '当初予算(合計)': '', '前年度からの繰越し(合計)': '', '予備費等(合計)': '', '計(歳出予算現額合計)': '', '執行額(合計)': '', '翌年度への繰越し(合計)': '', '翌年度要求額(合計)': '' });
-    expect(buildRsJigyo([ov({})], [blank, sm({})], []).amounts).toHaveLength(1);
-    expect(buildRsJigyo([ov({})], [blank], []).amounts[0]!.slice(2)).toEqual(Array(8).fill(null));
-    expect(() => buildRsJigyo([ov({})], [sm({}), sm({ '執行額(合計)': '91' })], [])).toThrow('違う値');
+  it('derives 翌年度への繰越し from the 前年度から繰越し of the next year, and keeps null when the next year has none or a blank', () => {
+    const d = buildRsJigyo([src({ summary: [
+      sm({ 予算年度: '2024', '前年度から繰越し(一般会計・特別会計合計)': '3' }),
+      sm({ 予算年度: '2025', '前年度から繰越し(一般会計・特別会計合計)': '40' }),
+      sm({ 予算年度: '2026', '前年度から繰越し(一般会計・特別会計合計)': '' }),
+    ] })]);
+    expect(d.amounts.map(a => [a[1], a[8]])).toEqual([[2024, 40], [2025, null], [2026, null]]);
   });
 
-  it('stops on a value that is not an integer, and on a 事業 that is not in the 1-2', () => {
-    expect(() => buildRsJigyo([ov({})], [sm({ '当初予算(合計)': '12.5' })], [])).toThrow('整数でない');
-    expect(() => buildRsJigyo([ov({})], [sm({ 予算事業ID: '9' })], [])).toThrow('1-2 に無い');
+  it('derives 翌年度への繰越し across editions, using the next-year row of the newest edition that has it', () => {
+    const d = buildRsJigyo([
+      src({ summary: [sm({ 予算年度: '2024' }), sm({ 予算年度: '2025', '前年度から繰越し(一般会計・特別会計合計)': '40' })] }),
+      src({ summary: [sm({ 予算年度: '2025', '前年度から繰越し(一般会計・特別会計合計)': '45' }), sm({ 予算年度: '2026', '前年度から繰越し(一般会計・特別会計合計)': '9' })] }),
+    ]);
+    expect(d.amounts.map(a => [a[1], a[8]])).toEqual([[2024, 45], [2025, 9], [2026, null]]);
+  });
+
+  it('accepts several rows of one 事業・年度 that carry the same 合計, and stops when they differ', () => {
+    expect(buildRsJigyo([src({ summary: [sm({}), sm({ 会計区分: '特別会計' })] })]).amounts).toHaveLength(1);
+    expect(() => buildRsJigyo([src({ summary: [sm({}), sm({ 会計区分: '特別会計', '執行額(一般会計・特別会計合計)': '91' })] })])).toThrow('違う値');
+  });
+
+  it('keeps a 事業・年度 whose 合計 is all blank (as nulls), and skips a row without 予算年度', () => {
+    const d = buildRsJigyo([src({ summary: [sm({ ...BLANK }), sm({ 予算年度: '', 会計区分: '', ...BLANK })] })]);
+    expect(d.amounts).toEqual([[0, 2025, null, null, null, null, null, null, null, null]]);
+    expect(() => buildRsJigyo([src({ summary: [sm({ 予算年度: '' })] })])).toThrow('予算年度が空');
+  });
+
+  it('stops on a value that is not an integer, on a 事業 that is not in the 1-2, and on a 2-1 in another layout', () => {
+    expect(() => buildRsJigyo([src({ summary: [sm({ '当初予算(一般会計・特別会計合計)': '12.5' })] })])).toThrow('整数でない');
+    expect(() => buildRsJigyo([src({ summary: [sm({ 予算事業ID: '9' })] })])).toThrow('1-2 に無い');
+    expect(() => buildRsJigyo([src({ summary: [{ 予算事業ID: '1', 予算年度: '2025', 会計区分: '', '当初予算(合計)': '100' }] })])).toThrow('合計の列が無い');
   });
 
   it('keeps only the linked rows, pointing at the 項 by an index', () => {
-    const d = buildRsJigyo([ov({})], [], [lk({}), lk({ moku: '旅費', kouId: '2025:general:B', yen: null }), lk({ status: 'noKou', kouId: '' }), lk({ status: 'ambiguous', kouId: '' })]);
+    const d = buildRsJigyo([src({ links: [lk({}), lk({ moku: '旅費', kouId: '2025:general:B', yen: null }), lk({ status: 'noKou', kouId: '' }), lk({ status: 'ambiguous', kouId: '' })] })]);
     expect(d.kous).toEqual(['2025:general:A', '2025:general:B']);
     expect(d.links).toEqual([[0, 2025, 0, '庁費', '当初予算', 60], [0, 2025, 1, '旅費', '当初予算', null]]);
+  });
+
+  describe('with several editions (old to new)', () => {
+    it('takes the 事業名 and 局・庁 of the newest edition, and keeps a 事業 that only the old edition has', () => {
+      const d = buildRsJigyo([src({ overview: [ov({ '局・庁': '旧局' }), ov({ 予算事業ID: '2', 事業名: '終わった事業' })] }), src({ overview: [ov({ '局・庁': '新局' })] })]);
+      expect(d.jigyo).toEqual([['1', '研修事業', '内閣官房', '新局', ''], ['2', '終わった事業', '内閣官房', '室', '']]);
+    });
+
+    it('takes the amounts of each 事業・年度 from the newest edition that has the row, keeping the years only the old edition has', () => {
+      const d = buildRsJigyo([
+        src({ summary: [sm({ 予算年度: '2021' }), sm({ 予算年度: '2025', '執行額(一般会計・特別会計合計)': '' })] }),
+        src({ summary: [sm({ 予算年度: '2025' }), sm({ 予算年度: '2026', '当初予算(一般会計・特別会計合計)': '7' })] }),
+      ]);
+      expect(d.amounts.map(a => [a[1], a[2], a[7]])).toEqual([[2021, 100, 90], [2025, 100, 90], [2026, 7, 90]]);
+      expect(d.years).toEqual([2021, 2025, 2026]);
+    });
+
+    it('takes the links of each 事業・年度 from the newest edition that has a 2-2 row for it, even when that row is not linked', () => {
+      const d = buildRsJigyo([
+        src({ links: [lk({ year: 2024 }), lk({ year: 2025, moku: '旧' })] }),
+        src({ links: [lk({ year: 2025, status: 'noKou', kouId: '' }), lk({ year: 2026, moku: '新', kouId: '2026:general:A' })] }),
+      ]);
+      expect(d.links.map(l => [l[1], l[3]])).toEqual([[2024, '庁費'], [2026, '新']]);
+      expect(d.kous).toEqual(['2025:general:A', '2026:general:A']);
+    });
   });
 });
