@@ -1,22 +1,37 @@
 {
- "schema": "nihon-no-yosan/rs-manifest/v0",
- "note": "行政事業レビュー見える化サイト（RS システム）の CSV（2025 年度版）のうち、画面のデータ作りに使う 3 ファイルを、手を加えずに入れた（サイトの配布物の ZIP を展開した CSV。2026-11-04 にサイトの現行の ZIP と SHA-256 が一致することを確かめた。datasets/rs-v0/inputs.json）。見出しが全角のかっこ・スラッシュ・ハイフンで、5-1 などの数のセルの後ろに空白があるため、読む側が見出しを NFKC にし、セルの前後の空白を除く。出典: 行政事業レビュー見える化サイト（https://rssystem.go.jp）。利用条件: https://rssystem.go.jp/terms（PDL1.0 に準拠）。サイトのページに「データは 2026 年 1 月 19 日時点」とある",
+ "schema": "nihon-no-yosan/rs-manifest/v1",
+ "note": "行政事業レビュー見える化サイト（RS システム）の CSV（2025・2026 年度版）のうち、画面のデータ作りに使う 3 ファイルずつを、手を加えずに入れた（サイトの配布物の ZIP を展開した CSV。ZIP と CSV の SHA-256 は datasets/rs-v0/inputs.json）。いずれも、2026 年 11 月の様式変更（サイトの更新は 2026-11-27）のあとの版。見出しが全角のかっこ・スラッシュ・ハイフンで、数のセルの後ろに空白があるものがあるため、読む側が見出しを NFKC にし、セルの前後の空白を除く。出典: 行政事業レビュー見える化サイト（https://rssystem.go.jp）。利用条件: https://rssystem.go.jp/terms（PDL1.0 に準拠）。サイトのページに、2025 年度版は「データは 2026 年 1 月 19 日時点」、2026 年度版は「データは 2026 年 10 月 24 日時点」とある",
  "source": {
-  "page": "https://rssystem.go.jp/download-csv/2025",
+  "pages": {
+   "2025": "https://rssystem.go.jp/download-csv/2025",
+   "2026": "https://rssystem.go.jp/download-csv/2026"
+  },
   "terms": "https://rssystem.go.jp/terms"
  },
  "files": {
-  "1-2_RS_2025_基本情報_事業概要等.csv": {
+  "2025/1-2_RS_2025_基本情報_事業概要等.csv": {
    "sha256": "663bd4c6ab389f9234dae118a6976067dfe96f76dfb72526fbd3b8a5b5709b8b",
    "bytes": 13596708
   },
-  "2-1_RS_2025_予算・執行_サマリ.csv": {
-   "sha256": "0be8ff30f6ecf51c21544e0f0d9b544ffca8a3dd5ee4bb84749fdd06fd76f646",
-   "bytes": 15360334
+  "2025/2-1_RS_2025_予算・執行_サマリ.csv": {
+   "sha256": "17f6ddfe2aa8fb5e64e457fcb1b24c168719730562a56e2df172014800a78853",
+   "bytes": 10162267
   },
-  "2-2_RS_2025_予算・執行_予算種別・歳出予算項目.csv": {
+  "2025/2-2_RS_2025_予算・執行_予算種別・歳出予算項目.csv": {
    "sha256": "4d63365a4ce66f6c0c5d23263a97e34b04bf2e14787a83bc8473292ac58ed6eb",
    "bytes": 21617075
+  },
+  "2026/1-2_RS_2026_基本情報_事業概要等.csv": {
+   "sha256": "057c82014e8a9effffb956f9e75111728d55c9a2617043e313be19a505e3acc5",
+   "bytes": 13748564
+  },
+  "2026/2-1_RS_2026_予算・執行_サマリ.csv": {
+   "sha256": "76c816197dbc208117a196cebbb201a79ae8e95c93bc013cafa857114a433a43",
+   "bytes": 11929987
+  },
+  "2026/2-2_RS_2026_予算・執行_予算種別・歳出予算項目.csv": {
+   "sha256": "29b9928ccdbcab9a53b700162a46ffd901e81d19bc23097381b1f507cb8de80e",
+   "bytes": 25690739
   }
  }
 }

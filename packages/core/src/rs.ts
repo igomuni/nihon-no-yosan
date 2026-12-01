@@ -49,6 +49,9 @@ export interface RsIndex {
 /** 執行額が全事業で 0 の年度の、画面の説明（ツールチップ） */
 export const RS_SPENT_UNFILLED_NOTE = 'RS の CSV では、この年度の執行額が、値のある全事業で 0。まだ入っていない値なのか、実際に 0 なのかは、CSV から区別できないので、値なしとして扱う';
 
+/** 翌年度繰越の、画面の説明（ツールチップ）。RS の CSV に列が無いので、翌年度の「前年度から繰越し」で代えている */
+export const RS_CARRY_OUT_NOTE = 'RS の CSV に列が無いため、同じ事業の翌年度の「前年度から繰越し」で代えた導出値（最後の年度は値なし）';
+
 export function rsIndex(data: RsJigyoData): RsIndex {
   const amountsOf = new Map<number, RsAmountRow[]>();
   for (const a of data.amounts) (amountsOf.get(a[0]) ?? amountsOf.set(a[0], []).get(a[0])!).push(a);

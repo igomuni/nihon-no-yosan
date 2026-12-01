@@ -37,9 +37,9 @@ cp <出力ディレクトリ>/release.json datasets/mof-history-v0/release.json
 
 画面の「RS」タブ（`rs-tab.md`）のデータは、行政事業レビュー見える化サイトの CSV から作る。基準データ・過去年度とは別の、3 つ目のデータセットとして、GitHub Releases（タグ `dataset-rs-v0`）に置く。
 
-- **入れるもの:** 画面のデータ作りに使う 3 ファイル（`1-2` 事業概要等、`2-1` 予算・執行サマリ、`2-2` 予算種別・歳出予算項目）を、**手を加えずに**（サイトの配布物の ZIP を展開した CSV。`datasets/rs-v0/inputs.json` に、サイトの ZIP との照合を記録）、と `manifest.json`。見出しの NFKC とセルの前後の空白の除去は、読む側（`readRsCsv`）が行う。計 4 ファイル、6.5 MB（tar.gz。展開すると 約 50 MB）。ほかの 12 ファイル（支出先・効果発現経路など）は入れない。
-- **作り方:** `node packages/pipeline/src/migrate/package-rs.ts <RS の CSV のディレクトリ> datasets/terms.json <出力ディレクトリ>`。`terms.json` で `rssystem.go.jp` が、本文を読んだ（`page-read`）PDL1.0 でなければ止まる。出力は `manifest.json`・`rs-v0.tar.gz`・`release.json`。`gh release create dataset-rs-v0 <出力ディレクトリ>/rs-v0.tar.gz ...` で置き、`manifest.json` と `release.json` を `datasets/rs-v0/` に置く。tar.gz の SHA-256 は、リリースに置いたものを正とする。
-- **CI:** `pages.yml` が、タグから tar.gz をダウンロードし、SHA-256 を `release.json` と照合し、`data/download/rs/2025/` に展開して、`verify.ts` で manifest と全件照合してから、`npm run build:data`（RS のディレクトリがあれば `rs/jigyo.json.gz` を作り、`about.json` に `rs` を出す）に渡す。展開した 3 ファイルから作ったデータは、手元の CSV から作ったものと同じだった（`rs/jigyo.json.gz` の SHA-256 が一致。2026-10-28）。
+- **入れるもの:** 版（2025 年度版・2026 年度版）ごとに、画面のデータ作りに使う 3 ファイル（`1-2` 事業概要等、`2-1` 予算・執行サマリ、`2-2` 予算種別・歳出予算項目）を、**手を加えずに**（サイトの配布物の ZIP を展開した CSV。`datasets/rs-v0/inputs.json` に、ZIP と CSV の SHA-256 を記録）、と `manifest.json`。tar.gz の中は `2025/`・`2026/`。見出しの NFKC とセルの前後の空白の除去は、読む側（`readRsCsv`）が行う。計 7 ファイル、13 MB（tar.gz）。ほかの 12 ファイル（支出先・効果発現経路など）は入れない。
+- **作り方:** `node packages/pipeline/src/migrate/package-rs.ts data/download/rs datasets/terms.json <出力ディレクトリ> <タグ> [版（既定 2025,2026）]`（第 1 引数は、`2025/`・`2026/` を持つ親のディレクトリ）。`terms.json` で `rssystem.go.jp` が、本文を読んだ（`page-read`）PDL1.0 でなければ止まる。出力は `manifest.json`・`rs-v0.tar.gz`・`release.json`。`gh release create <タグ> <出力ディレクトリ>/rs-v0.tar.gz ...` で置き、`manifest.json` と `release.json` を `datasets/rs-v0/` に置く。tar.gz の SHA-256 は、リリースに置いたものを正とする。現行の Release は `dataset-rs-v0-r3`（2026-12-02）。
+- **CI:** `pages.yml` が、タグから tar.gz をダウンロードし、SHA-256 を `release.json` と照合し、`data/download/rs/` に展開して、`verify.ts` で manifest と全件照合してから、`npm run build:data`（RS のディレクトリがあれば `rs/jigyo.json.gz` を作り、`about.json` に `rs` を出す）に渡す。展開した 3 ファイルから作ったデータは、手元の CSV から作ったものと同じだった（`rs/jigyo.json.gz` の SHA-256 が一致。2026-10-28）。 2026-12-02 に、展開した tar.gz から作った `rs/jigyo.json.gz` が、手元の CSV から作ったものとバイト列まで一致することを確かめた（r3）。
 - **中身を足して出し直すときは、タグを変える**（過去年度と同じ。同じタグの差し替えは、`main` の CI が SHA-256 の不一致で失敗する）。**順序:** Releases に置いてから、`release.json` をコミットした変更を `main` に入れる。
 - **出典:** 出典は「行政事業レビュー見える化サイト（https://rssystem.go.jp）」。RS のタブの出典の表示と、「出典と利用条件」の RS の節は、`about.json` の `rs` から出す。
 
@@ -57,7 +57,7 @@ RS の支出先の CSV（5-1〜5-4）を、個人名の可能性がある名前�
 
 - **入れるもの:** 取り込んだ zip を展開した CSV（年度ごと 14 個。手を加えない）と `manifest.json`。計 15 ファイル、16.4 MB（tar.gz。展開すると 約 55 MB）。zip そのものと、仕様書の PDF は入れない。
 - **作り方:** `node packages/pipeline/src/migrate/package-procurement.ts <取り込みのディレクトリ> datasets/terms.json <出力ディレクトリ>`。`terms.json` で `p-portal.go.jp` が、本文を読んだ（`page-read`）`gov-terms-2.0` でなければ止まる。出力は `manifest.json`・`p-portal-v0.tar.gz`・`release.json`。`gh release create dataset-p-portal-v0 <出力ディレクトリ>/p-portal-v0.tar.gz ...` で置き、`manifest.json` と `release.json` を `datasets/p-portal-v0/` に置く。tar.gz の SHA-256 は、リリースに置いたものを正とする（置いたものを取り直して、`release.json` と一致することを確かめた）。
-- **CI:** `pages.yml` が、タグから tar.gz をダウンロードし、SHA-256 を `release.json` と照合し、`data/dataset/p-portal-v0/` に展開して、`verify.ts` で manifest と全件照合してから、`npm run build:data`（ディレクトリがあれば `procurement/*.json.gz` を作り、`about.json` に `procurement` を出す）に渡す。
+- **CI:** `pages.yml` が、タグから tar.gz をダウンロードし、SHA-256 を `release.json` と照合し、`data/dataset/p-portal-v0/` に展開して、`verify.ts` で manifest と全件照合してから、`npm run build:data`（ディレクトリがあれば `procurement/*.json.gz` を作り、`about.json` に `procurement` を出す）に渡す。 2026-12-02 に、展開した tar.gz から作った `rs/jigyo.json.gz` が、手元の CSV から作ったものとバイト列まで一致することを確かめた（r3）。
 - **中身を足して出し直すときは、タグを変える**（同じタグの差し替えは、`main` の CI が SHA-256 の不一致で失敗する）。**順序:** Releases に置いてから、`release.json` をコミットした変更を `main` に入れる。
 - **出典:** 「出典：調達ポータル（https://www.p-portal.go.jp/）」。画面の下の出典の表示と、「出典と利用条件」の調達ポータルの節は、`about.json` の `procurement` から出す。
 

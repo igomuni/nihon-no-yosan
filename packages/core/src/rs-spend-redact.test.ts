@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { normalizeRsText } from './csv.ts';
-import { hasNoCorpNumber, redactSpend, REDACT_MARK, type SpendKey } from './rs-spend-redact.ts';
+import { assertSpendColumns, hasNoCorpNumber, redactSpend, REDACT_MARK, type SpendKey } from './rs-spend-redact.ts';
 import type { Rec } from './csv.ts';
 
 const empty = (): Record<SpendKey, Rec[]> => ({ '5-1': [], '5-2': [], '5-3': [], '5-4': [] });
@@ -75,5 +75,19 @@ describe('redactSpend on full-width (September) input', () => {
     expect(redactSpend(norm).tables['5-1'].map(r => r['支出先名'])).toEqual(['AAIC Partners Africa Limited', REDACT_MARK]);
     // 正規化しないと、全角の英字は規則（英語の組織語）に当たらず、伏せすぎになる
     expect(redactSpend(raw).tables['5-1'][0]!['支出先名']).toBe(REDACT_MARK);
+  });
+});
+
+describe('assertSpendColumns', () => {
+  const h51 = ['支出先名', '法人番号', '所在地', '支出先ブロック名', '事業を行う上での役割', '契約概要', '具体的な契約方式等', 'その他の契約', '一者応札・一者応募又は競争性のない随意契約となった理由及び改善策(支出額10億円以上)', 'その他支出先'];
+  it('passes when every column to redact exists, and stops when one is renamed', () => {
+    expect(() => assertSpendColumns('5-1', h51)).not.toThrow();
+    expect(() => assertSpendColumns('5-1', h51.map(c => (c === '契約概要' ? '契約概要等' : c)))).toThrow('契約概要');
+  });
+  it('accepts either edition of 5-4 (the 理由 column differs; その他の契約 exists only in the older one)', () => {
+    const base = ['契約先名(国庫債務負担行為等による契約)', '契約先の法人番号(国庫債務負担行為等による契約)', '契約先の所在地(国庫債務負担行為等による契約)', '契約概要(契約名)(国庫債務負担行為等による契約)', 'その他の契約(国庫債務負担行為等による契約)', '具体的な契約方式等(国庫債務負担行為等による契約)'];
+    expect(() => assertSpendColumns('5-4', [...base, 'その他の契約', '一者応札・一者応募又は競争性のない随意契約となった理由及び改善策(契約額10億円以上)(国庫債務負担行為等による契約)'])).not.toThrow();
+    expect(() => assertSpendColumns('5-4', [...base, '一者応札・一者応募又は競争性のない随意契約となった理由及び改善策(契約額10億円以上)/落札率が非公開の理由(国庫債務負担行為等による契約)'])).not.toThrow();
+    expect(() => assertSpendColumns('5-4', base.slice(1))).toThrow('契約先名');
   });
 });

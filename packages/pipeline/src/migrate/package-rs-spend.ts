@@ -12,7 +12,7 @@ import { createHash } from 'node:crypto';
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
-import { normalizeRsText, parseCsv, redactSpend, SPEND_KEYS, type Rec, type SpendKey } from '@nihon-no-yosan/core';
+import { assertSpendColumns, normalizeRsText, parseCsv, redactSpend, SPEND_KEYS, type Rec, type SpendKey } from '@nihon-no-yosan/core';
 
 const [csvDir, termsPath, outDir, tag = 'dataset-rs-spend-v0'] = process.argv.slice(2);
 if (!csvDir || !termsPath || !outDir) throw new Error('usage: package-rs-spend.ts <rsCsvDir> <terms.json> <outDir> [tag]');
@@ -40,6 +40,7 @@ for (const k of SPEND_KEYS) {
   // サイトの配布物のまま読み、見出しとセルを NFKC にして前後の空白を除く（全角の英数字・かっこ・スペースを半角にする）。伏せる規則の判定と、出力はこの形
   const [head = [], ...body] = parseCsv(fs.readFileSync(path.join(csvDir, hit[0]!), 'utf8').replace(/^\uFEFF/, ''));
   header[k] = head.map(normalizeRsText);
+  assertSpendColumns(k, header[k]);
   input[k] = body.filter(r => r.length > 1 || (r[0] ?? '') !== '').map(r => Object.fromEntries(header[k].map((h, i) => [h, normalizeRsText(r[i] ?? '')])));
 }
 

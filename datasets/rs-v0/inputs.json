@@ -1,101 +1,204 @@
 {
- "schema": "nihon-no-yosan/rs-inputs/v0",
- "note": "行政事業レビュー見える化サイト（RS システム）の CSV（2025 年度版）。サイトの配布物（ZIP）を展開した CSV を、そのまま使う。2026-11-05 に、サイトの現行の ZIP 15 本（https://rssystem.go.jp/files/2025/rs/<ファイル名>.zip。ページに「データは 2026 年 1 月 19 日時点のもの」とある）をブラウザのメモリ上で取得し、手元の ZIP と、サイズ・SHA-256（先頭 12 桁以上）・中の CSV の SHA-256 が一致することを確かめた。手元の ZIP は、前のリポジトリの data/download/rssystem.go.jp/download-csv/2025/（2026-09-19 のダウンロード）。以前使っていた data/download/rs/2025（前のリポジトリの data/year_2025、2026-04-14）は、この版と中身が違う（文字がそろえられ、元号が西暦、空白が除かれ、3-2 の 2 列が無い）ため使わない。ファイル名の頭は、公式の `1-1_基本情報_組織情報` に、年度の `RS_2025_` が挟まる形。この CSV は、見出しが全角のかっこ・スラッシュ・ハイフン、5-1 の番号・金額のセルの後ろに空白がある。読む側（readRsCsv）が、見出しを NFKC にし、セルの前後の空白を除く。",
+ "schema": "nihon-no-yosan/rs-inputs/v1",
+ "note": "行政事業レビュー見える化サイト（RS システム）の CSV（2025 年度版・2026 年度版）。サイトの配布物（ZIP）を展開した CSV を、そのまま使う。2025 年度版は、サイトが 2026-11-27 に出し直した版（様式変更後。それ以前の版は、2026-11-05 に取り込んだもので、datasets/rs-v0 の dataset-rs-v0-r2 の manifest にある）。2026-12-02 に、サイトの ZIP をダウンロードし（2025 年度版は取り直し）、ZIP の SHA-256 とバイト数をここに記録した。ZIP の中のファイル名は Shift-JIS（CP932）なので、名前を直して展開した（Python の zipfile）。ファイル名の頭は、公式の `1-1_基本情報_組織情報` に、年度の `RS_<年度>_` が挟まる形。見出しが全角のかっこ・スラッシュ・ハイフンのものがある。読む側（readRsCsv）が、見出しを NFKC にし、セルの前後の空白を除く。",
  "source": {
-  "page": "https://rssystem.go.jp/download-csv/2025",
   "terms": "https://rssystem.go.jp/terms",
   "notice": "https://rssystem.go.jp/notice"
  },
- "inputs": {
-  "1-1_RS_2025_基本情報_組織情報.csv": {
-   "sha256": "c39f75914d765a522032062b2a282ddc5d32adcbf68990e58348f95ff743df25",
-   "bytes": 1929810,
-   "zipSha256": "a9d353df76661fd140ca9fa38db9ab6059441bc7c657dd36fdf60ddb6fb1736b",
-   "zipBytes": 258071
+ "editions": {
+  "2025": {
+   "page": "https://rssystem.go.jp/download-csv/2025",
+   "zipUrl": "https://rssystem.go.jp/files/2025/rs/<ファイル名>.zip",
+   "pageCriteriaDate": "2026年1月19日",
+   "inputs": {
+    "1-1_RS_2025_基本情報_組織情報.csv": {
+     "sha256": "c39f75914d765a522032062b2a282ddc5d32adcbf68990e58348f95ff743df25",
+     "bytes": 1929810,
+     "zipSha256": "a9d353df76661fd140ca9fa38db9ab6059441bc7c657dd36fdf60ddb6fb1736b",
+     "zipBytes": 258071
+    },
+    "1-2_RS_2025_基本情報_事業概要等.csv": {
+     "sha256": "663bd4c6ab389f9234dae118a6976067dfe96f76dfb72526fbd3b8a5b5709b8b",
+     "bytes": 13596708,
+     "zipSha256": "4030473de09a9e622d9d6ab049c3e3dc4cda9cfacafb2f962bd62da08e9b98c2",
+     "zipBytes": 3261688
+    },
+    "1-3_RS_2025_基本情報_政策・施策、法令等.csv": {
+     "sha256": "567823cec88561a5e8f35805b314293897e3afcbca26802f5dad1c6fb175f963",
+     "bytes": 7149430,
+     "zipSha256": "a1cb674ebea3ef7808fea9384110785fc9f71b3dd39ee098b618bf05f05603a6",
+     "zipBytes": 836837
+    },
+    "1-4_RS_2025_基本情報_補助率等.csv": {
+     "sha256": "14517fa8711bf4c1d47c85c7737e97b899eac13cacfccdd8d4fd76dc9f1e4e48",
+     "bytes": 1602420,
+     "zipSha256": "c3f9ae7f7b85e8423446986a5921af9fad645ddd862f1f67ca3355653ac6c346",
+     "zipBytes": 316778
+    },
+    "1-5_RS_2025_基本情報_関連事業.csv": {
+     "sha256": "f209bd7719c6ea08c32b177205c6f76df8fcec8265308fbcd5cf1d6deeb44023",
+     "bytes": 1291819,
+     "zipSha256": "a2984b0ada0cf723281f44208b83f848b48e03de83c462ce1e36dbfd1556a143",
+     "zipBytes": 200353
+    },
+    "2-1_RS_2025_予算・執行_サマリ.csv": {
+     "sha256": "17f6ddfe2aa8fb5e64e457fcb1b24c168719730562a56e2df172014800a78853",
+     "bytes": 10162267,
+     "zipSha256": "b75aa23477677ed30d06b45495e9e269797f628521e78a93765a1206e689a67f",
+     "zipBytes": 1572542
+    },
+    "2-2_RS_2025_予算・執行_予算種別・歳出予算項目.csv": {
+     "sha256": "4d63365a4ce66f6c0c5d23263a97e34b04bf2e14787a83bc8473292ac58ed6eb",
+     "bytes": 21617075,
+     "zipSha256": "2419675cd011192e35eed1bf332c6028366d3cbc07272630d99378e41b90b7c6",
+     "zipBytes": 1231793
+    },
+    "3-1_RS_2025_効果発現経路_目標・実績.csv": {
+     "sha256": "7a721cd17fdefee2ecaa2c489b43f0d81a5ab4b017ecb84f12cb1016e5d00c0b",
+     "bytes": 79561169,
+     "zipSha256": "bd94115f5fa638fd44dc7b1bd324c6ebe8d35c7f21108b14b861c4cc0635fda6",
+     "zipBytes": 5309287
+    },
+    "3-2_RS_2025_効果発現経路_目標のつながり.csv": {
+     "sha256": "6652f24986cc32d7ebf4e7f8ba45bae62f59f2910b057dbadef4a07175b8ea6d",
+     "bytes": 26654899,
+     "zipSha256": "ddb3ad38e460243f08e6d8cdf3d240fcd4b26b78ce9d3b14302e68d615ffd3f4",
+     "zipBytes": 3698528
+    },
+    "4-1_RS_2025_点検・評価.csv": {
+     "sha256": "2d9a4d9a5dda4ea6fc94b7e002934b837138938fb150609a7026786cc484aceb",
+     "bytes": 11175625,
+     "zipSha256": "93248128997ba9cef4ada8f49c4d012dcb5f6fbb72a9a3148e9c07d1ae98184d",
+     "zipBytes": 2451332
+    },
+    "5-1_RS_2025_支出先_支出情報.csv": {
+     "sha256": "6db1e0d7093db9719c736aceae636f83ec6fbf836692f4e558ea017321109377",
+     "bytes": 51157762,
+     "zipSha256": "1cdc4e6ee6c4ec753d4a5f14032623cfd4d3e9862408bf1b2c7c73d2dfb15621",
+     "zipBytes": 5472286
+    },
+    "5-2_RS_2025_支出先_支出ブロックのつながり.csv": {
+     "sha256": "b184d13ede06e7216fe15d4fa6c1c7b2cd09cdec5111b5d49284e4bea5486046",
+     "bytes": 5867800,
+     "zipSha256": "0a2636df78c68fcd94b1296ff1aa9580d936658121039e3a204025c99bed3a68",
+     "zipBytes": 566177
+    },
+    "5-3_RS_2025_支出先_費目・使途.csv": {
+     "sha256": "0c1562f2043ea5948dc524bbcb6839b95bba61f379d105097e4415fef7f38cec",
+     "bytes": 12772568,
+     "zipSha256": "13bb236ccc9f5fbbae8553567efdc82e436bf36fd828684427ecb20aecf4d942",
+     "zipBytes": 1486197
+    },
+    "5-4_RS_2025_支出先_国庫債務負担行為等による契約.csv": {
+     "sha256": "c43a74df1a7c1f272766efc569500701b4a1a22f84cd4915b6f1b1b3a3dea22c",
+     "bytes": 2983120,
+     "zipSha256": "7dcc56293b9bc7d8a04e6ce4064a717f7e94618e07299812a145ad92e6a34e56",
+     "zipBytes": 408787
+    },
+    "6-1_RS_2025_その他備考.csv": {
+     "sha256": "acbf07fa44cb8c1e891253db4f2536b6cc55087fc317d5b66b61346f735db3bc",
+     "bytes": 1126871,
+     "zipSha256": "ad748fa644e14a691470d5a9f41c653f23a4b69353f037afc0ba53cd0b5d8ba3",
+     "zipBytes": 201951
+    }
+   }
   },
-  "1-2_RS_2025_基本情報_事業概要等.csv": {
-   "sha256": "663bd4c6ab389f9234dae118a6976067dfe96f76dfb72526fbd3b8a5b5709b8b",
-   "bytes": 13596708,
-   "zipSha256": "4030473de09a9e622d9d6ab049c3e3dc4cda9cfacafb2f962bd62da08e9b98c2",
-   "zipBytes": 3261688
-  },
-  "1-3_RS_2025_基本情報_政策・施策、法令等.csv": {
-   "sha256": "567823cec88561a5e8f35805b314293897e3afcbca26802f5dad1c6fb175f963",
-   "bytes": 7149430,
-   "zipSha256": "a1cb674ebea3ef7808fea9384110785fc9f71b3dd39ee098b618bf05f05603a6",
-   "zipBytes": 836837
-  },
-  "1-4_RS_2025_基本情報_補助率等.csv": {
-   "sha256": "14517fa8711bf4c1d47c85c7737e97b899eac13cacfccdd8d4fd76dc9f1e4e48",
-   "bytes": 1602420,
-   "zipSha256": "c3f9ae7f7b85e8423446986a5921af9fad645ddd862f1f67ca3355653ac6c346",
-   "zipBytes": 316778
-  },
-  "1-5_RS_2025_基本情報_関連事業.csv": {
-   "sha256": "f209bd7719c6ea08c32b177205c6f76df8fcec8265308fbcd5cf1d6deeb44023",
-   "bytes": 1291819,
-   "zipSha256": "a2984b0ada0cf723281f44208b83f848b48e03de83c462ce1e36dbfd1556a143",
-   "zipBytes": 200353
-  },
-  "2-1_RS_2025_予算・執行_サマリ.csv": {
-   "sha256": "0be8ff30f6ecf51c21544e0f0d9b544ffca8a3dd5ee4bb84749fdd06fd76f646",
-   "bytes": 15360334,
-   "zipSha256": "6540aa6a8902a061656233c4888e164b3596e9592a86cde4df9d1afe6064d1b6",
-   "zipBytes": 1757530
-  },
-  "2-2_RS_2025_予算・執行_予算種別・歳出予算項目.csv": {
-   "sha256": "4d63365a4ce66f6c0c5d23263a97e34b04bf2e14787a83bc8473292ac58ed6eb",
-   "bytes": 21617075,
-   "zipSha256": "2419675cd011192e35eed1bf332c6028366d3cbc07272630d99378e41b90b7c6",
-   "zipBytes": 1231793
-  },
-  "3-1_RS_2025_効果発現経路_目標・実績.csv": {
-   "sha256": "7a721cd17fdefee2ecaa2c489b43f0d81a5ab4b017ecb84f12cb1016e5d00c0b",
-   "bytes": 79561169,
-   "zipSha256": "bd94115f5fa638fd44dc7b1bd324c6ebe8d35c7f21108b14b861c4cc0635fda6",
-   "zipBytes": 5309287
-  },
-  "3-2_RS_2025_効果発現経路_目標のつながり.csv": {
-   "sha256": "6652f24986cc32d7ebf4e7f8ba45bae62f59f2910b057dbadef4a07175b8ea6d",
-   "bytes": 26654899,
-   "zipSha256": "ddb3ad38e460243f08e6d8cdf3d240fcd4b26b78ce9d3b14302e68d615ffd3f4",
-   "zipBytes": 3698528
-  },
-  "4-1_RS_2025_点検・評価.csv": {
-   "sha256": "2d9a4d9a5dda4ea6fc94b7e002934b837138938fb150609a7026786cc484aceb",
-   "bytes": 11175625,
-   "zipSha256": "93248128997ba9cef4ada8f49c4d012dcb5f6fbb72a9a3148e9c07d1ae98184d",
-   "zipBytes": 2451332
-  },
-  "5-1_RS_2025_支出先_支出情報.csv": {
-   "sha256": "843c6858308f0d27287df5544abb4626484936290b77b9b869b15217803fc474",
-   "bytes": 66876957,
-   "zipSha256": "e379dbc4aa4653b06f9a310cdb84fc795c880799cc68c5c5c7f8de194be2634c",
-   "zipBytes": 6078771
-  },
-  "5-2_RS_2025_支出先_支出ブロックのつながり.csv": {
-   "sha256": "b184d13ede06e7216fe15d4fa6c1c7b2cd09cdec5111b5d49284e4bea5486046",
-   "bytes": 5867800,
-   "zipSha256": "0a2636df78c68fcd94b1296ff1aa9580d936658121039e3a204025c99bed3a68",
-   "zipBytes": 566177
-  },
-  "5-3_RS_2025_支出先_費目・使途.csv": {
-   "sha256": "d50ee1dbc3bd763d43f94c6366fdc39cd8e1698d7d374fc61ec12a288899ed13",
-   "bytes": 13085173,
-   "zipSha256": "addd97465e8916b05b27a908447e2f8bc44ec7d78456825ab45895d283490965",
-   "zipBytes": 1477461
-  },
-  "5-4_RS_2025_支出先_国庫債務負担行為等による契約.csv": {
-   "sha256": "c43a74df1a7c1f272766efc569500701b4a1a22f84cd4915b6f1b1b3a3dea22c",
-   "bytes": 2983120,
-   "zipSha256": "7dcc56293b9bc7d8a04e6ce4064a717f7e94618e07299812a145ad92e6a34e56",
-   "zipBytes": 408787
-  },
-  "6-1_RS_2025_その他備考.csv": {
-   "sha256": "acbf07fa44cb8c1e891253db4f2536b6cc55087fc317d5b66b61346f735db3bc",
-   "bytes": 1126871,
-   "zipSha256": "ad748fa644e14a691470d5a9f41c653f23a4b69353f037afc0ba53cd0b5d8ba3",
-   "zipBytes": 201951
+  "2026": {
+   "page": "https://rssystem.go.jp/download-csv/2026",
+   "zipUrl": "https://rssystem.go.jp/files/2026/rs/<ファイル名>.zip",
+   "pageCriteriaDate": "2026年10月24日",
+   "inputs": {
+    "1-1_RS_2026_基本情報_組織情報.csv": {
+     "sha256": "c5f500ead8defa18effb732bc9f6c16a2cc1ff8a2c053358ffeb3b8c8830b49c",
+     "bytes": 2201366,
+     "zipSha256": "8efb4e80c6d409c784aaae686647f420b3a163c1bb5c2de48746eb9c591cd0da",
+     "zipBytes": 294944
+    },
+    "1-2_RS_2026_基本情報_事業概要等.csv": {
+     "sha256": "057c82014e8a9effffb956f9e75111728d55c9a2617043e313be19a505e3acc5",
+     "bytes": 13748564,
+     "zipSha256": "33464ee2f3de60905c30a2bc46b9f947f5821459199aa9c2e985dccd3dc4beec",
+     "zipBytes": 3548123
+    },
+    "1-3_RS_2026_基本情報_政策・施策、法令等.csv": {
+     "sha256": "8f689a5832637f73fbd924bd293b67f88d2f62d4979dda6456261b1e55b93157",
+     "bytes": 7260551,
+     "zipSha256": "eb257697a7b70d804e53e50a67b76ee783aa05e670c65ebdf0e3b82b84833f49",
+     "zipBytes": 881312
+    },
+    "1-4_RS_2026_基本情報_補助率等.csv": {
+     "sha256": "46deb774333e4dc7b4ac684100e4541140be710b5b93c199870a37ea3bed9c67",
+     "bytes": 1605351,
+     "zipSha256": "b344531f1171ca8dd8548832aa65f829d0110f5f60e47228fcd4e6561da75c5e",
+     "zipBytes": 331406
+    },
+    "1-5_RS_2026_基本情報_関連事業.csv": {
+     "sha256": "ea0a3588787f7731e0d3744c0cdacf3505642abba9887f72cd962691520bdc52",
+     "bytes": 1240597,
+     "zipSha256": "f91a24573a5338d5810e6f055499c49be0a00cfc576e3ae6b44def379a38b94a",
+     "zipBytes": 204858
+    },
+    "2-1_RS_2026_予算・執行_サマリ.csv": {
+     "sha256": "76c816197dbc208117a196cebbb201a79ae8e95c93bc013cafa857114a433a43",
+     "bytes": 11929987,
+     "zipSha256": "3a7d4b0abab2f55dbcd0778cba28a5ea138f0e5b1245d1957d948a4ed9ca27af",
+     "zipBytes": 1816250
+    },
+    "2-2_RS_2026_予算・執行_予算種別・歳出予算項目.csv": {
+     "sha256": "29b9928ccdbcab9a53b700162a46ffd901e81d19bc23097381b1f507cb8de80e",
+     "bytes": 25690739,
+     "zipSha256": "6c72aaf32a3efe8264c43435918a02fc101ec0e54c2f959d5911c25f4f3fb70a",
+     "zipBytes": 1290393
+    },
+    "3-1_RS_2026_効果発現経路_目標・実績.csv": {
+     "sha256": "28670d61f726932dd203ae65eed0652d172610d7b1211badcc72173acd63b9fd",
+     "bytes": 91471401,
+     "zipSha256": "26b55074857a9ffd25d81e9f0e4d2b389edd5ee257f3df4a0c0b26e128d03ff9",
+     "zipBytes": 5826252
+    },
+    "3-2_RS_2026_効果発現経路_目標のつながり.csv": {
+     "sha256": "bddd614e7ded2784e45a1aec13dc743dd06867383ee6cfee388aa230fdf6b229",
+     "bytes": 28587307,
+     "zipSha256": "3bbf3b5279eae006609eff3fb251179ac189d33d7aa92c1841c7390b4649286a",
+     "zipBytes": 3881535
+    },
+    "4-1_RS_2026_点検・評価.csv": {
+     "sha256": "04ae4fb88a121cec0059920cee3503634a0e62d00b13b0a357e06d1115009617",
+     "bytes": 13565694,
+     "zipSha256": "6abc32bdc32f8e658d1c040d4bbb4ac0aaaf7c6589000292090a63b58877e242",
+     "zipBytes": 3182073
+    },
+    "5-1_RS_2026_支出先_支出情報.csv": {
+     "sha256": "74e3879aedc7f653a0bec07030627d9e730909bf9091ac101ca66c86e3b55f4f",
+     "bytes": 52891073,
+     "zipSha256": "aaa7b137bdd07c87c494fe543031540517da56cf459567279344833dc1871293",
+     "zipBytes": 5707282
+    },
+    "5-2_RS_2026_支出先_支出ブロックのつながり.csv": {
+     "sha256": "6c192932f7a24235ac18177af5d4b1f8a0dcb57d079cdf2643fc30cb0f742d42",
+     "bytes": 5959399,
+     "zipSha256": "5dfd1f071cf56c198039fe234d8b10d21397ebedc8f1895a2779852db41eb6fd",
+     "zipBytes": 588227
+    },
+    "5-3_RS_2026_支出先_費目・使途.csv": {
+     "sha256": "db7356686e5a9fb15973b0d8c15eff7d0f9655ef23d843b17326692aab4b48b7",
+     "bytes": 13268697,
+     "zipSha256": "58e0e13748e27e6d40120e0261da04f9800dfb9a020d34ba450ab278ecddb7df",
+     "zipBytes": 1538504
+    },
+    "5-4_RS_2026_支出先_国庫債務負担行為等による契約.csv": {
+     "sha256": "bb67a2ed9ab4ce48345dc766ef8fea2c9d9927eaf432db65d9a532e87f9d8109",
+     "bytes": 3079226,
+     "zipSha256": "39b24ef222056b75fe2c6384cf18c01d524a35ac24cd6e75a530da7535af4229",
+     "zipBytes": 430562
+    },
+    "6-1_RS_2026_その他備考.csv": {
+     "sha256": "f6023f42df69ee97cbc4fe2bb8c5a2922b4fee5f4f4dca292cf8f6ca539a4f78",
+     "bytes": 1124045,
+     "zipSha256": "0a33db634aacd0ee07c2e19edd4f4bee35fcf8038c3e80edcd29849026caacbe",
+     "zipBytes": 208404
+    }
+   }
   }
  }
 }
