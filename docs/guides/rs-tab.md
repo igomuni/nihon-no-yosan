@@ -4,7 +4,7 @@
 
 ## データ `rs/jigyo.json.gz`
 
-`npm run build:data` が、RS の CSV のディレクトリ（`data/download/rs/2025,data/download/rs/2026`。古い版から新しい版の順に、`,` でつなぐ）があるときだけ作る（`web-data-cli.ts` の第 5 引数。無ければ作らず、`about.json` に `rs` も出さない。一部だけ無いときは止まる）。昔の行政事業レビューのデータセット（`data/dataset/gyoukaku-v0`、第 7 引数）もあれば、2014〜2020 年度を足す（下の「昔の年度」。無ければ RS の年度だけ）。タブを開いたときに読む。約 2.0 MB（gzip。昔の年度を足さなければ約 0.8 MB）。
+`npm run build:data` が、RS の CSV のディレクトリ（`data/download/rs/2025,data/download/rs/2026`。古い版から新しい版の順に、`,` でつなぐ）があるときだけ作る（`web-data-cli.ts` の第 5 引数。無ければ作らず、`about.json` に `rs` も出さない。一部だけ無いときは止まる）。昔の行政事業レビューのデータセット（`data/dataset/gyoukaku-v0`、第 7 引数）もあれば、2014〜2020 年度を足す（下の「昔の年度」。無ければ RS の年度だけ）。タブを開いたときに読む。約 2.3 MB（gzip。昔の年度を足さなければ約 0.8 MB）。
 
 | キー | 中身 |
 |---|---|
