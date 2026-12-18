@@ -8,7 +8,7 @@
  *   翌年度への繰越しは、同じ事業の**翌年度の「前年度から繰越し」**で代える（導出。旧の様式の列と、翌年度の前年度からの繰越しは、翌年度の行がある 17,241 件で一致した）。翌年度の行が無ければ null。
  * 項へのつなぎ: `rs-link.ts` で結べた行（`linked`）だけ。結べない事業も、事業の一覧には残る。事業・予算年度ごとに、2-2 の行がある最も新しい版のもの。
  */
-import type { Rec, RsAmountRow, RsJigyoData, RsLinkEntry } from '@nihon-no-yosan/core';
+import { gkLineage, gkLineageRowsOf, gkRsInfoOf, type GkLineage, type Rec, type RsAmountRow, type RsGyoukakuRef, type RsJigyoData, type RsLinkEntry } from '@nihon-no-yosan/core';
 import type { RsLinkRow } from './rs-link.ts';
 
 /** RS の CSV の 1 つの版から作った入力 */
@@ -20,6 +20,18 @@ export interface RsSource {
   /** 2-2 から作ったつなぎの行（`buildRsLink`） */
   links: readonly RsLinkRow[];
 }
+
+/** 昔の行政事業レビュー（`gyoukaku-v0`）の 1 つの版 */
+export interface GkSource {
+  edition: number;
+  /** 1-2 の行 */
+  overview: readonly Rec[];
+  /** 2-1 の行 */
+  summary: readonly Rec[];
+}
+
+/** 昔のデータから足す予算年度（2021 年度以降は RS のまま。2012・2013 年度は 2014 年度版にしかなく、その年度の事業がそろわないので足さない） */
+export const GK_YEARS = [2014, 2015, 2016, 2017, 2018, 2019, 2020] as const;
 
 /** 2-1 の合計の列（`RsAmountRow` の 2〜7・9 番目の並び。翌年度への繰越し（8 番目）は、この版の CSV に列が無いので、翌年度の前年度から繰越し（`CARRY_IN`）から導出する） */
 const AMOUNT_COLS = [
@@ -90,10 +102,105 @@ function amountsOf(summary: readonly Rec[]): Map<string, (number | null)[]> {
   return out;
 }
 
-export function buildRsJigyo(sources: readonly RsSource[]): RsJigyoData {
+/** 昔のデータから足す事業・額（`buildRsJigyo` の中で使う） */
+interface GkAdded {
+  /** 昔の DB にだけある事業（系列の鍵 → 事業） */
+  oldOnly: Map<string, JigyoInfo & { id: string }>;
+  /** 系列の鍵 → 予算年度 → [額（`RsAmountRow` の 2〜9 番目）, 出どころ] */
+  amounts: Map<string, Map<number, { vals: (number | null)[]; edition: number; number: string; ministry: string; name: string }>>;
+  lineage: GkLineage;
+}
+
+/**
+ * 昔の版の行を系列にまとめ、2014〜2020 年度の額を作る。
+ * 年度 Y の額は、その年度を持つ最も新しい報告から: 後ろの版の行（つなぎを、強さを問わず、何段でもたどった先）が年度 Y を持てば、前の行の年度 Y は使わない（同じ事業の同じ年度を 2 度数えない）。
+ * 額が全部 0 か空の年度の行は、その年度を持たないとみなす。
+ * 翌年度への繰越しは、昔の DB の列（`旧DB:翌年度へ繰越し`）。翌年度要求額は、版の年度の行にだけあるので、系列の中の版 Y の行から取る。
+ */
+function gyoukakuAdded(gk: readonly GkSource[], rsSummaries: readonly (readonly Rec[])[]): GkAdded {
+  const rows = gk.flatMap(s => gkLineageRowsOf(s.edition, s.overview, s.summary));
+  const lineage = gkLineage(rows, gkRsInfoOf(rsSummaries));
+  const overviewOf = new Map<string, Rec>();
+  const summaryOf = new Map<string, Map<number, Rec>>();
+  for (const s of gk) {
+    for (const r of s.overview) overviewOf.set(`${s.edition}|${r['旧DB:シート行']}`, r);
+    for (const r of s.summary) {
+      // 額が全部 0 か空の年度は、その年度を持たないとみなす（新しい事業の、始まる前の年度の行など）。翌年度要求額だけの行も同じ
+      if (AMOUNT_COLS.slice(0, 6).every(c => !yenOf(r[c], `旧DB ${s.edition} ${r['旧DB:シート行']} ${c}`))) continue;
+      const k = `${s.edition}|${r['旧DB:シート行']}`;
+      (summaryOf.get(k) ?? summaryOf.set(k, new Map()).get(k)!).set(Number(r['予算年度']), r);
+    }
+  }
+  const nextOf = new Map<string, string[]>();
+  for (const l of lineage.oldLinks) {
+    const b = `${l.edition - 1}|${l.prevSheetRow}`;
+    (nextOf.get(b) ?? nextOf.set(b, []).get(b)!).push(`${l.edition}|${l.sheetRow}`);
+  }
+  // 後ろの版（つなぎを、強さを問わず、何段でもたどった先）が持つ年度
+  const laterYears = new Map<string, Set<number>>();
+  const later = (k: string): Set<number> => {
+    let s = laterYears.get(k);
+    if (s) return s;
+    s = new Set();
+    for (const n of nextOf.get(k) ?? []) { for (const y of summaryOf.get(n)?.keys() ?? []) s.add(y); for (const y of later(n)) s.add(y); }
+    laterYears.set(k, s);
+    return s;
+  };
+  for (const k of [...lineage.seriesOf.keys()].sort((a, b) => Number(b.split('|')[0]) - Number(a.split('|')[0]))) later(k);
+  const yen = (r: Rec | undefined, c: string, where: string): number | null => (r ? yenOf(r[c], `${where} ${c}`) : null);
+  const amounts: GkAdded['amounts'] = new Map();
+  for (const [key, series] of lineage.seriesOf) {
+    const own = summaryOf.get(key);
+    if (!own) continue;
+    const [edition] = key.split('|').map(Number) as [number];
+    const ov = overviewOf.get(key)!;
+    for (const y of GK_YEARS) {
+      const r = own.get(y);
+      if (!r) continue;
+      if (later(key).has(y)) continue;
+      const where = `旧DB ${key} ${y}`;
+      // 翌年度要求額: 系列の中の、版 Y の行の年度 Y
+      const reqKey = (lineage.members.get(series) ?? []).find(k => k.startsWith(`${y}|`));
+      const vals = [
+        ...AMOUNT_COLS.slice(0, 6).map(c => yen(r, c, where)),
+        yen(r, '旧DB:翌年度へ繰越し', where),
+        reqKey ? yen(summaryOf.get(reqKey)?.get(y), AMOUNT_COLS[6], where) : null,
+      ];
+      const m = amounts.get(series) ?? amounts.set(series, new Map()).get(series)!;
+      if (m.has(y)) throw new Error(`昔の DB の同じ系列・年度の額が 2 つある: ${series} ${y}`);
+      m.set(y, { vals, edition, number: ov['旧事業番号'] ?? '', ministry: ov['府省庁'] ?? '', name: ov['事業名'] ?? '' });
+    }
+  }
+  // 昔の DB にだけある事業。ID は「旧{最後の版}-{府省庁}-{旧事業番号}」。同じ版・府省庁で旧事業番号が重なるもの（2017 年度版の「新30-45」など）は、後ろに「#シート行」を付ける
+  const oldOnly: GkAdded['oldOnly'] = new Map();
+  const baseIds = new Map<string, number>();
+  const lastOf = (series: string): [string, Rec] => { const m = lineage.members.get(series)!; const k = m[m.length - 1]!; return [k, overviewOf.get(k)!]; };
+  const baseId = (k: string, ov: Rec): string => `旧${k.split('|')[0]}-${ov['府省庁'] ?? ''}-${ov['旧事業番号'] ?? ''}`;
+  for (const series of amounts.keys()) if (!series.startsWith('RS:')) { const [k, ov] = lastOf(series); const b = baseId(k, ov); baseIds.set(b, (baseIds.get(b) ?? 0) + 1); }
+  for (const series of amounts.keys()) {
+    if (series.startsWith('RS:')) continue;
+    const [k, ov] = lastOf(series);
+    const b = baseId(k, ov);
+    oldOnly.set(series, {
+      id: baseIds.get(b)! > 1 ? `${b}#${k.split('|')[1]}` : b,
+      name: ov['事業名'] ?? '', ministry: ov['府省庁'] ?? '', bureau: ov['局・庁'] ?? '', major: (ov['主要経費'] ?? '') === '' ? [] : [ov['主要経費']!],
+    });
+  }
+  return { oldOnly, amounts, lineage };
+}
+
+/**
+ * @param gk 昔の行政事業レビューの版（2014〜2023 年度版。無ければ RS だけ）。2014〜2020 年度を、確かなつなぎで結べた事業に足す（`gyoukaku-lineage.ts`）。RS につながらない事業は、昔の DB にだけある事業として足す
+ */
+export function buildRsJigyo(sources: readonly RsSource[], gk: readonly GkSource[] = []): RsJigyoData & { lineage?: GkLineage } {
   // 事業: 新しい版の値を使う
   const byId = new Map<string, JigyoInfo>();
   for (const s of sources) for (const [id, e] of jigyoOf(s.overview)) byId.set(id, e);
+  const added = gk.length > 0 ? gyoukakuAdded(gk, sources.map(s => s.summary)) : null;
+  for (const e of added?.oldOnly.values() ?? []) {
+    if (byId.has(e.id)) throw new Error(`昔の DB の事業の ID が重なる: ${e.id}`);
+    byId.set(e.id, e);
+  }
   const ids = [...byId.keys()].sort((a, b) => Number(a) - Number(b) || a.localeCompare(b));
   const idx = new Map(ids.map((id, i) => [id, i]));
   const jigyo = ids.map(id => { const e = byId.get(id)!; return [id, e.name, e.ministry, e.bureau, e.major.join('|')] as [string, string, string, string, string]; });
@@ -110,7 +217,20 @@ export function buildRsJigyo(sources: readonly RsSource[]): RsJigyoData {
     const carryOut = vals.get(`${id}|${Number(y) + 1}`)?.[CARRY_IN] ?? null;
     amounts.push([i, Number(y), v[0]!, v[1]!, v[2]!, v[3]!, v[4]!, v[5]!, carryOut, v[6]!] as RsAmountRow);
   }
+  // 昔の年度（2014〜2020）
+  const refs: RsGyoukakuRef[] = [];
+  for (const [series, m] of added?.amounts ?? []) {
+    const id = series.startsWith('RS:') ? series.slice(3) : added!.oldOnly.get(series)!.id;
+    const i = idx.get(id);
+    if (i === undefined) throw new Error(`昔の DB の系列の事業が無い: ${series}`);
+    for (const [y, a] of m) {
+      const v = a.vals;
+      amounts.push([i, y, v[0]!, v[1]!, v[2]!, v[3]!, v[4]!, v[5]!, v[6]!, v[7]!] as RsAmountRow);
+      refs.push([i, y, a.edition, a.number, a.ministry === jigyo[i]![2] ? '' : a.ministry, a.name === jigyo[i]![1] ? '' : a.name]);
+    }
+  }
   amounts.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  refs.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
   const years = [...new Set(amounts.map(a => a[1]))].sort((a, b) => a - b);
 
   // 項へのつなぎ: 事業・年度ごとに、2-2 の行がある最も新しい版の行
@@ -129,5 +249,7 @@ export function buildRsJigyo(sources: readonly RsSource[]): RsJigyoData {
       entries.push([i, l.year, k, l.moku, l.kind, l.yen]);
     }
   });
-  return { years, kous, jigyo, amounts, links: entries };
+  const oldYears = [...new Set(refs.map(r => r[1]))].sort((a, b) => a - b);
+  const oldOnly = [...(added?.oldOnly.values() ?? [])].map(e => idx.get(e.id)!).sort((a, b) => a - b);
+  return { years, kous, jigyo, amounts, links: entries, oldYears, oldOnly, oldRefs: refs, ...(added ? { lineage: added.lineage } : {}) };
 }

@@ -1,5 +1,5 @@
 import { useEffect, useRef, type MouseEvent as ReactMouseEvent } from 'react';
-import { formatSen, type LifecycleSortDir, type RsListRow, type RsSortKey } from '@nihon-no-yosan/core';
+import { RS_OLD_ONLY_NOTE, formatSen, type LifecycleSortDir, type RsListRow, type RsSortKey } from '@nihon-no-yosan/core';
 import { Icon } from '../components/Icon.tsx';
 import { scrollRowIntoView } from '../components/scrollRowIntoView.ts';
 import { useListKeys } from '../components/useListKeys.ts';
@@ -34,7 +34,7 @@ function Amount({ v, why }: { v: number | null; why?: string | null }) {
 }
 
 /** 事業の一覧（中ペインの「RS」）。項に結べない事業も含める */
-export function RsListPane({ items, loading, failed, sortKey, sortDir, onSort, selectedId, onSelect, summarySelected, onSelectSummary, widths, onWidthsChange, yearNote, spentNote }: {
+export function RsListPane({ items, loading, failed, sortKey, sortDir, onSort, selectedId, onSelect, summarySelected, onSelectSummary, widths, onWidthsChange, yearNote, spentNote, banner }: {
   /** 絞り込み・並べ替え済み */
   items: readonly RsListRow[];
   loading: boolean;
@@ -53,6 +53,8 @@ export function RsListPane({ items, loading, failed, sortKey, sortDir, onSort, s
   yearNote: string | null;
   /** 選んだ年度の執行額が、値のある全事業で 0 のときの説明（そうでなければ null） */
   spentNote: string | null;
+  /** 一覧の上に出す、選んだ年度のデータの説明（昔の年度など。要らなければ null） */
+  banner?: string | null;
 }) {
   const selectedIdx = selectedId === null ? -1 : items.findIndex(x => x.id === selectedId);
   useListKeys(items.length, selectedIdx, i => onSelect(items[i]!));
@@ -92,6 +94,7 @@ export function RsListPane({ items, loading, failed, sortKey, sortDir, onSort, s
   if (loading) return <p className="p-4 text-xs text-neutral-500">RS の事業を読み込み中…</p>;
   return (
     <div className="flex h-full min-h-0 flex-col">
+      {banner && <p className="shrink-0 border-b border-amber-200 bg-amber-50 px-3 py-1.5 text-[11px] text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200">{banner}</p>}
       <div ref={scrollRef} data-pane="list" tabIndex={-1} className="min-h-0 flex-1 overflow-auto outline-0 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-500/50">
         <table className="border-collapse text-xs" style={{ width: tableWidth, tableLayout: 'fixed' }}>
           <colgroup>{COLS.map(c => <col key={c.key} style={{ width: widthOf(c.key) }} />)}</colgroup>
@@ -129,7 +132,7 @@ export function RsListPane({ items, loading, failed, sortKey, sortDir, onSort, s
                 >
                   <td className="break-words px-2 py-1 text-left">{r.ministry}</td>
                   <td className="break-words px-2 py-1 text-left">{r.bureau}</td>
-                  <td className="break-words px-2 py-1 text-left font-medium" title={`予算事業 ID ${r.id}${r.major ? ` · 主要経費: ${r.major.split('|').join('、')}` : ''}`}>{r.name}</td>
+                  <td className="break-words px-2 py-1 text-left font-medium" title={`${r.oldOnly ? RS_OLD_ONLY_NOTE : `予算事業 ID ${r.id}`}${r.major ? ` · 主要経費: ${r.major.split('|').join('、')}` : ''}`}>{r.name}{r.oldOnly && <span className="ml-1 whitespace-nowrap rounded bg-neutral-100 px-1 text-[10px] font-normal text-neutral-500 dark:bg-neutral-800 dark:text-neutral-400">昔のみ</span>}</td>
                   {r.kouCount > 0
                     ? <td className="whitespace-nowrap px-2 py-1 text-right tabular-nums">{r.kouCount}</td>
                     : <td className="whitespace-nowrap px-2 py-1 text-right text-neutral-300 dark:text-neutral-600" title="この年度に、予算書の項に結べた行が無い">—</td>}

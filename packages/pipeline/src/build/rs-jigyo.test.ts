@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildRsJigyo, type RsSource } from './rs-jigyo.ts';
+import { buildRsJigyo, type GkSource, type RsSource } from './rs-jigyo.ts';
 import type { RsLinkRow } from './rs-link.ts';
 
 const ov = (o: Record<string, string>): Record<string, string> => ({ 予算事業ID: '1', 事業名: '研修事業', 府省庁: '内閣官房', '局・庁': '室', 主要経費: '', ...o });
@@ -92,5 +92,28 @@ describe('buildRsJigyo', () => {
       expect(d.links.map(l => [l[1], l[3]])).toEqual([[2024, '庁費'], [2026, '新']]);
       expect(d.kous).toEqual(['2025:general:A', '2026:general:A']);
     });
+  });
+
+  it('adds FY2014〜2020 from the old review database: the newest report of each year, joined to the RS 事業 by certain links, and the rest as 昔のみ', () => {
+    const M = 1_000_000;
+    const g1 = (edition: number, sr: number, o: Record<string, string> = {}): Record<string, string> => ({ '旧DB:シート行': String(sr), 事業名: '研修事業', 府省庁: '内閣府', '局・庁': '室', 主要経費: '', 旧事業番号: `${edition}-府-${edition - 1 - 2000}-${sr}`, '旧DB:関連する過去の事業番号(前年度)': '', '旧DB:関連する過去の事業番号(前年度・欄)': '', ...o });
+    const g2 = (sr: number, y: number, ini: number, o: Record<string, string> = {}): Record<string, string> => ({
+      '旧DB:シート行': String(sr), 予算年度: String(y), '当初予算(一般会計・特別会計合計)': String(ini * M), '補正予算(一般会計・特別会計合計)': '', '前年度から繰越し(一般会計・特別会計合計)': '',
+      '予備費等(一般会計・特別会計合計)': '', '計(一般会計・特別会計歳出予算現額合計)': String(ini * M), '執行額(一般会計・特別会計合計)': '', '翌年度要求額(一般会計・特別会計合計)': '', '旧DB:翌年度へ繰越し': '', ...o,
+    });
+    const gk: GkSource[] = [
+      { edition: 2021, overview: [g1(2021, 2), g1(2021, 3, { 事業名: '終わった事業' })], summary: [g2(2, 2019, 1), g2(2, 2020, 2, { '執行額(一般会計・特別会計合計)': String(1 * M) }), g2(2, 2021, 3, { '翌年度要求額(一般会計・特別会計合計)': String(4 * M) }), g2(3, 2020, 7)] },
+      { edition: 2022, overview: [g1(2022, 2, { '旧DB:関連する過去の事業番号(前年度・欄)': '府|20|2|' })], summary: [g2(2, 2020, 2, { '執行額(一般会計・特別会計合計)': String(1.5 * M) }), g2(2, 2021, 3), g2(2, 2022, 3)] },
+      { edition: 2023, overview: [g1(2023, 2, { '旧DB:関連する過去の事業番号(前年度・欄)': '府|21|2|' })], summary: [g2(2, 2021, 3), g2(2, 2022, 3), g2(2, 2023, 3)] },
+    ];
+    const rsSummary = [2021, 2022, 2023].map(y => sm({ 予算年度: String(y), 政策所管府省庁: '内閣府', 事業名: '研修事業', '当初予算(一般会計・特別会計合計)': String(3 * M) }));
+    const d = buildRsJigyo([src({ overview: [ov({ 府省庁: '内閣府' })], summary: rsSummary })], gk);
+    expect(d.jigyo.map(j => j[0])).toEqual(['1', '旧2021-内閣府-2021-府-20-3']);
+    expect(d.oldOnly).toEqual([1]);
+    expect(d.oldYears).toEqual([2019, 2020]);
+    // 2020 は 2022 年度版（新しい報告）の執行額。2019 は 2021 年度版にだけある
+    expect(d.amounts.filter(a => a[1] <= 2020).map(a => [a[0], a[1], a[2], a[7]])).toEqual([[0, 2019, 1 * M, null], [0, 2020, 2 * M, 1.5 * M], [1, 2020, 7 * M, null]]);
+    expect(d.oldRefs).toEqual([[0, 2019, 2021, '2021-府-20-2', '', ''], [0, 2020, 2022, '2022-府-21-2', '', ''], [1, 2020, 2021, '2021-府-20-3', '', '']]);
+    expect(d.lineage?.seriesOf.get('2021|2')).toBe('RS:1');
   });
 });

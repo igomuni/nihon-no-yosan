@@ -1,7 +1,7 @@
 /**
  * 画面（apps/web）が読む JSON を、基準データからまとめて作る。
  *
- * 使い方: node packages/pipeline/src/build/web-data-cli.ts <基準データのディレクトリ> <出力ディレクトリ> [terms.json] [過去年度のデータセットのディレクトリ] [RS の CSV のディレクトリ（複数は `,` でつなぐ。古い版から新しい版の順）] [落札実績のデータセットのディレクトリ]
+ * 使い方: node packages/pipeline/src/build/web-data-cli.ts <基準データのディレクトリ> <出力ディレクトリ> [terms.json] [過去年度のデータセットのディレクトリ] [RS の CSV のディレクトリ（複数は `,` でつなぐ。古い版から新しい版の順）] [落札実績のデータセットのディレクトリ] [昔の行政事業レビューのデータセットのディレクトリ]
  * 基準データのディレクトリ直下の `manifest.json`（公開分の manifest でよい）と `terms.json` から、「出典と利用条件」の `about.json` も作る。
  * 出力:
  *   trend/{kou,jikou,detail}.json.gz   概算要求の年度推移（`docs/guides/trend.md`、`jikou-youkyu.md`、`trend-detail.md`）
@@ -10,7 +10,7 @@
  *   lifecycle/jikou.json.gz            予算の一生の画面の事項タブ用（`docs/guides/lifecycle-jikou.md`。タブを開いたときに読む）
  *   lifecycle/moku.json.gz             予算の一生の画面の目タブ用（`docs/guides/lifecycle-moku.md`。タブを開いたときに読む）
  *   lifecycle/codes.json.gz            主要経費別・使途別のコードの名前（`datasets/mof-code-tables/code-tables.json` から。`docs/guides/budget-codes.md`）
- *   rs/jigyo.json.gz                   RS の事業の一覧（RS の CSV のディレクトリがあるときだけ。`docs/guides/rs-tab.md`。タブを開いたときに読む）
+ *   rs/jigyo.json.gz                   RS の事業の一覧（RS の CSV のディレクトリがあるときだけ。`docs/guides/rs-tab.md`。タブを開いたときに読む）。昔の行政事業レビューのデータセット（`gyoukaku-v0`）のディレクトリもあれば、2014〜2020 年度を足す
  *   procurement/{meta,{年度}}.json.gz  調達ポータルの落札実績（落札実績のデータセットのディレクトリがあるときだけ。`docs/guides/procurement.md`。ページを開いたときに読む）
  *   about.json                         出典と利用条件（`docs/guides/web-publish.md`）
  *   index.json                         データの目録（各ファイルの説明・キーの形・大きさ・SHA-256、読み方の約束、元の CSV の置き場。`docs/guides/ai-access.md`）
@@ -33,7 +33,7 @@ import { buildProcurement, type ProcurementManifest } from './procurement.ts';
 import { buildBudgetRequestTrend, matchesFromDataset } from './trend.ts';
 import { buildBudgetRequestTrendDetail } from './trend-detail.ts';
 
-const [dataset, outDir, termsPath = path.join('datasets', 'terms.json'), historyArg, rsArg, procurementArg] = process.argv.slice(2);
+const [dataset, outDir, termsPath = path.join('datasets', 'terms.json'), historyArg, rsArg, procurementArg, gyoukakuArg] = process.argv.slice(2);
 if (!dataset || !outDir) throw new Error('usage: web-data-cli.ts <dataset> <outDir> [terms.json] [historyDataset]');
 // 過去年度のデータセット（FY2017〜FY2022。`docs/guides/mof-history.md`）は、ディレクトリがあるときだけ使う（無ければ FY2023 以降だけ）
 const historyDir = historyArg && fs.existsSync(historyArg) ? historyArg : undefined;
@@ -46,6 +46,10 @@ if (rsDirsFound.length > 0 && rsDirsFound.length < rsDirs.length) throw new Erro
 
 // 調達ポータルの落札実績（`docs/guides/procurement.md`）は、データセット（CSV と manifest）のディレクトリがあるときだけ使う（無ければ「調達を観る」のデータを作らない）
 const procurementDir = procurementArg && fs.existsSync(procurementArg) ? procurementArg : undefined;
+
+// 昔の行政事業レビュー（`docs/guides/gyoukaku.md`）は、ディレクトリがあるときだけ、RS のタブに 2014〜2020 年度を足す（無ければ RS の年度だけ）。全版（2014〜2023）の 1-2・2-1 が要る（一部だけ無ければ止まる）
+const gyoukakuDir = gyoukakuArg && fs.existsSync(gyoukakuArg) ? gyoukakuArg : undefined;
+const GK_EDITIONS = [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023];
 
 const fail = (msg: string): never => { throw new Error(msg); };
 const matches = matchesFromDataset(dataset);
@@ -106,7 +110,18 @@ const rsBuilt = rsDirsFound.length > 0 ? (() => {
     rsLinkStats.push(link.stats);
     return { overview: csv(/^1-2_.*基本情報_事業概要等\.csv$/), summary: csv(/^2-1_.*予算・執行_サマリ\.csv$/), links: link.rows };
   });
-  return buildRsJigyo(sources);
+  const gk = gyoukakuDir ? GK_EDITIONS.map(edition => {
+    const dir = path.join(gyoukakuDir, String(edition));
+    const csv = (re: RegExp): Rec[] => {
+      const f = fs.existsSync(dir) ? fs.readdirSync(dir).find(x => re.test(x)) : undefined;
+      if (!f) throw new Error(`昔の行政事業レビューの CSV が無い: ${re} (${dir})`);
+      return readRsCsv(fs.readFileSync(path.join(dir, f), 'utf8'));
+    };
+    return { edition, overview: csv(/^1-2_旧DB_\d{4}_基本情報_事業概要等\.csv$/), summary: csv(/^2-1_旧DB_\d{4}_予算・執行_サマリ\.csv$/) };
+  }) : [];
+  const { lineage, ...data } = buildRsJigyo(sources, gk);
+  if (lineage) console.log(`昔のレビュー: 版をまたぐつなぎ ${lineage.oldLinks.length}、RS へのつなぎ ${JSON.stringify(lineage.stats.rsLinks)}、RS の系列がたどり着いた版 ${JSON.stringify(lineage.stats.rsSeriesReach)}`);
+  return data;
 })() : null;
 
 // 調達ポータルの落札実績。コード表（仕様書の PDF から `procurement-codes-cli.ts` で作ったもの）と、取り込みの記録（`manifest.json`）と、全ファイルを照合して作る
@@ -174,7 +189,10 @@ const about: SiteAbout = {
   authorities,
   budgetBook: { authority: '財務省 予算書・決算書データベース', domain: 'bb.mof.go.jp', termsUrl: bb.url },
   ...(procurementBuilt ? { procurement: { authority: portalTerms().authority, domain: 'p-portal.go.jp', termsUrl: portalTerms().url, rows: procurementBuilt.years.reduce((n, y) => n + y.rows.length, 0), years: procurementBuilt.years.map(y => y.year), retrievedAt: procurementBuilt.meta.retrievedAt } } : {}),
-  ...(rsBuilt ? { rs: { authority: rsTerms('rssystem.go.jp').authority, domain: 'rssystem.go.jp', termsUrl: rsTerms('rssystem.go.jp').url, jigyo: rsBuilt.jigyo.length, years: rsBuilt.years } } : {}),
+  ...(rsBuilt ? { rs: {
+    authority: rsTerms('rssystem.go.jp').authority, domain: 'rssystem.go.jp', termsUrl: rsTerms('rssystem.go.jp').url, jigyo: rsBuilt.jigyo.length, years: rsBuilt.years,
+    ...(rsBuilt.oldYears.length > 0 ? { old: { authority: rsTerms('gyoukaku.go.jp').authority, domain: 'gyoukaku.go.jp', termsUrl: rsTerms('gyoukaku.go.jp').url, years: rsBuilt.oldYears, oldOnly: rsBuilt.oldOnly.length } } : {}),
+  } } : {}),
 };
 fs.writeFileSync(path.join(outDir, 'about.json'), JSON.stringify(about, null, 1) + '\n');
 
@@ -188,10 +206,10 @@ const releaseOf = (dir: string, name: string): { name: string; tag: string; asse
 };
 const catalog = buildDataCatalog({
   files: catalogFiles,
-  releases: [releaseOf('reference-v0', '基準データ（概算要求書・予算書の CSV。公開分）'), releaseOf('mof-history-v0', '過去年度（FY2017〜FY2022 の予算書・決算書の CSV）'), releaseOf('rs-v0', '行政事業レビュー（RS）の CSV 3 ファイル'), releaseOf('p-portal-v0', '調達ポータルの落札実績の CSV（14 年度）')].filter(r => r !== null),
+  releases: [releaseOf('reference-v0', '基準データ（概算要求書・予算書の CSV。公開分）'), releaseOf('mof-history-v0', '過去年度（FY2017〜FY2022 の予算書・決算書の CSV）'), releaseOf('rs-v0', '行政事業レビュー（RS）の CSV 3 ファイル'), releaseOf('gyoukaku-v0', '昔の行政事業レビュー（行革事務局の主要事項のデータベース 2014〜2023 年度版を RS の CSV の形にしたもの）'), releaseOf('p-portal-v0', '調達ポータルの落札実績の CSV（14 年度）')].filter(r => r !== null),
 });
 fs.writeFileSync(path.join(outDir, 'index.json'), JSON.stringify(catalog, null, 1) + '\n');
 console.log(`wrote ${outputs.length + 2} files to ${outDir}`);
 console.log(`目: ${JSON.stringify(lifecycleMoku.stats)}`);
-if (rsBuilt) console.log(`RS: 事業 ${rsBuilt.jigyo.length}、額 ${rsBuilt.amounts.length}、項に結べた行 ${rsBuilt.links.length}、つなぎ ${JSON.stringify(rsLinkStats)}`);
+if (rsBuilt) console.log(`RS: 事業 ${rsBuilt.jigyo.length}（昔の DB にだけある ${rsBuilt.oldOnly.length}）、額 ${rsBuilt.amounts.length}（昔の年度 ${rsBuilt.oldRefs.length}）、項に結べた行 ${rsBuilt.links.length}、つなぎ ${JSON.stringify(rsLinkStats)}`);
 if (procurementBuilt) console.log(`落札実績: ${procurementBuilt.years.length} 年度、${procurementBuilt.years.reduce((n, y) => n + y.rows.length, 0)} 行（${procurementBuilt.meta.specEdition}、取得 ${procurementBuilt.meta.retrievedAt}）`);

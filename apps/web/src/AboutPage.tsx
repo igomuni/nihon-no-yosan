@@ -96,6 +96,15 @@ export function AboutPage() {
                   <a className={link} href={about.rs.termsUrl} target="_blank" rel="noopener noreferrer">{about.rs.authority}の利用規約</a>
                   （PDL1.0 に準拠）。事業 {about.rs.jigyo.toLocaleString()} 件、予算年度 FY{about.rs.years[0]}〜FY{about.rs.years[about.rs.years.length - 1]}。RS の事業数はシートの数で、予算事業の数と一致しないことがあります。RS の合計は、予算書・決算書の数値と必ずしも一致しません。
                 </p>
+                {about.rs.old && (
+                  <p>
+                    FY{about.rs.old.years[0]}〜FY{about.rs.old.years[about.rs.old.years.length - 1]} は、出典: 行政改革・効率化推進事務局ホームページ（
+                    <a className={link} href="https://www.gyoukaku.go.jp/index.html" target="_blank" rel="noopener noreferrer">https://www.gyoukaku.go.jp/index.html</a>
+                    ）の「行政事業レビューシートの主要事項のデータベース」（2014〜2023 年度版）を加工して作成。RS の CSV と同じ形に並べ直し、版をまたいで事業をつなぎ（事業番号・事業名・当初予算が合うものだけ）、RS の事業に結んだものです。RS に結べない {about.rs.old.oldOnly.toLocaleString()} 事業は「昔のみ」。元は百万円単位で、単位の書き誤りとみられる値も、元のまま載せています。利用条件は
+                    <a className={link} href={about.rs.old.termsUrl} target="_blank" rel="noopener noreferrer">{about.rs.old.authority}の利用規約</a>
+                    （PDL1.0 に準拠）。国や府省庁が作成した、加工していない情報ではありません。
+                  </p>
+                )}
               </section>
             )}
             {about.procurement && (

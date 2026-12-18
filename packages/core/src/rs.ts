@@ -23,6 +23,9 @@ export type RsAmountRow = [number, number, number | null, number | null, number 
 /** 予算書の項に結べた行（RS の 2-2）: [事業の添字, 予算年度, 項の添字, 目名（空のことがある）, 予算種別（空のことがある）, 予算額（円。空欄は null）] */
 export type RsLinkEntry = [number, number, number, string, string, number | null];
 
+/** 昔の年度の額の出どころ: [事業の添字, 予算年度, 版（昔の DB の年度版）, 旧事業番号, 府省庁（事業の府省庁と同じなら空）, 事業名（事業の名前と同じなら空）] */
+export type RsGyoukakuRef = [number, number, number, string, string, string];
+
 export interface RsJigyoData {
   /** 予算年度（2-1 に行のある年度） */
   years: number[];
@@ -32,6 +35,15 @@ export interface RsJigyoData {
   jigyo: [string, string, string, string, string][];
   amounts: RsAmountRow[];
   links: RsLinkEntry[];
+  /**
+   * 昔の行政事業レビュー（行革事務局の主要事項のデータベース、2014〜2023 年度版）から足した予算年度（`docs/guides/rs-tab.md` の「昔の年度」）。足さないビルドは空。
+   * その年度の額は、その年度を持つ最も新しい版の値（元は百万円単位）。事業は、確かなつなぎで、前後が 1 対 1 のときだけ同じ事業として線をつなぐ
+   */
+  oldYears: number[];
+  /** RS に無い（昔の DB にだけある）事業の添字。予算事業 ID の代わりに「旧{最後の版}-{府省庁}-{旧事業番号}」を持つ */
+  oldOnly: number[];
+  /** 昔の年度の額の出どころ（事業・年度ごと） */
+  oldRefs: RsGyoukakuRef[];
 }
 
 export interface RsIndex {
@@ -44,6 +56,28 @@ export interface RsIndex {
   linksOf: ReadonlyMap<string, readonly RsLinkEntry[]>;
   /** 執行額が、値のある全事業で 0 の年度（`RS_SPENT_UNFILLED_NOTE`）。画面は、この年度の執行額を値なし（「—」）にする */
   spentUnfilled: ReadonlySet<number>;
+  /** 昔の DB にだけある事業の添字 */
+  oldOnly: ReadonlySet<number>;
+  /** `${事業の添字}|${予算年度}` → 昔の年度の額の出どころ */
+  oldRefOf: ReadonlyMap<string, RsGyoukakuRef>;
+}
+
+/** 昔の年度の、画面の説明 */
+export const RS_OLD_SOURCE = '行政改革・効率化推進事務局「行政事業レビューシートの主要事項のデータベース」';
+/** 昔の DB にだけある事業の、画面の説明（ツールチップ） */
+export const RS_OLD_ONLY_NOTE = 'RS（2025・2026 年度版）に無い、昔の行政事業レビューにだけある事業（2023 年度版までに終わった事業と、RS の事業に確かにつなげなかった事業）';
+
+/** 選んだ予算年度の、一覧の上に出す説明。説明が要らない年度は null */
+export function rsYearBanner(index: RsIndex, year: number): string | null {
+  const d = index.data;
+  if (d.oldYears.length === 0) return null;
+  const first = d.years.find(y => !d.oldYears.includes(y));
+  if (d.oldYears.includes(year)) {
+    const base = `FY${year} は、${RS_OLD_SOURCE}（2014〜2023 年度版）の値（元は百万円単位）。同じ年度を載せた版のうち、最も新しい版の値を使う。RS の事業に確かにつなげた事業だけ、RS の事業と同じ行にした（ほかは「昔のみ」）。予算書の項へのつなぎは無い。`;
+    return year === d.oldYears[0] ? `${base}${year} 年度版には、百万円の欄に円で書いたとみられる値があり、合計が大きくふくらむ（元の値のまま）。` : base;
+  }
+  if (first !== undefined && year >= first && year <= 2023) return `FY${year} は RS（2025・2026 年度版）の値。RS の版にある事業だけで、それより前に終わった事業は入らない（FY${d.oldYears[d.oldYears.length - 1]} 以前と事業の数がつながらない）。`;
+  return null;
 }
 
 /** 執行額が全事業で 0 の年度の、画面の説明（ツールチップ） */
@@ -69,7 +103,8 @@ export function rsIndex(data: RsJigyoData): RsIndex {
     if (v !== 0) e.nonZero = true;
   }
   const spentUnfilled = new Set([...seen].filter(([, e]) => e.any && !e.nonZero).map(([y]) => y));
-  return { data, indexOf: new Map(data.jigyo.map((j, i) => [j[0], i])), amountsOf, linksOf, spentUnfilled };
+  const oldRefOf = new Map((data.oldRefs ?? []).map(r => [`${r[0]}|${r[1]}`, r]));
+  return { data, indexOf: new Map(data.jigyo.map((j, i) => [j[0], i])), amountsOf, linksOf, spentUnfilled, oldOnly: new Set(data.oldOnly ?? []), oldRefOf };
 }
 
 export const rsAmount = (row: RsAmountRow, key: RsAmountKey): number | null => row[RS_AMOUNTS.find(m => m.key === key)!.col] as number | null;
@@ -86,6 +121,8 @@ export interface RsListRow {
   major: string;
   /** その年度に、予算書の項に結べた項の数（結べた行を持つ項の数）。0 = 結べない */
   kouCount: number;
+  /** 昔の DB にだけある事業 */
+  oldOnly: boolean;
   /** 円。値が無いときは null */
   initial: number | null;
   supp: number | null;
@@ -101,7 +138,7 @@ export function rsListRows(index: RsIndex, year: number): RsListRow[] {
     const a = index.amountsOf.get(idx)?.find(x => x[1] === year);
     if (!a) return;
     const kouCount = new Set((index.linksOf.get(`${idx}|${year}`) ?? []).map(l => l[2])).size;
-    rows.push({ idx, id, name, ministry, bureau, major, kouCount, initial: a[2], supp: a[3], current: a[6], spent: rsAmountShown(index, a, 'spent'), request: a[9] });
+    rows.push({ idx, id, name, ministry, bureau, major, kouCount, oldOnly: index.oldOnly.has(idx), initial: a[2], supp: a[3], current: a[6], spent: rsAmountShown(index, a, 'spent'), request: a[9] });
   });
   return rows;
 }
