@@ -1,0 +1,185 @@
+name: dataset-release
+
+# データセットを元ファイルから作り直して GitHub Releases に置き、datasets/<データセット>/ の manifest.json・release.json を更新する。
+# 手順と注意は docs/guides/web-publish.md の「Actions でデータセットを作る」。データセットごとの作り方は scripts/datasets/<データセット>/。
+# - Actions のタブから手で動かす（Run workflow）。タグを空にすると、今の release.json のタグの次（-rN の N を 1 増やす）にする。
+# - 作り直した manifest.json が今のもの（release.json の manifestSha256）と同じなら、リリースも PR も作らずに終わる（force で作る）。
+# - main で動かすと、更新を draft PR（ブランチ data/<タグ>）にする。作業ブランチで動かすと、そのブランチに積む。
+# - 順序（Releases に置いてから release.json を main に入れる）は、このワークフローが守る。PR のマージは人が行う。
+# - データセットを足すときは、scripts/datasets/<名前>/fetch.sh と build.sh を作り、下の options に名前を足す（scripts/datasets/README.md）。
+on:
+  workflow_dispatch:
+    inputs:
+      dataset:
+        description: 'データセット'
+        type: choice
+        options:
+          - gyoukaku-v0
+          - rs-v0
+        required: true
+      tag:
+        description: 'リリースのタグ（空なら今のタグの次の -rN）'
+        required: false
+        default: ''
+      refresh_inputs:
+        description: '元ファイルが出し直されていたら、inputs.json を書き直して進める（既定は、記録と違えば止まる）'
+        type: boolean
+        required: false
+        default: false
+      force:
+        description: 'manifest が変わらなくてもリリースを作る'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: dataset-release-${{ inputs.dataset }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      DATASET: ${{ inputs.dataset }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      - name: Decide the tag
+        id: tag
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f "scripts/datasets/$DATASET/build.sh" ] || { echo "::error::scripts/datasets/$DATASET/build.sh が無い"; exit 1; }
+          current=$(node -p "require('./datasets/$DATASET/release.json').tag")
+          if [ -n "$INPUT_TAG" ]; then
+            tag=$INPUT_TAG
+          elif [[ "$current" =~ ^(.*)-r([0-9]+)$ ]]; then
+            tag="${BASH_REMATCH[1]}-r$((BASH_REMATCH[2] + 1))"
+          else
+            tag="$current-r2"
+          fi
+          [[ "$tag" =~ ^dataset-$DATASET(-r[0-9]+)?$ ]] || { echo "::error::タグの形が違う: $tag（dataset-$DATASET か dataset-$DATASET-rN）"; exit 1; }
+          if gh release view "$tag" >/dev/null 2>&1; then echo "::error::リリース $tag はもうある（同じタグは差し替えない）"; exit 1; fi
+          echo "current=$current" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "$DATASET: 今のタグ $current → 作るタグ $tag" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Fetch the source files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REFRESH_INPUTS: ${{ inputs.refresh_inputs }}
+        run: |
+          # サイトに届かないときのために、元ファイルを置いたリリース dataset-<名前>-inputs があれば渡す
+          fallback=""
+          if gh release view "dataset-$DATASET-inputs" >/dev/null 2>&1; then fallback="dataset-$DATASET-inputs"; fi
+          bash "scripts/datasets/$DATASET/fetch.sh" "$RUNNER_TEMP/raw" "$fallback"
+
+      - name: Build the dataset
+        run: bash "scripts/datasets/$DATASET/build.sh" "$RUNNER_TEMP/raw" "$RUNNER_TEMP/work" "$RUNNER_TEMP/out" "${{ steps.tag.outputs.tag }}"
+
+      - name: Verify the tar.gz against the manifest
+        run: |
+          asset=$(node -p "require('$RUNNER_TEMP/out/release.json').asset")
+          mkdir -p "$RUNNER_TEMP/verify"
+          tar -xzf "$RUNNER_TEMP/out/$asset" -C "$RUNNER_TEMP/verify"
+          node packages/pipeline/src/migrate/verify.ts "$RUNNER_TEMP/verify" "datasets/$DATASET/manifest.json"
+          echo "asset=$asset" >> "$GITHUB_ENV"
+
+      - name: Compare with the current release
+        id: diff
+        env:
+          FORCE: ${{ inputs.force }}
+        run: |
+          old=$(git show "HEAD:datasets/$DATASET/release.json" | node -p "JSON.parse(require('fs').readFileSync(0,'utf8')).manifestSha256")
+          new=$(node -p "require('$RUNNER_TEMP/out/release.json').manifestSha256")
+          git diff --stat -- "datasets/$DATASET"
+          if [ "$old" = "$new" ] && [ "$FORCE" != "true" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "manifest は今のリリース（${{ steps.tag.outputs.current }}）と同じ。リリースも PR も作らない。" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Keep the records (manifest, release.json, checks)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.dataset }}-${{ steps.tag.outputs.tag }}
+          if-no-files-found: ignore
+          path: |
+            ${{ runner.temp }}/out/checks
+            ${{ runner.temp }}/out/release.json
+            ${{ runner.temp }}/out/manifest.json
+
+      - name: Create the release
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          notes="scripts/datasets/$DATASET/release-notes.md"
+          {
+            cat "$notes"
+            echo
+            echo "GitHub Actions（${GITHUB_WORKFLOW}、run ${GITHUB_RUN_ID}、commit ${GITHUB_SHA}）で、元ファイルから作り直した。"
+          } > "$RUNNER_TEMP/notes.md"
+          gh release create "$TAG" "$RUNNER_TEMP/out/$asset" --target "$GITHUB_SHA" --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md" --latest=false
+          # 置いたものを取り直して、release.json の SHA-256 と照合する
+          mkdir -p "$RUNNER_TEMP/check-dl"
+          gh release download "$TAG" --pattern "$asset" --dir "$RUNNER_TEMP/check-dl"
+          echo "$(node -p "require('$RUNNER_TEMP/out/release.json').sha256")  $RUNNER_TEMP/check-dl/$asset" | sha256sum --check
+
+      - name: Commit manifest.json and release.json (PR on main, or onto the branch it ran on)
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+          CURRENT: ${{ steps.tag.outputs.current }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          cp "$RUNNER_TEMP/out/release.json" "datasets/$DATASET/release.json"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "datasets/$DATASET"
+          msg="data($DATASET): manifest and release.json for $TAG"
+          if [ "$GITHUB_REF_NAME" != "$DEFAULT_BRANCH" ]; then
+            # 作業ブランチで動かしたとき: そのブランチに積む（ブランチの PR に、コードの変更と一緒に入る）
+            git commit -m "$msg"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+            echo "ブランチ \`$GITHUB_REF_NAME\` に、$TAG の更新を積んだ。" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          branch="data/$TAG"
+          git switch -c "$branch"
+          git commit -m "$msg"
+          git push origin "$branch"
+          body="$RUNNER_TEMP/pr.md"
+          {
+            echo "Before: 画面は、$DATASET のリリース $CURRENT を読む。"
+            echo
+            echo "After: リリース $TAG（Actions で元ファイルから作り直したもの）を読む。"
+            echo
+            echo "ワークフロー dataset-release（run ${GITHUB_RUN_ID}）が、元ファイルを inputs.json と照合し、データセットを作り、tar.gz を展開して manifest と全件照合してから、リリースを置いた（置いたものを取り直して SHA-256 も照合した）。記録は run の Artifacts にある。"
+            if git diff --name-only HEAD~1 | grep -q 'inputs.json'; then
+              echo
+              echo "inputs.json も書き直した（元ファイルが出し直されていた）。note の日付や説明は、必要なら手で直す。"
+            fi
+            echo
+            echo '```'
+            git diff --stat HEAD~1
+            echo '```'
+          } > "$body"
+          if ! gh pr create --draft --base "$DEFAULT_BRANCH" --head "$branch" --title "$msg" --body-file "$body"; then
+            echo "::warning::PR を作れなかった（Settings → Actions → General の「Allow GitHub Actions to create and approve pull requests」が切れている可能性）。ブランチ $branch から PR を作ってください。"
+            echo "ブランチ \`$branch\` を push した。PR はそこから作る: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/${DEFAULT_BRANCH}...$branch" >> "$GITHUB_STEP_SUMMARY"
+          fi
