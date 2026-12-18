@@ -23,10 +23,12 @@ export type RsAmountRow = [number, number, number | null, number | null, number 
 /**
  * 昔の年度（昔の行政事業レビューの予算内訳）を、目名で予算書の項に結んだときの手がかり（`docs/guides/rs-link.md` の「昔の年度（目名でつなぐ）」）。
  * `moku` = その目名の目を持つ項が 1 つ。`mokuAmount` = 候補のうち、予算書の目の額が行の額以上の項が 1 つ。`mokuRsKou` = 候補のうち、同じ事業の RS の項名の項が 1 つ。
- * `mokuBureau` = 候補のうち、組織が局・庁と同じ項が 1 つ。`kouName` = 目の欄に項名が書いてあった
+ * `mokuBureau` = 候補のうち、組織が局・庁と同じ項が 1 つ。`kouName` = 目の欄に項名が書いてあった。`kou` = 予算内訳の項の欄（2023 年度版から）の名前で結んだ。
+ * RS の 2021〜2023 年度のうち、RS の 2-2 で項に結べない事業・年度も、昔の DB の予算内訳で結ぶ（`docs/guides/rs-link.md`）
  */
-export type RsOldLinkBasis = 'moku' | 'mokuAmount' | 'mokuRsKou' | 'mokuBureau' | 'kouName';
+export type RsOldLinkBasis = 'kou' | 'moku' | 'mokuAmount' | 'mokuRsKou' | 'mokuBureau' | 'kouName';
 export const RS_OLD_LINK_BASIS_LABEL: Record<RsOldLinkBasis, string> = {
+  kou: '昔の行政事業レビュー（2023 年度版）の予算内訳の項の名前で結んだ',
   moku: '目名で結んだ（府省庁・会計が同じで、その目名の目を持つ項が 1 つ）',
   mokuAmount: '目名で結んだ（その目名の目を持つ項が複数あり、予算書の目の額が、この行の額以上の項が 1 つ）',
   mokuRsKou: '目名で結んだ（その目名の目を持つ項が複数あり、同じ事業の RS（2021 年度以降）にある項名の項が 1 つ）',

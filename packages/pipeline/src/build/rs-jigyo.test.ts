@@ -117,6 +117,15 @@ describe('buildRsJigyo', () => {
     expect(d.oldRefs).toEqual([[0, 2019, 2021, '2021-府-20-2', '', ''], [0, 2020, 2022, '2022-府-21-2', '', ''], [1, 2020, 2021, '2021-府-20-3', '', '']]);
     expect(d.lineage?.seriesOf.get('2021|2')).toBe('RS:1');
     expect(d.accounts).toEqual([]);
+    // RS の 2021〜2023 年度: RS の 2-2 で項に結べない事業・年度だけ、系列の昔の DB の版の予算内訳で結ぶ（2022 年度は RS の行があるので使わない）
+    const bud = (y: number, moku: string, kouName = ''): Record<string, string> => ({ '旧DB:シート行': '2', 予算年度: String(y), 予算種別: '当初予算', 目: moku, 項: kouName, '予算額(歳出予算項目ごと)': '5' });
+    const gk3 = gk.map(e => ({ ...e, overview: e.overview.map(r => ({ ...r, '旧DB:会計区分': '一般会計' })), budget: e.edition === 2023 ? [bud(2023, '庁費', '内閣府共通費')] : e.edition === 2022 ? [bud(2022, '庁費')] : [] }));
+    const kz = (year: number): { id: string; year: number; account: 'general'; ministry: string; org: string; specialAccount: string; subAccount: string; code: string; name: string; seenIn: ['budget'] } => ({ id: `K${year}`, year, account: 'general', ministry: '内閣府', org: '内閣本府', specialAccount: '', subAccount: '', code: '', name: '内閣府共通費', seenIn: ['budget'] });
+    const book = { kous: [kz(2022), kz(2023)], moku: [['K2022', '庁費', 1], ['K2023', '庁費', 1]] as const };
+    const d3 = buildRsJigyo([src({ overview: [ov({ 府省庁: '内閣府' })], summary: rsSummary, links: [lk({ year: 2022, kouId: 'K2022' })] })], gk3, book);
+    expect(d3.links.filter(l => l[1] >= 2021).map(l => [l[1], d3.kous[l[2]], l[6]])).toEqual([[2022, 'K2022', ''], [2023, 'K2023', 'kou']]);
+    expect(d3.oldLink?.stats.rsYears[2022]).toEqual({ total: 1, rsLinked: 1, withReport: 0, linked: 0 });
+    expect(d3.oldLink?.stats.rsYears[2023]).toEqual({ total: 1, rsLinked: 0, withReport: 1, linked: 1 });
     // 昔のみの事業で、事業名が「経理」で終わるもの（特別会計の経理の行）に印を付ける
     const gk2 = gk.map(e => (e.edition === 2021 ? { ...e, overview: [e.overview[0]!, g1(2021, 3, { 事業名: '国債整理基金の経理' })] } : e));
     expect(buildRsJigyo([src({ overview: [ov({ 府省庁: '内閣府' })], summary: rsSummary })], gk2).accounts).toEqual([1]);
