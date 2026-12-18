@@ -103,7 +103,7 @@ export function RsDetail({ rs, loading, failed, id, year, kouOf, onYear, onOpenK
         <h3 className="font-semibold">FY{year} の予算書の項・目</h3>
         {!hasYear && <p className="text-neutral-500">この事業は、FY{year} の RS のデータが無い。</p>}
         {hasYear && oldNote(year) && byKou.size > 0 && <p className="text-neutral-500">FY{year} は昔の行政事業レビューの予算内訳（当初予算の目）を、目名で予算書の項に結んだもの（項の欄が無いため）。目の行のツールチップに、結んだ手がかり。結べなかった目は出していない。</p>}
-        {hasYear && oldNote(year) && byKou.size === 0 && <p className="text-neutral-500">{!rs.oldLinkYears.has(year) ? `FY${year} は昔の行政事業レビューの値で、この年度の予算書のデータが無いので、項に結んでいない。` : 'FY' + year + ' は昔の行政事業レビューの値で、予算内訳の目名から、予算書の項を 1 つに決められなかった（その版に予算内訳の行が無い、目名が予算書に無い、同じ目名の項が複数ある、など）。'}</p>}
+        {hasYear && oldNote(year) && byKou.size === 0 && <p className="text-neutral-500">{!rs.oldLinkYears.has(year) ? `FY${year} は昔の行政事業レビューの値で、この年度の予算内訳（目）か予算書のデータが無いので、項に結んでいない。` : 'FY' + year + ' は昔の行政事業レビューの値で、予算内訳の目名から、予算書の項を 1 つに決められなかった（その版に予算内訳の行が無い、目名が予算書に無い、同じ目名の項が複数ある、など）。'}</p>}
         {hasYear && !oldNote(year) && byKou.size === 0 && <p className="text-neutral-500">予算書の項に結べた行が無い（RS に項の記載が無い、予算書に同じ項が無い、同名の項が複数ある）。</p>}
         {[...byKou].map(([k, entries]) => {
           const kou = kouOf.get(rs.data.kous[k]!);

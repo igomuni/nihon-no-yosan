@@ -81,7 +81,7 @@ export interface RsIndex {
   oldOnly: ReadonlySet<number>;
   /** `${事業の添字}|${予算年度}` → 昔の年度の額の出どころ */
   oldRefOf: ReadonlyMap<string, RsGyoukakuRef>;
-  /** 昔の年度のうち、目名で予算書の項に結んだ行がある年度（予算書のデータがある年度。今は 2017〜2020） */
+  /** 昔の年度のうち、目名で予算書の項に結んだ行がある年度（予算書のデータがある年度。今は 2015〜2020） */
   oldLinkYears: ReadonlySet<number>;
   /** 特別会計の経理の行の添字（`RsJigyoData.accounts`） */
   accounts: ReadonlySet<number>;

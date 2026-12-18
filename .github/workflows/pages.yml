@@ -2,7 +2,7 @@ name: pages
 
 # main に入ったら、GitHub Releases の基準データ（公開分）から画面用の JSON を作り、GitHub Pages に公開する。
 # 基準データは datasets/reference-v0/release.json の SHA-256 で固定し、公開分の manifest（datasets/reference-v0/published-manifest.json）で全ファイルを照合する。
-# 過去年度（FY2017〜FY2022）の予算書・決算書のデータも、同じやり方（datasets/mof-history-v0/release.json と manifest.json）で取り込む。
+# 過去年度（FY2014〜FY2022）の予算書・決算書のデータも、同じやり方（datasets/mof-history-v0/release.json と manifest.json）で取り込む。
 # 調達ポータルの落札実績（datasets/p-portal-v0）も同じ。
 # 昔の行政事業レビュー（datasets/gyoukaku-v0）も同じ。RS のタブに 2014〜2020 年度を足すのに使う。
 on:
