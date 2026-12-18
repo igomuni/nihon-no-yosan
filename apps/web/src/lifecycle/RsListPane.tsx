@@ -34,7 +34,7 @@ function Amount({ v, why }: { v: number | null; why?: string | null }) {
 }
 
 /** 事業の一覧（中ペインの「RS」）。項に結べない事業も含める */
-export function RsListPane({ items, loading, failed, sortKey, sortDir, onSort, selectedId, onSelect, summarySelected, onSelectSummary, widths, onWidthsChange, yearNote, spentNote, banner }: {
+export function RsListPane({ items, loading, failed, sortKey, sortDir, onSort, selectedId, onSelect, summarySelected, onSelectSummary, widths, onWidthsChange, yearNote, spentNote }: {
   /** 絞り込み・並べ替え済み */
   items: readonly RsListRow[];
   loading: boolean;
@@ -53,8 +53,6 @@ export function RsListPane({ items, loading, failed, sortKey, sortDir, onSort, s
   yearNote: string | null;
   /** 選んだ年度の執行額が、値のある全事業で 0 のときの説明（そうでなければ null） */
   spentNote: string | null;
-  /** 一覧の上に出す、選んだ年度のデータの説明（昔の年度など。要らなければ null） */
-  banner?: string | null;
 }) {
   const selectedIdx = selectedId === null ? -1 : items.findIndex(x => x.id === selectedId);
   useListKeys(items.length, selectedIdx, i => onSelect(items[i]!));
@@ -94,7 +92,6 @@ export function RsListPane({ items, loading, failed, sortKey, sortDir, onSort, s
   if (loading) return <p className="p-4 text-xs text-neutral-500">RS の事業を読み込み中…</p>;
   return (
     <div className="flex h-full min-h-0 flex-col">
-      {banner && <p className="shrink-0 border-b border-amber-200 bg-amber-50 px-3 py-1.5 text-[11px] text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200">{banner}</p>}
       <div ref={scrollRef} data-pane="list" tabIndex={-1} className="min-h-0 flex-1 overflow-auto outline-0 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-500/50">
         <table className="border-collapse text-xs" style={{ width: tableWidth, tableLayout: 'fixed' }}>
           <colgroup>{COLS.map(c => <col key={c.key} style={{ width: widthOf(c.key) }} />)}</colgroup>

@@ -61,7 +61,6 @@ import {
   filterRsRows,
   rsIndex,
   rsListRows,
-  rsYearBanner,
   sortRsRows,
   type RsFilters,
   type RsIndex,
@@ -404,7 +403,7 @@ export function LifecyclePage() {
       <main className="grid min-h-0 flex-1 grid-cols-1 gap-3 px-3 pb-3 lg:grid-cols-[240px_minmax(0,1fr)] xl:flex xl:gap-0">
         <section aria-label="フィルタ" className={`${pane} overflow-hidden xl:w-[var(--fw)] xl:shrink-0`} style={{ '--fw': `${filterWidth}px` } as CSSProperties}>
           {view === 'rs'
-            ? <RsFilterPane ministries={rsMinistries} rows={rsYearRows} filters={rsFilters} onChange={setRsFilters} />
+            ? <RsFilterPane ministries={rsMinistries} rows={rsYearRows} filters={rsFilters} onChange={setRsFilters} hasAccounts={(rs?.accounts.size ?? 0) > 0} />
             : <LifecycleFilterPane allKous={data?.kous ?? NO_KOUS} inYear={inYear} patternCounts={patternCounts} unsettledCount={unsettledCount} codeOptions={codeOptions} filters={filters} onChange={f => { setFilters(f); setSelectedId(null); setSelectedJikou(null); setSelectedMoku(null); }} />}
         </section>
         <Splitter label="フィルタの幅" width={filterWidth} limits={FILTER_WIDTH} dir={1} onChange={setFilterWidth} />
@@ -418,7 +417,7 @@ export function LifecyclePage() {
           </div>
           <div className="min-h-0 flex-1 overflow-hidden">
             {view === 'rs'
-              ? <RsListPane items={rsList} loading={rsState === 'loading'} failed={rsState === 'error'} sortKey={rsSortKey} sortDir={rsSortDir} onSort={onRsSort} selectedId={agg ? null : selectedRs} onSelect={r => { setAggView(null); setSelectedRs(r.id); }} summarySelected={agg} onSelectSummary={() => { setSelectedRs(null); setAggView(view); }} widths={rsColumnWidths} onWidthsChange={setRsColumnWidths} spentNote={rs && rs.spentUnfilled.has(activeYear) ? RS_SPENT_UNFILLED_NOTE : null} yearNote={rs && !rs.data.years.includes(activeYear) ? `FY${activeYear} の RS のデータは無い（RS の予算年度は ${rs.data.years[0]}〜${rs.data.years[rs.data.years.length - 1]}）。` : null} banner={rs ? rsYearBanner(rs, activeYear) : null} />
+              ? <RsListPane items={rsList} loading={rsState === 'loading'} failed={rsState === 'error'} sortKey={rsSortKey} sortDir={rsSortDir} onSort={onRsSort} selectedId={agg ? null : selectedRs} onSelect={r => { setAggView(null); setSelectedRs(r.id); }} summarySelected={agg} onSelectSummary={() => { setSelectedRs(null); setAggView(view); }} widths={rsColumnWidths} onWidthsChange={setRsColumnWidths} spentNote={rs && rs.spentUnfilled.has(activeYear) ? RS_SPENT_UNFILLED_NOTE : null} yearNote={rs && !rs.data.years.includes(activeYear) ? `FY${activeYear} の RS のデータは無い（RS の予算年度は ${rs.data.years[0]}〜${rs.data.years[rs.data.years.length - 1]}）。` : null} />
               : view === 'moku'
               ? <LifecycleMokuListPane items={mokuList} codes={codeTables} loading={mokuState === 'loading'} failed={mokuState === 'error'} sortKey={mokuSortKey} sortDir={mokuSortDir} onSort={onMokuSort} selectedNode={agg ? null : selectedMokuNode} onSelect={r => { setAggView(null); setSelectedMoku(mokuSelectionKey(moku!, r.node)); }} summarySelected={agg} onSelectSummary={() => { setSelectedMoku(null); setAggView(view); }} widths={mokuColumnWidths} onWidthsChange={setMokuColumnWidths} suppNote={mokuWhy} />
               : view === 'jikou'
