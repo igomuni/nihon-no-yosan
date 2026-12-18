@@ -109,9 +109,13 @@ export const DATA_COLUMNS: Record<string, Record<string, DataColumn[]>> = {
       col('jigyo', 'number', '事業の添字（jigyo の配列の位置）'),
       col('year', 'number', '予算年度（西暦）'),
       col('kou', 'number', '項の添字（このファイルの kous の配列の位置）'),
-      col('moku', 'string', 'RS の歳出予算項目の目名（空のことがある）'),
+      col('moku', 'string', 'RS の歳出予算項目の目名（空のことがある）。昔の年度は、昔の DB の予算内訳の目の欄の文字（元のまま）'),
       col('kind', 'string', '予算種別（当初予算・第1次補正予算・前年度から繰越し・予備費等1 など。空のことがある）'),
       col('yen', 'number | null', '予算額（歳出予算項目ごと）', { unit: '円' }),
+      col('basis', 'string', '昔の年度（2020 年度以前）の行の、目名で項に結んだ手がかり（rs-link.md の「昔の年度（目名でつなぐ）」）。RS の 2-2 の行（項名で結んだ）は空', {
+        values: ['', 'moku', 'mokuAmount', 'mokuRsKou', 'mokuBureau', 'kouName'],
+        valueLabels: { '': 'RS の 2-2 の項名で結んだ', moku: '目名の目を持つ項が 1 つ', mokuAmount: '候補のうち、予算書の目の額が行の額以上の項が 1 つ', mokuRsKou: '候補のうち、同じ事業の RS の項名の項が 1 つ', mokuBureau: '候補のうち、組織が局・庁と同じ項が 1 つ', kouName: '目の欄に項名が書いてあった' },
+      }),
     ],
     oldRefs: [
       col('jigyo', 'number', '事業の添字（jigyo の配列の位置）'),

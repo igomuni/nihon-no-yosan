@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { RS_AMOUNTS, RS_CARRY_OUT_NOTE, RS_OLD_ONLY_NOTE, RS_OLD_SOURCE, RS_SPENT_UNFILLED_NOTE, formatSen, rsAmountShown, type LifecycleKou, type RsIndex } from '@nihon-no-yosan/core';
+import { RS_AMOUNTS, RS_CARRY_OUT_NOTE, RS_OLD_LINK_BASIS_LABEL, RS_OLD_ONLY_NOTE, RS_OLD_SOURCE, RS_SPENT_UNFILLED_NOTE, formatSen, rsAmountShown, type LifecycleKou, type RsIndex } from '@nihon-no-yosan/core';
 import { useYearKeys } from '../components/useListKeys.ts';
 import { TrendChart, type TrendPoint } from './charts.tsx';
 import { kouTitle, num, td, th } from './shared.ts';
@@ -102,7 +102,8 @@ export function RsDetail({ rs, loading, failed, id, year, kouOf, onYear, onOpenK
       <section className="flex flex-col gap-2" aria-label="予算書の項・目">
         <h3 className="font-semibold">FY{year} の予算書の項・目</h3>
         {!hasYear && <p className="text-neutral-500">この事業は、FY{year} の RS のデータが無い。</p>}
-        {hasYear && oldNote(year) && <p className="text-neutral-500">FY{year} は昔の行政事業レビューの値で、予算書の項へのつなぎはまだ作っていない。</p>}
+        {hasYear && oldNote(year) && byKou.size > 0 && <p className="text-neutral-500">FY{year} は昔の行政事業レビューの予算内訳（当初予算の目）を、目名で予算書の項に結んだもの（項の欄が無いため）。目の行のツールチップに、結んだ手がかり。結べなかった目は出していない。</p>}
+        {hasYear && oldNote(year) && byKou.size === 0 && <p className="text-neutral-500">{!rs.oldLinkYears.has(year) ? `FY${year} は昔の行政事業レビューの値で、この年度の予算書のデータが無いので、項に結んでいない。` : 'FY' + year + ' は昔の行政事業レビューの値で、予算内訳の目名から、予算書の項を 1 つに決められなかった（その版に予算内訳の行が無い、目名が予算書に無い、同じ目名の項が複数ある、など）。'}</p>}
         {hasYear && !oldNote(year) && byKou.size === 0 && <p className="text-neutral-500">予算書の項に結べた行が無い（RS に項の記載が無い、予算書に同じ項が無い、同名の項が複数ある）。</p>}
         {[...byKou].map(([k, entries]) => {
           const kou = kouOf.get(rs.data.kous[k]!);
@@ -117,7 +118,7 @@ export function RsDetail({ rs, loading, failed, id, year, kouOf, onYear, onOpenK
                 <tbody>
                   {entries.map((l, i) => (
                     <tr key={i} className="border-t border-neutral-100 dark:border-neutral-800">
-                      <td className={td}>{l[3] || <span className="text-neutral-400">（目の記載なし）</span>}</td>
+                      <td className={td} title={l[6] ? RS_OLD_LINK_BASIS_LABEL[l[6]] : undefined}>{l[3] || <span className="text-neutral-400">（目の記載なし）</span>}{l[6] === 'kouName' && <span className="ml-1 text-[10px] text-neutral-400">（項名）</span>}</td>
                       <td className={td}>{l[4] || <span className="text-neutral-400">—</span>}</td>
                       <td className={`${num} ${l[5] === null ? 'text-neutral-300 dark:text-neutral-600' : ''}`} title={l[5] === null ? '値なし' : `${l[5].toLocaleString('ja-JP')} 円`}>{yen(l[5])}</td>
                     </tr>

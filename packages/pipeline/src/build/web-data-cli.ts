@@ -117,9 +117,12 @@ const rsBuilt = rsDirsFound.length > 0 ? (() => {
       if (!f) throw new Error(`昔の行政事業レビューの CSV が無い: ${re} (${dir})`);
       return readRsCsv(fs.readFileSync(path.join(dir, f), 'utf8'));
     };
-    return { edition, overview: csv(/^1-2_旧DB_\d{4}_基本情報_事業概要等\.csv$/), summary: csv(/^2-1_旧DB_\d{4}_予算・執行_サマリ\.csv$/) };
+    return { edition, overview: csv(/^1-2_旧DB_\d{4}_基本情報_事業概要等\.csv$/), summary: csv(/^2-1_旧DB_\d{4}_予算・執行_サマリ\.csv$/), budget: csv(/^2-2_旧DB_\d{4}_予算・執行_予算種別・歳出予算項目\.csv$/) };
   }) : [];
-  const { lineage, ...data } = buildRsJigyo(sources, gk);
+  // 昔の年度の項へのつなぎ（`rs-old-link.ts`）: 予算書の項と、政府案のある目
+  const book = { kous: lifecycle.kous, moku: lifecycleMoku.data.nodes.filter(n => n[5] !== null).map(n => [lifecycleMoku.data.kous[n[0]]!, n[2], n[5]] as const) };
+  const { lineage, oldLink, ...data } = buildRsJigyo(sources, gk, book);
+  if (oldLink) console.log(`昔の年度の項へのつなぎ（目名）: ${JSON.stringify(oldLink.stats)}`);
   if (lineage) console.log(`昔のレビュー: 版をまたぐつなぎ ${lineage.oldLinks.length}、RS へのつなぎ ${JSON.stringify(lineage.stats.rsLinks)}、RS の系列がたどり着いた版 ${JSON.stringify(lineage.stats.rsSeriesReach)}`);
   return data;
 })() : null;

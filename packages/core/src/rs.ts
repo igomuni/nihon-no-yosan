@@ -20,8 +20,24 @@ export type RsAmountKey = (typeof RS_AMOUNTS)[number]['key'];
 
 /** [事業の添字, 予算年度, 当初予算, 補正予算, 前年度からの繰越し, 予備費等, 歳出予算現額, 執行額, 翌年度への繰越し, 翌年度要求額]（RS の 2-1 の合計の行。円） */
 export type RsAmountRow = [number, number, number | null, number | null, number | null, number | null, number | null, number | null, number | null, number | null];
-/** 予算書の項に結べた行（RS の 2-2）: [事業の添字, 予算年度, 項の添字, 目名（空のことがある）, 予算種別（空のことがある）, 予算額（円。空欄は null）] */
-export type RsLinkEntry = [number, number, number, string, string, number | null];
+/**
+ * 昔の年度（昔の行政事業レビューの予算内訳）を、目名で予算書の項に結んだときの手がかり（`docs/guides/rs-link.md` の「昔の年度（目名でつなぐ）」）。
+ * `moku` = その目名の目を持つ項が 1 つ。`mokuAmount` = 候補のうち、予算書の目の額が行の額以上の項が 1 つ。`mokuRsKou` = 候補のうち、同じ事業の RS の項名の項が 1 つ。
+ * `mokuBureau` = 候補のうち、組織が局・庁と同じ項が 1 つ。`kouName` = 目の欄に項名が書いてあった
+ */
+export type RsOldLinkBasis = 'moku' | 'mokuAmount' | 'mokuRsKou' | 'mokuBureau' | 'kouName';
+export const RS_OLD_LINK_BASIS_LABEL: Record<RsOldLinkBasis, string> = {
+  moku: '目名で結んだ（府省庁・会計が同じで、その目名の目を持つ項が 1 つ）',
+  mokuAmount: '目名で結んだ（その目名の目を持つ項が複数あり、予算書の目の額が、この行の額以上の項が 1 つ）',
+  mokuRsKou: '目名で結んだ（その目名の目を持つ項が複数あり、同じ事業の RS（2021 年度以降）にある項名の項が 1 つ）',
+  mokuBureau: '目名で結んだ（その目名の目を持つ項が複数あり、組織が局・庁と同じ項が 1 つ）',
+  kouName: '目の欄に項名が書いてあり、その項に結んだ（予算書の目には結んでいない）',
+};
+/**
+ * 予算書の項に結べた行: [事業の添字, 予算年度, 項の添字, 目名（空のことがある）, 予算種別（空のことがある）, 予算額（円。空欄は null）, 昔の年度の手がかり]。
+ * RS の 2-2 の行は、項名で結ぶので、7 番目は空。昔の年度（2020 年度以前）の行は、昔の DB の予算内訳の行を目名で結んだもので、7 番目に手がかり
+ */
+export type RsLinkEntry = [number, number, number, string, string, number | null, RsOldLinkBasis | ''];
 
 /** 昔の年度の額の出どころ: [事業の添字, 予算年度, 版（昔の DB の年度版）, 旧事業番号, 府省庁（事業の府省庁と同じなら空）, 事業名（事業の名前と同じなら空）] */
 export type RsGyoukakuRef = [number, number, number, string, string, string];
@@ -65,6 +81,8 @@ export interface RsIndex {
   oldOnly: ReadonlySet<number>;
   /** `${事業の添字}|${予算年度}` → 昔の年度の額の出どころ */
   oldRefOf: ReadonlyMap<string, RsGyoukakuRef>;
+  /** 昔の年度のうち、目名で予算書の項に結んだ行がある年度（予算書のデータがある年度。今は 2017〜2020） */
+  oldLinkYears: ReadonlySet<number>;
   /** 特別会計の経理の行の添字（`RsJigyoData.accounts`） */
   accounts: ReadonlySet<number>;
 }
@@ -101,7 +119,8 @@ export function rsIndex(data: RsJigyoData): RsIndex {
   }
   const spentUnfilled = new Set([...seen].filter(([, e]) => e.any && !e.nonZero).map(([y]) => y));
   const oldRefOf = new Map((data.oldRefs ?? []).map(r => [`${r[0]}|${r[1]}`, r]));
-  return { data, indexOf: new Map(data.jigyo.map((j, i) => [j[0], i])), amountsOf, linksOf, spentUnfilled, oldOnly: new Set(data.oldOnly ?? []), oldRefOf, accounts: new Set(data.accounts ?? []) };
+  const oldLinkYears = new Set(data.links.filter(l => l[6]).map(l => l[1]));
+  return { data, indexOf: new Map(data.jigyo.map((j, i) => [j[0], i])), amountsOf, linksOf, spentUnfilled, oldOnly: new Set(data.oldOnly ?? []), oldRefOf, oldLinkYears, accounts: new Set(data.accounts ?? []) };
 }
 
 export const rsAmount = (row: RsAmountRow, key: RsAmountKey): number | null => row[RS_AMOUNTS.find(m => m.key === key)!.col] as number | null;
