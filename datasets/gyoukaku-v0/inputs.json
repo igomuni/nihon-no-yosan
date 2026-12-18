@@ -1,0 +1,67 @@
+{
+ "schema": "nihon-no-yosan/gyoukaku-inputs/v0",
+ "note": "行政改革・効率化推進事務局のサイト（www.gyoukaku.go.jp）の「行政事業レビューシートの主要事項のデータベース」の Excel（2014〜2023 年度版。2022・2023 年度版は zip）。各年度のページのリンクから取得した",
+ "downloadedAt": "2026-12-18T18:41:00Z",
+ "inputs": {
+  "database2014.xlsx": {
+   "year": 2014,
+   "url": "https://www.gyoukaku.go.jp/review/database/H26/database2014.xlsx",
+   "sha256": "6802641f8243d75d9fa6adb1992d948aa9ac473a2772d638ac8376ef44acca50",
+   "bytes": 7221484
+  },
+  "database2015.xlsx": {
+   "year": 2015,
+   "url": "https://www.gyoukaku.go.jp/review/database/H27/database2015.xlsx",
+   "sha256": "d2cdc32b5ef6de3b837b24ab7ef547975998f9a547024d19040b509266e844ba",
+   "bytes": 22161583
+  },
+  "database2016.xlsx": {
+   "year": 2016,
+   "url": "https://www.gyoukaku.go.jp/review/database/H28/database2016.xlsx",
+   "sha256": "92b18dce6ed8532afff4e201291f64d02616326515c597b4cf03f31c9d4529cc",
+   "bytes": 25971033
+  },
+  "database2017.xlsx": {
+   "year": 2017,
+   "url": "https://www.gyoukaku.go.jp/review/database/H29/database2017.xlsx",
+   "sha256": "58d0d9de983f3f2b7975acbfe772222607837c3fa70607702c1c1c14b0827049",
+   "bytes": 34990522
+  },
+  "database2018_220427.xlsx": {
+   "year": 2018,
+   "url": "https://www.gyoukaku.go.jp/review/database/H30/database2018_220427.xlsx",
+   "sha256": "9ab7784c7baaa945c9fcd907c63f917f97bae00ac102ddf817fa6136ea4d891b",
+   "bytes": 31302539
+  },
+  "database2019_220427.xlsx": {
+   "year": 2019,
+   "url": "https://www.gyoukaku.go.jp/review/database/R01/database2019_220427.xlsx",
+   "sha256": "37bfab1bbba346ea5784b268e8f7488f1d5892a37a6744f245a9715fe84a4bd5",
+   "bytes": 25168494
+  },
+  "database_220427.xlsx": {
+   "year": 2020,
+   "url": "https://www.gyoukaku.go.jp/review/database/R02/database_220427.xlsx",
+   "sha256": "b44c54b26c8eb82c7654fc058544ca5f6e2027abb000c568c8c16db33a67e5ed",
+   "bytes": 25819840
+  },
+  "database220524.xlsx": {
+   "year": 2021,
+   "url": "https://www.gyoukaku.go.jp/review/database/R03/database220524.xlsx",
+   "sha256": "7152694d0e99b3b64aa6790fd281116b8608f36f7441a90ce8d184f24a6dac4a",
+   "bytes": 25564434
+  },
+  "database240502.zip": {
+   "year": 2022,
+   "url": "https://www.gyoukaku.go.jp/review/database/R04/database240502.zip",
+   "sha256": "08f941243a2795b3e809286668bcb94103515b0e3e119b31e5f6c68e5d7e044d",
+   "bytes": 24197209
+  },
+  "database240918.zip": {
+   "year": 2023,
+   "url": "https://www.gyoukaku.go.jp/review/database/database240918.zip",
+   "sha256": "41c181fe18b6f72418bc6967dc1445ac258f3d7e17dc9624b0743a352ade19a4",
+   "bytes": 23796260
+  }
+ }
+}

@@ -23,6 +23,10 @@
 
 FY2017〜FY2022 の項・目の CSV は、基準データ（`reference-v0`）とは別のデータセット `mof-history-v0`（`data/dataset/mof-history-v0/`、git に入れない）に置く。入力の zip の記録と出力の SHA-256 は `datasets/mof-history-v0/`。作り方・確かめたこと・限界は `docs/guides/mof-history.md`。Releases の `dataset-mof-history-v0` に置いて、公開サイトにも出す（`docs/guides/web-publish.md`）。
 
+## 昔の行政事業レビュー（別のデータセット）
+
+RS システムの CSV より前（2014〜2023 年度版）の行政事業レビューシートは、行政改革・効率化推進事務局の「主要事項のデータベース」（Excel、`gyoukaku.go.jp`）にある。この事業シートを、RS の CSV と同じ表・列の形（1-2・2-1・2-2・5-1・5-3・5-4）にして、別のデータセット `gyoukaku-v0`（`data/dataset/gyoukaku-v0/`、git に入れない）に置く。支出先の表は、RS の支出先のデータセットと同じ規則で、個人名の可能性がある名前を伏せる。元ファイルの記録と出力の SHA-256 は `datasets/gyoukaku-v0/`。作り方・確かめたこと・限界は `docs/guides/gyoukaku.md`。利用条件は `datasets/terms.json` の `gyoukaku.go.jp`（`pdl1.0`）。Releases にはまだ置いていない。画面は読まない。
+
 ## 調達ポータルの落札実績（別のデータセット）
 
 画面「調達を観る」のデータ。調達ポータルの落札実績オープンデータ（全件データ）の zip を、`data/download/p-portal/` に原本のまま置き（git に入れない）、URL と SHA-256 を `manifest.json` に書く。zip を展開した CSV と manifest を、データセット `p-portal-v0`（`data/dataset/p-portal-v0/`。GitHub Releases の `dataset-p-portal-v0`）にする。画面用の JSON は `npm run build:data` が作る。作り方・検査・限界は `docs/guides/procurement.md`、配り方は `docs/guides/web-publish.md`。利用条件は `datasets/terms.json` の `p-portal.go.jp`（`gov-terms-2.0`）。
@@ -88,7 +92,7 @@ node packages/pipeline/src/migrate/verify.ts <基準データ> datasets/referenc
 
 | 状態 | ドメイン | 意味 |
 |---|---|---|
-| `pdl1.0` | 30（ページ本文を読んだ 29、サーバーが応答せず検索結果の説明だけ 1: 会計検査院） | [公共データ利用規約（第1.0版）](https://www.digital.go.jp/resources/open_data/public_data_license_v1.0)（PDL1.0。CC BY 4.0 と互換）。出典と、加工したこと・加工した者を書けば、加工したものを再配布できる。加工したものを、国が作った未加工の情報のように見せない |
+| `pdl1.0` | 32（ページ本文を読んだ 31、サーバーが応答せず検索結果の説明だけ 1: 会計検査院） | [公共データ利用規約（第1.0版）](https://www.digital.go.jp/resources/open_data/public_data_license_v1.0)（PDL1.0。CC BY 4.0 と互換）。出典と、加工したこと・加工した者を書けば、加工したものを再配布できる。加工したものを、国が作った未加工の情報のように見せない |
 | `diet-courts` | 5（衆議院・参議院・裁判所・裁判官弾劾裁判所・裁判官訴追委員会。ページ本文を読んだ 4、サーバーが応答せず検索結果の説明だけ 1: 裁判官訴追委員会） | 著作権法で認められる利用（私的使用・引用など）に限り、出所を明示して転載・複製できる。無断の改変はできない。規約の上では再配布は認められていない。名前・コード・額・頁の表（0004）と plain text（0005）は、著作物でない、または創作的な部分が小さいと判断して入れる |
 | `unconfirmed` | 0 | 利用条件を確かめられていない。公開しない |
 
@@ -98,6 +102,7 @@ node packages/pipeline/src/migrate/verify.ts <基準データ> datasets/referenc
 - 行政事業レビュー見える化サイト（RS システム、`rssystem.go.jp`）の利用規約（`https://rssystem.go.jp/terms`、2026-10-28 に本文を読んだ）は、PDL1.0 に準拠した利用条件。出典は「出典：行政事業レビュー見える化サイト（https://rssystem.go.jp）」、編集・加工したときはそのことも書く（国が作ったように見せない）。法人番号（国税庁）と根拠法令名（e-Gov）は、それぞれの提供元の条件に従う。
 - 国税庁法人番号公表サイト（`houjin-bangou.nta.go.jp`）の利用規約（`https://www.houjin-bangou.nta.go.jp/riyokiyaku/`、2026-11-04 に本文を読んだ）は、PDL1.0 に準拠した利用条件。出典は「出典：国税庁法人番号公表サイト（国税庁）（当該ページのURL）」、加工したときは、出典とは別に、加工したことも書く（国が作ったように見せない）。基本3情報の全件・差分ダウンロード、Web-API、英語表記登録には別の規約がある（読んでいない）。RS の CSV の法人番号に、この規約がかかるかは、未確認（RS の規約は、法人番号は国税庁の条件に従うとする）。
   CSV は、2024 年度版と 2025 年度版の 2 つ（`https://rssystem.go.jp/download-csv`。2025 年度版は「データは 2026 年 1 月 19 日時点」）。2023 年度以前のデータは、行革事務局の主要事項のデータベース（`gyoukaku.go.jp`）にある。運営・公開元の機関名は、読んだページに書かれていない（ユーザーはデジタル庁の分と確認。ページには出ない）。
+- 行政改革・効率化推進事務局（`gyoukaku.go.jp`）の利用規約（`https://www.gyoukaku.go.jp/riyoukiyaku/riyoukiyaku.html`、2026-12-19 に本文を読んだ）は、PDL1.0 に準拠した利用条件。出典の例は「出典：行政改革・効率化推進事務局ホームページ(https://www.gyoukaku.go.jp/index.html)」、加工したときはそのことも書く（国が作ったかのように見せない）。主要事項のデータベースのページには、各府省庁のレビューシートから作ったもので、内容を保証しない旨がある（`gyoukaku.md`）。
 
 **出典表記の例（PDL1.0）:** `出典：財務省「令和8年度予算書」（ページの URL）を加工して作成`。
 

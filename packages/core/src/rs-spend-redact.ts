@@ -77,7 +77,10 @@ export interface SpendRedactReport {
   maskedDistinctNames: number;
   freeTextNamesExcludedAsGeneric: number;
   freeTextNamesUsed: number;
+  /** 規則 5 で残す名前の数（`knownCorpNames` を渡したときは、それも含む） */
   corpNamesKeptByRule5: number;
+  /** 渡された `knownCorpNames` の数（渡したときだけ） */
+  knownCorpNames?: number;
   keptDistinctNamesWithoutCorpNumber: number;
   keptRowsWithoutCorpNumber: number;
   stat: Record<string, { rows: number; nameMaskedRows: number; addrMasked: number; freeCellsChanged: number; freeReplacements: number }>;
@@ -91,13 +94,21 @@ export interface SpendRedaction {
   keptNames: [string, number][];
 }
 
+export interface SpendRedactOptions {
+  /**
+   * 法人番号のある行に出る名前（規則 5）に足す、外から分かっている法人の名前。法人番号の列が無い・空の版（行革事務局の 2014・2015 年度版など）で、
+   * ほかの版で法人番号の付いていた名前を残すために使う。RS の支出先のデータセットでは使わない
+   */
+  knownCorpNames?: ReadonlySet<string>;
+}
+
 /** 4 つの表を読み、伏せる名前を決めて、伏せた表を返す */
-export function redactSpend(input: Record<SpendKey, readonly Rec[]>): SpendRedaction {
+export function redactSpend(input: Record<SpendKey, readonly Rec[]>, options: SpendRedactOptions = {}): SpendRedaction {
   const trim = (s: string | undefined): string => (s ?? '').trim();
   const ministries = new Set<string>();
   for (const k of SPEND_KEYS) for (const r of input[k]) if (r['府省庁']) ministries.add(trim(r['府省庁']));
 
-  const corpNames = new Set<string>();
+  const corpNames = new Set<string>(options.knownCorpNames ?? []);
   for (const k of ['5-1', '5-3', '5-4'] as const) {
     const c = NAME_COLS[k]!;
     for (const r of input[k]) {
@@ -179,6 +190,7 @@ export function redactSpend(input: Record<SpendKey, readonly Rec[]>): SpendRedac
       freeTextNamesExcludedAsGeneric: generic.length,
       freeTextNamesUsed: names.length,
       corpNamesKeptByRule5: corpNames.size,
+      ...(options.knownCorpNames ? { knownCorpNames: options.knownCorpNames.size } : {}),
       keptDistinctNamesWithoutCorpNumber: kept.size,
       keptRowsWithoutCorpNumber: [...kept.values()].reduce((a, b) => a + b, 0),
       stat,
