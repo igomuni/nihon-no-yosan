@@ -1,0 +1,814 @@
+{
+ "schema": "nihon-no-yosan/gyoukaku-manifest/v0",
+ "note": "行政改革・効率化推進事務局の「行政事業レビューシートの主要事項のデータベース」（2014〜2023 年度版の Excel）の事業シートを、行政事業レビュー見える化サイト（RS システム）の CSV の形（1-2・2-1・2-2・5-1・5-3・5-4）に組み替えた。加工は、(1) 列の組み替えと名前の付け替え（RS の列の名前。RS に無い列は「旧DB:」を付けて残す）、(2) 金額を百万円から円に、割合を百分率に、年度を西暦に直すこと、(3) 文字の正規化（NFKC）と前後の空白の除去、(4) 支出先の表で、個人名の可能性がある名前を伏せること（伏せた箇所は「非表示（個人名の可能性あり）」）。読めない値は空にした（元の値は直さない）。機械的な規則による加工で、取りこぼしや誤りがありうる。出典: 行政改革・効率化推進事務局ホームページ（https://www.gyoukaku.go.jp/index.html）の主要事項のデータベースを加工して作成。利用条件: https://www.gyoukaku.go.jp/riyoukiyaku/riyoukiyaku.html（PDL1.0 に準拠）。加工したものを、国（府省庁）が作ったように見せない。元ファイルの URL・SHA-256・取得日は datasets/gyoukaku-v0/inputs.json。作り方と限界は docs/guides/gyoukaku.md",
+ "source": {
+  "inputs": "inputs.json",
+  "terms": [
+   "https://www.gyoukaku.go.jp/riyoukiyaku/riyoukiyaku.html"
+  ]
+ },
+ "editions": {
+  "2014": {
+   "source": {
+    "file": "database2014.xlsx",
+    "year": 2014,
+    "url": "https://www.gyoukaku.go.jp/review/database/H26/database2014.xlsx",
+    "sha256": "6802641f8243d75d9fa6adb1992d948aa9ac473a2772d638ac8376ef44acca50",
+    "bytes": 7221484
+   },
+   "projects": 4739,
+   "redaction": {
+    "marker": "非表示（個人名の可能性あり）",
+    "maskedDistinctNames": 5399,
+    "freeTextNamesExcludedAsGeneric": 25,
+    "freeTextNamesUsed": 5266,
+    "corpNamesKeptByRule5": 95230,
+    "knownCorpNames": 95230,
+    "keptDistinctNamesWithoutCorpNumber": 22149,
+    "keptRowsWithoutCorpNumber": 56773,
+    "stat": {
+     "5-1": {
+      "rows": 67497,
+      "nameMaskedRows": 10677,
+      "addrMasked": 0,
+      "freeCellsChanged": 715,
+      "freeReplacements": 725
+     },
+     "5-2": {
+      "rows": 0,
+      "nameMaskedRows": 0,
+      "addrMasked": 0,
+      "freeCellsChanged": 0,
+      "freeReplacements": 0
+     },
+     "5-3": {
+      "rows": 0,
+      "nameMaskedRows": 0,
+      "addrMasked": 0,
+      "freeCellsChanged": 0,
+      "freeReplacements": 0
+     },
+     "5-4": {
+      "rows": 0,
+      "nameMaskedRows": 0,
+      "addrMasked": 0,
+      "freeCellsChanged": 0,
+      "freeReplacements": 0
+     }
+    }
+   }
+  },
+  "2015": {
+   "source": {
+    "file": "database2015.xlsx",
+    "year": 2015,
+    "url": "https://www.gyoukaku.go.jp/review/database/H27/database2015.xlsx",
+    "sha256": "d2cdc32b5ef6de3b837b24ab7ef547975998f9a547024d19040b509266e844ba",
+    "bytes": 22161583
+   },
+   "projects": 5365,
+   "redaction": {
+    "marker": "非表示（個人名の可能性あり）",
+    "maskedDistinctNames": 5358,
+    "freeTextNamesExcludedAsGeneric": 26,
+    "freeTextNamesUsed": 5213,
+    "corpNamesKeptByRule5": 95230,
+    "knownCorpNames": 95230,
+    "keptDistinctNamesWithoutCorpNumber": 23133,
+    "keptRowsWithoutCorpNumber": 61049,
+    "stat": {
+     "5-1": {
+      "rows": 73494,
+      "nameMaskedRows": 11144,
+      "addrMasked": 0,
+      "freeCellsChanged": 448,
+      "freeReplacements": 458
+     },
+     "5-2": {
+      "rows": 0,
+      "nameMaskedRows": 0,
+      "addrMasked": 0,
+      "freeCellsChanged": 0,
+      "freeReplacements": 0
+     },
+     "5-3": {
+      "rows": 36636,
+      "nameMaskedRows": 0,
+      "addrMasked": 0,
+      "freeCellsChanged": 375,
+      "freeReplacements": 378
+     },
+     "5-4": {
+      "rows": 0,
+      "nameMaskedRows": 0,
+      "addrMasked": 0,
+      "freeCellsChanged": 0,
+      "freeReplacements": 0
+     }
+    }
+   }
+  },
+  "2016": {
+   "source": {
+    "file": "database2016.xlsx",
+    "year": 2016,
+    "url": "https://www.gyoukaku.go.jp/review/database/H28/database2016.xlsx",
+    "sha256": "92b18dce6ed8532afff4e201291f64d02616326515c597b4cf03f31c9d4529cc",
+    "bytes": 25971033
+   },
+   "projects": 5221,
+   "redaction": {
+    "marker": "非表示（個人名の可能性あり）",
+    "maskedDistinctNames": 3797,
+    "freeTextNamesExcludedAsGeneric": 27,
+    "freeTextNamesUsed": 3681,
+    "corpNamesKeptByRule5": 95230,
+    "knownCorpNames": 95230,
+    "keptDistinctNamesWithoutCorpNumber": 2450,
+    "keptRowsWithoutCorpNumber": 6771,
+    "stat": {
+     "5-1": {
+      "rows": 76234,
+      "nameMaskedRows": 9602,
+      "addrMasked": 0,
+      "freeCellsChanged": 265,
+      "freeReplacements": 266
+     },
+     "5-2": {
+      "rows": 0,
+      "nameMaskedRows": 0,
+      "addrMasked": 0,
+      "freeCellsChanged": 0,
+      "freeReplacements": 0
+     },
+     "5-3": {
+      "rows": 37102,
+      "nameMaskedRows": 0,
+      "addrMasked": 0,
+      "freeCellsChanged": 308,
+      "freeReplacements": 308
+     },
+     "5-4": {
+      "rows": 2994,
+      "nameMaskedRows": 39,
+      "addrMasked": 0,
+      "freeCellsChanged": 5,
+      "freeReplacements": 5
+     }
+    }
+   }
+  },
+  "2017": {
+   "source": {
+    "file": "database2017.xlsx",
+    "year": 2017,
+    "url": "https://www.gyoukaku.go.jp/review/database/H29/database2017.xlsx",
+    "sha256": "58d0d9de983f3f2b7975acbfe772222607837c3fa70607702c1c1c14b0827049",
+    "bytes": 34990522
+   },
+   "projects": 5166,
+   "redaction": {
+    "marker": "非表示（個人名の可能性あり）",
+    "maskedDistinctNames": 3773,
+    "freeTextNamesExcludedAsGeneric": 27,
+    "freeTextNamesUsed": 3665,
+    "corpNamesKeptByRule5": 95230,
+    "knownCorpNames": 95230,
+    "keptDistinctNamesWithoutCorpNumber": 2214,
+    "keptRowsWithoutCorpNumber": 6002,
+    "stat": {
+     "5-1": {
+      "rows": 76332,
+      "nameMaskedRows": 9598,
+      "addrMasked": 0,
+      "freeCellsChanged": 337,
+      "freeReplacements": 347
+     },
+     "5-2": {
+      "rows": 0,
+      "nameMaskedRows": 0,
+      "addrMasked": 0,
+      "freeCellsChanged": 0,
+      "freeReplacements": 0
+     },
+     "5-3": {
+      "rows": 35920,
+      "nameMaskedRows": 0,
+      "addrMasked": 0,
+      "freeCellsChanged": 280,
+      "freeReplacements": 285
+     },
+     "5-4": {
+      "rows": 2732,
+      "nameMaskedRows": 30,
+      "addrMasked": 0,
+      "freeCellsChanged": 8,
+      "freeReplacements": 8
+     }
+    }
+   }
+  },
+  "2018": {
+   "source": {
+    "file": "database2018_220427.xlsx",
+    "year": 2018,
+    "url": "https://www.gyoukaku.go.jp/review/database/H30/database2018_220427.xlsx",
+    "sha256": "9ab7784c7baaa945c9fcd907c63f917f97bae00ac102ddf817fa6136ea4d891b",
+    "bytes": 31302539
+   },
+   "projects": 5148,
+   "redaction": {
+    "marker": "非表示（個人名の可能性あり）",
+    "maskedDistinctNames": 3841,
+    "freeTextNamesExcludedAsGeneric": 21,
+    "freeTextNamesUsed": 3736,
+    "corpNamesKeptByRule5": 95230,
+    "knownCorpNames": 95230,
+    "keptDistinctNamesWithoutCorpNumber": 2360,
+    "keptRowsWithoutCorpNumber": 6120,
+    "stat": {
+     "5-1": {
+      "rows": 78348,
+      "nameMaskedRows": 10121,
+      "addrMasked": 0,
+      "freeCellsChanged": 307,
+      "freeReplacements": 317
+     },
+     "5-2": {
+      "rows": 0,
+      "nameMaskedRows": 0,
+      "addrMasked": 0,
+      "freeCellsChanged": 0,
+      "freeReplacements": 0
+     },
+     "5-3": {
+      "rows": 35470,
+      "nameMaskedRows": 0,
+      "addrMasked": 0,
+      "freeCellsChanged": 264,
+      "freeReplacements": 271
+     },
+     "5-4": {
+      "rows": 2616,
+      "nameMaskedRows": 46,
+      "addrMasked": 0,
+      "freeCellsChanged": 5,
+      "freeReplacements": 5
+     }
+    }
+   }
+  },
+  "2019": {
+   "source": {
+    "file": "database2019_220427.xlsx",
+    "year": 2019,
+    "url": "https://www.gyoukaku.go.jp/review/database/R01/database2019_220427.xlsx",
+    "sha256": "37bfab1bbba346ea5784b268e8f7488f1d5892a37a6744f245a9715fe84a4bd5",
+    "bytes": 25168494
+   },
+   "projects": 5198,
+   "redaction": {
+    "marker": "非表示（個人名の可能性あり）",
+    "maskedDistinctNames": 3676,
+    "freeTextNamesExcludedAsGeneric": 19,
+    "freeTextNamesUsed": 3563,
+    "corpNamesKeptByRule5": 95230,
+    "knownCorpNames": 95230,
+    "keptDistinctNamesWithoutCorpNumber": 2211,
+    "keptRowsWithoutCorpNumber": 6012,
+    "stat": {
+     "5-1": {
+      "rows": 80840,
+      "nameMaskedRows": 10191,
+      "addrMasked": 0,
+      "freeCellsChanged": 299,
+      "freeReplacements": 312
+     },
+     "5-2": {
+      "rows": 0,
+      "nameMaskedRows": 0,
+      "addrMasked": 0,
+      "freeCellsChanged": 0,
+      "freeReplacements": 0
+     },
+     "5-3": {
+      "rows": 34306,
+      "nameMaskedRows": 0,
+      "addrMasked": 0,
+      "freeCellsChanged": 259,
+      "freeReplacements": 264
+     },
+     "5-4": {
+      "rows": 2505,
+      "nameMaskedRows": 32,
+      "addrMasked": 0,
+      "freeCellsChanged": 1,
+      "freeReplacements": 1
+     }
+    }
+   }
+  },
+  "2020": {
+   "source": {
+    "file": "database_220427.xlsx",
+    "year": 2020,
+    "url": "https://www.gyoukaku.go.jp/review/database/R02/database_220427.xlsx",
+    "sha256": "b44c54b26c8eb82c7654fc058544ca5f6e2027abb000c568c8c16db33a67e5ed",
+    "bytes": 25819840
+   },
+   "projects": 5445,
+   "redaction": {
+    "marker": "非表示（個人名の可能性あり）",
+    "maskedDistinctNames": 3770,
+    "freeTextNamesExcludedAsGeneric": 20,
+    "freeTextNamesUsed": 3679,
+    "corpNamesKeptByRule5": 95230,
+    "knownCorpNames": 95230,
+    "keptDistinctNamesWithoutCorpNumber": 2382,
+    "keptRowsWithoutCorpNumber": 6369,
+    "stat": {
+     "5-1": {
+      "rows": 82498,
+      "nameMaskedRows": 10050,
+      "addrMasked": 0,
+      "freeCellsChanged": 268,
+      "freeReplacements": 285
+     },
+     "5-2": {
+      "rows": 0,
+      "nameMaskedRows": 0,
+      "addrMasked": 0,
+      "freeCellsChanged": 0,
+      "freeReplacements": 0
+     },
+     "5-3": {
+      "rows": 35237,
+      "nameMaskedRows": 0,
+      "addrMasked": 0,
+      "freeCellsChanged": 221,
+      "freeReplacements": 226
+     },
+     "5-4": {
+      "rows": 2595,
+      "nameMaskedRows": 43,
+      "addrMasked": 0,
+      "freeCellsChanged": 7,
+      "freeReplacements": 7
+     }
+    }
+   }
+  },
+  "2021": {
+   "source": {
+    "file": "database220524.xlsx",
+    "year": 2021,
+    "url": "https://www.gyoukaku.go.jp/review/database/R03/database220524.xlsx",
+    "sha256": "7152694d0e99b3b64aa6790fd281116b8608f36f7441a90ce8d184f24a6dac4a",
+    "bytes": 25564434
+   },
+   "projects": 5440,
+   "redaction": {
+    "marker": "非表示（個人名の可能性あり）",
+    "maskedDistinctNames": 3335,
+    "freeTextNamesExcludedAsGeneric": 16,
+    "freeTextNamesUsed": 3267,
+    "corpNamesKeptByRule5": 95230,
+    "knownCorpNames": 95230,
+    "keptDistinctNamesWithoutCorpNumber": 2294,
+    "keptRowsWithoutCorpNumber": 5323,
+    "stat": {
+     "5-1": {
+      "rows": 80428,
+      "nameMaskedRows": 8033,
+      "addrMasked": 0,
+      "freeCellsChanged": 216,
+      "freeReplacements": 227
+     },
+     "5-2": {
+      "rows": 0,
+      "nameMaskedRows": 0,
+      "addrMasked": 0,
+      "freeCellsChanged": 0,
+      "freeReplacements": 0
+     },
+     "5-3": {
+      "rows": 34737,
+      "nameMaskedRows": 0,
+      "addrMasked": 0,
+      "freeCellsChanged": 180,
+      "freeReplacements": 187
+     },
+     "5-4": {
+      "rows": 2862,
+      "nameMaskedRows": 28,
+      "addrMasked": 0,
+      "freeCellsChanged": 5,
+      "freeReplacements": 5
+     }
+    }
+   }
+  },
+  "2022": {
+   "source": {
+    "file": "database240502.zip",
+    "year": 2022,
+    "url": "https://www.gyoukaku.go.jp/review/database/R04/database240502.zip",
+    "sha256": "08f941243a2795b3e809286668bcb94103515b0e3e119b31e5f6c68e5d7e044d",
+    "bytes": 24197209
+   },
+   "projects": 5394,
+   "redaction": {
+    "marker": "非表示（個人名の可能性あり）",
+    "maskedDistinctNames": 3505,
+    "freeTextNamesExcludedAsGeneric": 15,
+    "freeTextNamesUsed": 3423,
+    "corpNamesKeptByRule5": 95230,
+    "knownCorpNames": 95230,
+    "keptDistinctNamesWithoutCorpNumber": 2240,
+    "keptRowsWithoutCorpNumber": 5312,
+    "stat": {
+     "5-1": {
+      "rows": 79922,
+      "nameMaskedRows": 8808,
+      "addrMasked": 0,
+      "freeCellsChanged": 226,
+      "freeReplacements": 241
+     },
+     "5-2": {
+      "rows": 0,
+      "nameMaskedRows": 0,
+      "addrMasked": 0,
+      "freeCellsChanged": 0,
+      "freeReplacements": 0
+     },
+     "5-3": {
+      "rows": 34403,
+      "nameMaskedRows": 0,
+      "addrMasked": 0,
+      "freeCellsChanged": 238,
+      "freeReplacements": 248
+     },
+     "5-4": {
+      "rows": 2600,
+      "nameMaskedRows": 32,
+      "addrMasked": 0,
+      "freeCellsChanged": 6,
+      "freeReplacements": 6
+     }
+    }
+   }
+  },
+  "2023": {
+   "source": {
+    "file": "database240918.zip",
+    "year": 2023,
+    "url": "https://www.gyoukaku.go.jp/review/database/database240918.zip",
+    "sha256": "41c181fe18b6f72418bc6967dc1445ac258f3d7e17dc9624b0743a352ade19a4",
+    "bytes": 23796260
+   },
+   "projects": 5441,
+   "redaction": {
+    "marker": "非表示（個人名の可能性あり）",
+    "maskedDistinctNames": 3711,
+    "freeTextNamesExcludedAsGeneric": 19,
+    "freeTextNamesUsed": 3626,
+    "corpNamesKeptByRule5": 95230,
+    "knownCorpNames": 95230,
+    "keptDistinctNamesWithoutCorpNumber": 2177,
+    "keptRowsWithoutCorpNumber": 5376,
+    "stat": {
+     "5-1": {
+      "rows": 80863,
+      "nameMaskedRows": 9299,
+      "addrMasked": 0,
+      "freeCellsChanged": 304,
+      "freeReplacements": 312
+     },
+     "5-2": {
+      "rows": 0,
+      "nameMaskedRows": 0,
+      "addrMasked": 0,
+      "freeCellsChanged": 0,
+      "freeReplacements": 0
+     },
+     "5-3": {
+      "rows": 34864,
+      "nameMaskedRows": 0,
+      "addrMasked": 0,
+      "freeCellsChanged": 276,
+      "freeReplacements": 283
+     },
+     "5-4": {
+      "rows": 2270,
+      "nameMaskedRows": 28,
+      "addrMasked": 0,
+      "freeCellsChanged": 9,
+      "freeReplacements": 9
+     }
+    }
+   }
+  }
+ },
+ "files": {
+  "2014/1-2_旧DB_2014_基本情報_事業概要等.csv": {
+   "sha256": "c704175babcaa3d57d4c632133d70e9d490cadffca657f1ffc190097de44e085",
+   "bytes": 5918137,
+   "rows": 4739
+  },
+  "2014/2-1_旧DB_2014_予算・執行_サマリ.csv": {
+   "sha256": "7d77b65ef0408f0de1eccf9c2ac8f559faea2cbebfea7aacbc30933f02c09839",
+   "bytes": 3372274,
+   "rows": 16626
+  },
+  "2014/2-2_旧DB_2014_予算・執行_予算種別・歳出予算項目.csv": {
+   "sha256": "f48fa6d6c7d39945f32c03264adbb38da74abfad547d90a22cec518028684497",
+   "bytes": 411,
+   "rows": 0
+  },
+  "2014/5-1_旧DB_2014_支出先_支出情報.csv": {
+   "sha256": "b815c0fdaae54b48badaa19278fb561384de371844d2c252a1b57f25d3442265",
+   "bytes": 17840941,
+   "rows": 67497
+  },
+  "2014/5-3_旧DB_2014_支出先_費目・使途.csv": {
+   "sha256": "7215647bb12a0f10961247f0ab1d95fc755933b2fe9f091a2283cb05a30f7e07",
+   "bytes": 276,
+   "rows": 0
+  },
+  "2014/5-4_旧DB_2014_支出先_国庫債務負担行為等による契約.csv": {
+   "sha256": "a38eb6cb95086a9d23f94185055642e7d4089952a01fb5e4e7f77823de09bd08",
+   "bytes": 1165,
+   "rows": 0
+  },
+  "2015/1-2_旧DB_2015_基本情報_事業概要等.csv": {
+   "sha256": "3397c9853cf0100bd3b9369b6ceb0b5f775af94bb4f6ca305e14f9bcb51a4f08",
+   "bytes": 6921110,
+   "rows": 5365
+  },
+  "2015/2-1_旧DB_2015_予算・執行_サマリ.csv": {
+   "sha256": "2dcfeb687f3bc14a1b5c0acfca9b7d77e3689b8fbd19992e9109444350084e80",
+   "bytes": 4694009,
+   "rows": 21460
+  },
+  "2015/2-2_旧DB_2015_予算・執行_予算種別・歳出予算項目.csv": {
+   "sha256": "99f4316f2c2099d5b19eb50ebe732f60ca2941166aee559d4eb28115cf4816f8",
+   "bytes": 2466328,
+   "rows": 12552
+  },
+  "2015/5-1_旧DB_2015_支出先_支出情報.csv": {
+   "sha256": "38f4bb182bee7b89376cae9904dae66237cea71c1a5c031fde28bda29855e435",
+   "bytes": 18675622,
+   "rows": 73494
+  },
+  "2015/5-3_旧DB_2015_支出先_費目・使途.csv": {
+   "sha256": "afac8f68f7a2f6a40cea24eae3e4de0eee76261dcdc699b5b90b7a25519b9e09",
+   "bytes": 7226252,
+   "rows": 36636
+  },
+  "2015/5-4_旧DB_2015_支出先_国庫債務負担行為等による契約.csv": {
+   "sha256": "a38eb6cb95086a9d23f94185055642e7d4089952a01fb5e4e7f77823de09bd08",
+   "bytes": 1165,
+   "rows": 0
+  },
+  "2016/1-2_旧DB_2016_基本情報_事業概要等.csv": {
+   "sha256": "0f467ecc626a203fd5f668a11beac98e468bbc884904851a8eeef933af10ebb2",
+   "bytes": 6873892,
+   "rows": 5221
+  },
+  "2016/2-1_旧DB_2016_予算・執行_サマリ.csv": {
+   "sha256": "801e9719485d920794681712918dbfd526e2b3636777dd4d13345f6ddfd5f707",
+   "bytes": 4680252,
+   "rows": 20881
+  },
+  "2016/2-2_旧DB_2016_予算・執行_予算種別・歳出予算項目.csv": {
+   "sha256": "ca31bc42aae849a68aba55f0fa41ccf445ea0ba0a7705d1797e08ecfc78c4022",
+   "bytes": 2175019,
+   "rows": 10889
+  },
+  "2016/5-1_旧DB_2016_支出先_支出情報.csv": {
+   "sha256": "1d1d1f34b5d1f66cbbd0245006a9f2316ae2143888f2649de30ae77d49df22c5",
+   "bytes": 20866823,
+   "rows": 76234
+  },
+  "2016/5-3_旧DB_2016_支出先_費目・使途.csv": {
+   "sha256": "c93bcbc864b4e6efe59e6e6cbe803214f312d7fb6360c27eefa96aa76f26d176",
+   "bytes": 7491629,
+   "rows": 37102
+  },
+  "2016/5-4_旧DB_2016_支出先_国庫債務負担行為等による契約.csv": {
+   "sha256": "8f75c1a12cf19e20660832c0eac0b618ad2a3178dc2722089ca78bb80543e465",
+   "bytes": 843378,
+   "rows": 2994
+  },
+  "2017/1-2_旧DB_2017_基本情報_事業概要等.csv": {
+   "sha256": "d8da49cc60e00995f27545c382d3e074a52981dcb33983d967fdf69f31f58f90",
+   "bytes": 6808915,
+   "rows": 5166
+  },
+  "2017/2-1_旧DB_2017_予算・執行_サマリ.csv": {
+   "sha256": "27ff16393af535ca1de72275eada9bd4d08ba63aa5581be1433c6831f15a92c7",
+   "bytes": 4667900,
+   "rows": 20664
+  },
+  "2017/2-2_旧DB_2017_予算・執行_予算種別・歳出予算項目.csv": {
+   "sha256": "36ca94e79429f0ab8c6b5e866637cd93d03d97fc906295def5d5712a0ee73d83",
+   "bytes": 2236073,
+   "rows": 11414
+  },
+  "2017/5-1_旧DB_2017_支出先_支出情報.csv": {
+   "sha256": "fcb82e3c58fc0a1595d866143831380ee5ff5f56fe1848a23341fa506bd92c70",
+   "bytes": 21434019,
+   "rows": 76332
+  },
+  "2017/5-3_旧DB_2017_支出先_費目・使途.csv": {
+   "sha256": "ecc54bc7bfb746b8f65c81fe0f10af84995c62292da00197736315996e2436e9",
+   "bytes": 7065816,
+   "rows": 35920
+  },
+  "2017/5-4_旧DB_2017_支出先_国庫債務負担行為等による契約.csv": {
+   "sha256": "36d855e2206e0ecd6d71191caef94cda60c67d49076f8c421025a2d88cb4242a",
+   "bytes": 783338,
+   "rows": 2732
+  },
+  "2018/1-2_旧DB_2018_基本情報_事業概要等.csv": {
+   "sha256": "00403f4451b4d623efaa90fafa453c2264d2905b7b2d0a24a2125f84d09a8438",
+   "bytes": 6865010,
+   "rows": 5148
+  },
+  "2018/2-1_旧DB_2018_予算・執行_サマリ.csv": {
+   "sha256": "70a722bf61b4fadcabd7100f67098afc2ee3b4b1a4f3abc9522aa959ccec1b3a",
+   "bytes": 4671372,
+   "rows": 20592
+  },
+  "2018/2-2_旧DB_2018_予算・執行_予算種別・歳出予算項目.csv": {
+   "sha256": "ab44736fc592b6fb7bb584333467d77e5882086771269588f739e722e5b4737c",
+   "bytes": 2288564,
+   "rows": 11654
+  },
+  "2018/5-1_旧DB_2018_支出先_支出情報.csv": {
+   "sha256": "64c129dd8e43547601c99869f64d1439b9520a487c5f18a0c089aa5121dab787",
+   "bytes": 22110344,
+   "rows": 78348
+  },
+  "2018/5-3_旧DB_2018_支出先_費目・使途.csv": {
+   "sha256": "a7f8a5f5201f1698ead03385c9362df5ba41226d95ef9fa01715b9057c58e3ed",
+   "bytes": 6998074,
+   "rows": 35470
+  },
+  "2018/5-4_旧DB_2018_支出先_国庫債務負担行為等による契約.csv": {
+   "sha256": "8de6e793a666ff056f5f28599fc43ae948304aae579207f0a32cdfeac83b7efa",
+   "bytes": 743047,
+   "rows": 2616
+  },
+  "2019/1-2_旧DB_2019_基本情報_事業概要等.csv": {
+   "sha256": "2321580fad7dddb3c0ff397c5e1dc4a7828f43f69911cc7f4be7e1824b9b0221",
+   "bytes": 6910350,
+   "rows": 5198
+  },
+  "2019/2-1_旧DB_2019_予算・執行_サマリ.csv": {
+   "sha256": "b8100f9897aa84058ee7e1df9d2a0b47851d1b3bc84b7edb60ca8d231fad7026",
+   "bytes": 4758684,
+   "rows": 20792
+  },
+  "2019/2-2_旧DB_2019_予算・執行_予算種別・歳出予算項目.csv": {
+   "sha256": "fec2b81b55a9811b021b87fa1d0b721aaedd0445dab19f7c9c8108c32849a999",
+   "bytes": 2347702,
+   "rows": 11933
+  },
+  "2019/5-1_旧DB_2019_支出先_支出情報.csv": {
+   "sha256": "fc26c28bbc8e4fc5d05fcc53ea3910eae3ea6a72755020611ac4f0571036432b",
+   "bytes": 22859411,
+   "rows": 80840
+  },
+  "2019/5-3_旧DB_2019_支出先_費目・使途.csv": {
+   "sha256": "df8dd8b0e0ab8a43e6fd9664c345879a1cf2bf6156ef68702a56a7704772f81b",
+   "bytes": 6760968,
+   "rows": 34306
+  },
+  "2019/5-4_旧DB_2019_支出先_国庫債務負担行為等による契約.csv": {
+   "sha256": "6491eb44e46c7688117b4c6441d9780d8d06d80a3ade567f4a059da240efae47",
+   "bytes": 740287,
+   "rows": 2505
+  },
+  "2020/1-2_旧DB_2020_基本情報_事業概要等.csv": {
+   "sha256": "bf2d4935e008612a2e722bb28694901e193327a43a6e5ca9e3df715226623636",
+   "bytes": 7247751,
+   "rows": 5445
+  },
+  "2020/2-1_旧DB_2020_予算・執行_サマリ.csv": {
+   "sha256": "b89bf45e2ff50365002d9b885de5b83b04cc7b508174f4bfabc7e50f3dd32a7a",
+   "bytes": 4970428,
+   "rows": 21780
+  },
+  "2020/2-2_旧DB_2020_予算・執行_予算種別・歳出予算項目.csv": {
+   "sha256": "e728106cc7e1a708161dd8d5ac5f69923c834da742c79f9c7a50b190a6716d80",
+   "bytes": 2376373,
+   "rows": 12065
+  },
+  "2020/5-1_旧DB_2020_支出先_支出情報.csv": {
+   "sha256": "e336325ae87a65bafb640f433585be755b8eec44ec70dc3e61b16fb2ec29daa3",
+   "bytes": 23419616,
+   "rows": 82498
+  },
+  "2020/5-3_旧DB_2020_支出先_費目・使途.csv": {
+   "sha256": "f01b1f230b81e84446a9a48143f1c8d4573c82aa582468f307dea0e3cfbbe277",
+   "bytes": 7010293,
+   "rows": 35237
+  },
+  "2020/5-4_旧DB_2020_支出先_国庫債務負担行為等による契約.csv": {
+   "sha256": "c254cececb09f3e1122580c33cd8d39e24d173d772024db40440f4b7a7cddacf",
+   "bytes": 778115,
+   "rows": 2595
+  },
+  "2021/1-2_旧DB_2021_基本情報_事業概要等.csv": {
+   "sha256": "e50f3e3b7fd431b83a5567aa1933d5473c52ed08dad4e3e644d411ee45171a42",
+   "bytes": 7330037,
+   "rows": 5440
+  },
+  "2021/2-1_旧DB_2021_予算・執行_サマリ.csv": {
+   "sha256": "4eaf77839207d167ce86ac26f9f941a9377a620a62337b1bdd4494c667e9ee31",
+   "bytes": 4969443,
+   "rows": 21760
+  },
+  "2021/2-2_旧DB_2021_予算・執行_予算種別・歳出予算項目.csv": {
+   "sha256": "7b08b85b55137eddc508f340c13b3e85f901b61f3d004c6535a260d0919a8b76",
+   "bytes": 2283390,
+   "rows": 11494
+  },
+  "2021/5-1_旧DB_2021_支出先_支出情報.csv": {
+   "sha256": "5954dc4a84221a58234bbe49ea5f92f7f5fa1874ee9b58320ac646500ddd980c",
+   "bytes": 23490951,
+   "rows": 80428
+  },
+  "2021/5-3_旧DB_2021_支出先_費目・使途.csv": {
+   "sha256": "47a1a7359e09a2787f2e89b77e3df8fc9691e2801a82e3f3cc9d6ec3e1080789",
+   "bytes": 7043577,
+   "rows": 34737
+  },
+  "2021/5-4_旧DB_2021_支出先_国庫債務負担行為等による契約.csv": {
+   "sha256": "8c90e031f302e60320f7d80acc6cbd858779925e9babff4040e842862b682473",
+   "bytes": 868082,
+   "rows": 2862
+  },
+  "2022/1-2_旧DB_2022_基本情報_事業概要等.csv": {
+   "sha256": "b38df7a0d0c49424fec1cf48f5b690fba39b181130cdc73ff3d939684c98eae6",
+   "bytes": 7298814,
+   "rows": 5394
+  },
+  "2022/2-1_旧DB_2022_予算・執行_サマリ.csv": {
+   "sha256": "a963b17a3a43571c10c25047c9087279c80aeb4a58b0b7dd51811139d26085dc",
+   "bytes": 4972292,
+   "rows": 21573
+  },
+  "2022/2-2_旧DB_2022_予算・執行_予算種別・歳出予算項目.csv": {
+   "sha256": "4801fe7f1a418a6d62b4a956ad0bde5ef57916efdaec860ee50083c8659064c6",
+   "bytes": 2268434,
+   "rows": 11380
+  },
+  "2022/5-1_旧DB_2022_支出先_支出情報.csv": {
+   "sha256": "1b65b3b9127b1e40b09caa90ad3b4c86e76da7796a7ae48fac957fae9533f1f1",
+   "bytes": 23509361,
+   "rows": 79922
+  },
+  "2022/5-3_旧DB_2022_支出先_費目・使途.csv": {
+   "sha256": "cd43d37271e61d625fae191a35a21248217f5e0841cdba0e38c32ca6ebf9e9bb",
+   "bytes": 6950634,
+   "rows": 34403
+  },
+  "2022/5-4_旧DB_2022_支出先_国庫債務負担行為等による契約.csv": {
+   "sha256": "6db805ceafcec90c2678cb97dbc5664ba3b4cff1a86ecee3631fda61e7f79d16",
+   "bytes": 783228,
+   "rows": 2600
+  },
+  "2023/1-2_旧DB_2023_基本情報_事業概要等.csv": {
+   "sha256": "7aa2fc1691dbb7bd57539c0783739f254f848f0111e547355163add339d93f5d",
+   "bytes": 11381706,
+   "rows": 5441
+  },
+  "2023/2-1_旧DB_2023_予算・執行_サマリ.csv": {
+   "sha256": "6aac6a0b35f5409c378a89bc56810ba8dcb959ea809ad1b7a797970d81cb0c8f",
+   "bytes": 4347655,
+   "rows": 17811
+  },
+  "2023/2-2_旧DB_2023_予算・執行_予算種別・歳出予算項目.csv": {
+   "sha256": "cbb2f203c6ab5b07129cea4861714ded717e03d8af15342739ae683c31c1d13c",
+   "bytes": 2835737,
+   "rows": 12501
+  },
+  "2023/5-1_旧DB_2023_支出先_支出情報.csv": {
+   "sha256": "a16185d71d724b9ca7d4c4f40fbc2a46823331818d97df98a9333cf06ab33f5e",
+   "bytes": 23715372,
+   "rows": 80863
+  },
+  "2023/5-3_旧DB_2023_支出先_費目・使途.csv": {
+   "sha256": "dcf11bc9cb7ba718651303cb0493b35253ca38cbefa3f7e79639198d3acd9459",
+   "bytes": 7108347,
+   "rows": 34864
+  },
+  "2023/5-4_旧DB_2023_支出先_国庫債務負担行為等による契約.csv": {
+   "sha256": "f0d562d4ed1b564876c4a91e9a4d23946c50ac271686d1ffa6af34be139f11ec",
+   "bytes": 678661,
+   "rows": 2270
+  }
+ }
+}
