@@ -16,6 +16,7 @@ on:
         options:
           - gyoukaku-v0
           - rs-v0
+          - mof-history-v0
         required: true
       tag:
         description: 'リリースのタグ（空なら今のタグの次の -rN）'
@@ -86,6 +87,8 @@ jobs:
           bash "scripts/datasets/$DATASET/fetch.sh" "$RUNNER_TEMP/raw" "$fallback"
 
       - name: Build the dataset
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: bash "scripts/datasets/$DATASET/build.sh" "$RUNNER_TEMP/raw" "$RUNNER_TEMP/work" "$RUNNER_TEMP/out" "${{ steps.tag.outputs.tag }}"
 
       - name: Verify the tar.gz against the manifest
