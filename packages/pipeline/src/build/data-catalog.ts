@@ -60,7 +60,7 @@ export const DATA_FILE_SPECS: Record<string, DataFileSpec> = {
   'rs/jigyo.json.gz': {
     description: '行政事業レビュー（RS）の事業と、年度ごとの予算・執行額、予算書の項・目への結びつき（RS を載せたビルドだけ）。',
     docs: [guide('rs-tab'), guide('rs-link')],
-    keys: { years: '予算年度', kous: '項の id（`lifecycle/data.json.gz` の kous[].id）。links の項の添字は、この配列の添字', jigyo: '事業 1 件。配列の配列（予算事業 ID・事業名・府省庁・局・庁・主要経費）', amounts: '事業 × 予算年度の額（円）。配列の配列。先頭は jigyo の添字', links: '予算書の項に結べた行（RS の歳出予算項目）。配列の配列。額は円' },
+    keys: { years: '予算年度', kous: '項の id（`lifecycle/data.json.gz` の kous[].id）。links の項の添字は、この配列の添字', jigyo: '事業 1 件。配列の配列（予算事業 ID・事業名・府省庁・局・庁・主要経費）', amounts: '事業 × 予算年度の額（円）。配列の配列。先頭は jigyo の添字', links: '予算書の項に結べた行（RS の歳出予算項目。2020 年度以前は、昔の行政事業レビューの予算内訳を目名で結んだ行）。配列の配列。額は円' },
   },
   'procurement/meta.json.gz': {
     description: '調達ポータルの落札実績（画面「調達を観る」、#/procurement）の目録。年度ごとの行数と落札決定日の範囲、府省コード・入札方式コードの名前（仕様書の表の全件）、原本を取得した日時（落札実績を載せたビルドだけ）。',

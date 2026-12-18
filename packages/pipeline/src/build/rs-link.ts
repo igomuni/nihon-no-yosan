@@ -23,6 +23,8 @@ export interface RsLinkRow {
   status: RsLinkStatus;
   /** 結べた予算書の項（`LifecycleKou.id`）。`linked` のときだけ */
   kouId: string;
+  /** RS の行の項名（空のことがある。昔の年度を目名で結ぶときの手がかり） */
+  kou: string;
   /** RS の行の目名（空のことがある） */
   moku: string;
   /** 結べた項の中に、同じ目名の予算書の目がある（`linked` で、目名があるときだけ意味を持つ） */
@@ -77,7 +79,7 @@ export function buildRsLink(rows: readonly Rec[], kous: readonly LifecycleKou[],
     }
     const moku = (r['目'] ?? '').trim();
     const mokuHit = status === 'linked' && moku !== '' && hasMoku(kouId, nameKey(moku));
-    out.push({ id, year, kind: r['予算種別'] ?? '', status, kouId, moku, mokuHit, yen: yenOf(r['予算額(歳出予算項目ごと)']) });
+    out.push({ id, year, kind: r['予算種別'] ?? '', status, kouId, kou: (r['項'] ?? '').trim(), moku, mokuHit, yen: yenOf(r['予算額(歳出予算項目ごと)']) });
     const by = (stats.rows[year] ??= { linked: 0, noKou: 0, unmatched: 0, ambiguous: 0 });
     by[status]++;
     (jigyoSeen.get(year) ?? jigyoSeen.set(year, new Set()).get(year)!).add(id);

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import type { LifecycleKou } from '@nihon-no-yosan/core';
 import { buildRsJigyo, type GkSource, type RsSource } from './rs-jigyo.ts';
 import type { RsLinkRow } from './rs-link.ts';
 
@@ -10,7 +11,7 @@ const sm = (o: Record<string, string>): Record<string, string> => ({
   '計(一般会計・特別会計歳出予算現額合計)': '105', '執行額(一般会計・特別会計合計)': '90', '翌年度要求額(一般会計・特別会計合計)': '120.0', ...o,
 });
 const BLANK = { '当初予算(一般会計・特別会計合計)': '', '前年度から繰越し(一般会計・特別会計合計)': '', '計(一般会計・特別会計歳出予算現額合計)': '', '執行額(一般会計・特別会計合計)': '', '翌年度要求額(一般会計・特別会計合計)': '' };
-const lk = (o: Partial<RsLinkRow>): RsLinkRow => ({ id: '1', year: 2025, kind: '当初予算', status: 'linked', kouId: '2025:general:A', moku: '庁費', mokuHit: true, yen: 60, ...o });
+const lk = (o: Partial<RsLinkRow>): RsLinkRow => ({ id: '1', year: 2025, kind: '当初予算', status: 'linked', kouId: '2025:general:A', kou: '', moku: '庁費', mokuHit: true, yen: 60, ...o });
 const src = (o: Partial<RsSource>): RsSource => ({ overview: [ov({})], summary: [], links: [], ...o });
 
 describe('buildRsJigyo', () => {
@@ -66,7 +67,7 @@ describe('buildRsJigyo', () => {
   it('keeps only the linked rows, pointing at the 項 by an index', () => {
     const d = buildRsJigyo([src({ links: [lk({}), lk({ moku: '旅費', kouId: '2025:general:B', yen: null }), lk({ status: 'noKou', kouId: '' }), lk({ status: 'ambiguous', kouId: '' })] })]);
     expect(d.kous).toEqual(['2025:general:A', '2025:general:B']);
-    expect(d.links).toEqual([[0, 2025, 0, '庁費', '当初予算', 60], [0, 2025, 1, '旅費', '当初予算', null]]);
+    expect(d.links).toEqual([[0, 2025, 0, '庁費', '当初予算', 60, ''], [0, 2025, 1, '旅費', '当初予算', null, '']]);
   });
 
   describe('with several editions (old to new)', () => {
@@ -119,5 +120,28 @@ describe('buildRsJigyo', () => {
     // 昔のみの事業で、事業名が「経理」で終わるもの（特別会計の経理の行）に印を付ける
     const gk2 = gk.map(e => (e.edition === 2021 ? { ...e, overview: [e.overview[0]!, g1(2021, 3, { 事業名: '国債整理基金の経理' })] } : e));
     expect(buildRsJigyo([src({ overview: [ov({ 府省庁: '内閣府' })], summary: rsSummary })], gk2).accounts).toEqual([1]);
+  });
+  it('links the 予算内訳 of an old year to the 予算書 項 by 目名, using the report of that year in the same series, and lists what it cannot decide', () => {
+    const M = 1_000_000;
+    const g1 = (edition: number, o: Record<string, string> = {}): Record<string, string> => ({ '旧DB:シート行': '2', 事業名: '研修事業', 府省庁: '内閣府', '局・庁': '室', 主要経費: '', 旧事業番号: edition >= 2021 ? `${edition}-府-${edition - 1 - 2000}-2` : '5', '旧DB:会計区分': '一般会計', '旧DB:関連する過去の事業番号(前年度)': '', '旧DB:関連する過去の事業番号(前年度・欄)': '', ...o });
+    const g2 = (y: number): Record<string, string> => ({
+      '旧DB:シート行': '2', 予算年度: String(y), '当初予算(一般会計・特別会計合計)': String(3 * M), '補正予算(一般会計・特別会計合計)': '', '前年度から繰越し(一般会計・特別会計合計)': '',
+      '予備費等(一般会計・特別会計合計)': '', '計(一般会計・特別会計歳出予算現額合計)': String(3 * M), '執行額(一般会計・特別会計合計)': '', '翌年度要求額(一般会計・特別会計合計)': '', '旧DB:翌年度へ繰越し': '',
+    });
+    const b = (moku: string, yen: number): Record<string, string> => ({ '旧DB:シート行': '2', 予算年度: '2020', 予算種別: '当初予算', 目: moku, '予算額(歳出予算項目ごと)': String(yen) });
+    const gk: GkSource[] = [
+      { edition: 2020, overview: [g1(2020)], summary: [g2(2019), g2(2020)], budget: [b('調査委託費', 2 * M), b('職員旅費', 1 * M)] },
+      { edition: 2021, overview: [g1(2021, { '旧DB:関連する過去の事業番号(前年度・欄)': '内閣府||5|' })], summary: [g2(2020), g2(2021)], budget: [] },
+    ];
+    const kou = (o: Partial<LifecycleKou>): LifecycleKou => ({ id: '', year: 2020, account: 'general', ministry: '内閣府', org: '内閣本府', specialAccount: '', subAccount: '', code: '', name: '', seenIn: ['budget'], ...o });
+    const book = { kous: [kou({ id: 'A', name: '調査費' }), kou({ id: 'B', name: '共通費' }), kou({ id: 'C', name: '事業費' })], moku: [['A', '調査委託費', 5000], ['B', '職員旅費', 100], ['C', '職員旅費', 100]] as const };
+    const d = buildRsJigyo([src({ overview: [ov({ 府省庁: '内閣府' })] })], gk, book);
+    // 2020 年度の額は 2021 年度版から。予算内訳は同じ系列の 2020 年度版の行
+    expect(d.links).toEqual([[1, 2020, 0, '調査委託費', '当初予算', 2 * M, 'moku']]); // 昔のみの事業（RS の 2-1 に無い）
+    expect(d.kous).toEqual(['A']);
+    expect(d.oldLink?.rows.map(r => [r.moku, r.status, r.candidates])).toEqual([['調査委託費', 'moku', ['A']], ['職員旅費', 'ambiguous', ['B', 'C']]]);
+    expect(d.oldLink?.stats.jigyo[2020]).toEqual({ total: 1, withRows: 1, linked: 1, noReport: 0 });
+    // 2019 年度は 2020 年度版の額。系列に 2019 年度版の行が無い（予算内訳が無い）
+    expect(d.oldLink?.stats.jigyo[2019]).toEqual({ total: 1, withRows: 0, linked: 0, noReport: 1 });
   });
 });

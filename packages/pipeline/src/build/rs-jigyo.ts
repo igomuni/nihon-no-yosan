@@ -7,9 +7,11 @@
  *   2026-11-27 以降の版は、翌年度への繰越しの合計の列が無く、0 の値が空欄になる（0 と空欄は区別できない。どちらも null）。
  *   翌年度への繰越しは、同じ事業の**翌年度の「前年度から繰越し」**で代える（導出。旧の様式の列と、翌年度の前年度からの繰越しは、翌年度の行がある 17,241 件で一致した）。翌年度の行が無ければ null。
  * 項へのつなぎ: `rs-link.ts` で結べた行（`linked`）だけ。結べない事業も、事業の一覧には残る。事業・予算年度ごとに、2-2 の行がある最も新しい版のもの。
+ * 昔の年度（2014〜2020）の項へのつなぎ: 予算書（`GkBook`）を渡したときだけ。その年度の版の予算内訳（2-2）の行を、目名で予算書の項に結ぶ（`rs-old-link.ts`）。
  */
-import { gkLineage, gkLineageRowsOf, gkRsInfoOf, type GkLineage, type Rec, type RsAmountRow, type RsGyoukakuRef, type RsJigyoData, type RsLinkEntry } from '@nihon-no-yosan/core';
+import { gkLineage, gkLineageRowsOf, gkRsInfoOf, nameKey, type GkLineage, type Rec, type RsAmountRow, type RsGyoukakuRef, type RsJigyoData, type RsLinkEntry, type RsOldLinkBasis } from '@nihon-no-yosan/core';
 import type { RsLinkRow } from './rs-link.ts';
+import { buildGkMokuLink, gkBookIndex, type GkBook, type GkMokuLinkRow, type GkMokuStatus } from './rs-old-link.ts';
 
 /** RS の CSV の 1 つの版から作った入力 */
 export interface RsSource {
@@ -28,6 +30,16 @@ export interface GkSource {
   overview: readonly Rec[];
   /** 2-1 の行 */
   summary: readonly Rec[];
+  /** 2-2 の行（予算内訳。予算年度は版の年度）。予算書の項へのつなぎに使う（無ければ、その版の年度はつながない） */
+  budget?: readonly Rec[];
+}
+
+/** 昔の年度の、予算書の項へのつなぎの数（`buildRsJigyo` の `oldLink`） */
+export interface GkMokuLinkStats {
+  /** 予算年度 → 状態 → [行数, 額（円）] */
+  rows: Record<number, Partial<Record<GkMokuStatus, [number, number]>>>;
+  /** 予算年度 → { 額のある事業, うち予算内訳の行がある事業, うち項に 1 つ以上結べた事業, 予算内訳の行がその年度の版に無い事業（系列にその版の行が無い） } */
+  jigyo: Record<number, { total: number; withRows: number; linked: number; noReport: number }>;
 }
 
 /** 昔のデータから足す予算年度（2021 年度以降は RS のまま。2012・2013 年度は 2014 年度版にしかなく、その年度の事業がそろわないので足さない） */
@@ -192,7 +204,7 @@ function gyoukakuAdded(gk: readonly GkSource[], rsSummaries: readonly (readonly 
 /**
  * @param gk 昔の行政事業レビューの版（2014〜2023 年度版。無ければ RS だけ）。2014〜2020 年度を、確かなつなぎで結べた事業に足す（`gyoukaku-lineage.ts`）。RS につながらない事業は、昔の DB にだけある事業として足す
  */
-export function buildRsJigyo(sources: readonly RsSource[], gk: readonly GkSource[] = []): RsJigyoData & { lineage?: GkLineage } {
+export function buildRsJigyo(sources: readonly RsSource[], gk: readonly GkSource[] = [], book?: GkBook): RsJigyoData & { lineage?: GkLineage; oldLink?: { rows: (GkMokuLinkRow & { jigyo: number })[]; stats: GkMokuLinkStats } } {
   // 事業: 新しい版の値を使う
   const byId = new Map<string, JigyoInfo>();
   for (const s of sources) for (const [id, e] of jigyoOf(s.overview)) byId.set(id, e);
@@ -246,12 +258,61 @@ export function buildRsJigyo(sources: readonly RsSource[], gk: readonly GkSource
       if (i === undefined) throw new Error(`2-2 の事業が 1-2 に無い: ${l.id}`);
       let k = kouIdx.get(l.kouId);
       if (k === undefined) { k = kous.length; kous.push(l.kouId); kouIdx.set(l.kouId, k); }
-      entries.push([i, l.year, k, l.moku, l.kind, l.yen]);
+      entries.push([i, l.year, k, l.moku, l.kind, l.yen, '']);
     }
   });
+  // 昔の年度の項へのつなぎ: 系列の中の、版 Y の行の予算内訳（2-2。予算年度 Y の当初予算）を、目名で予算書の項に結ぶ
+  const oldLink = added && book ? (() => {
+    const { lineage } = added;
+    const rsKou = new Map<string, Set<string>>();
+    for (const s of sources) for (const l of s.links) if (l.kou !== '') (rsKou.get(l.id) ?? rsKou.set(l.id, new Set()).get(l.id)!).add(nameKey(l.kou));
+    const index = gkBookIndex(book);
+    const rowsOf = new Map<string, GkMokuLinkRow[]>();
+    for (const g of gk) {
+      if (!g.budget || !(GK_YEARS as readonly number[]).includes(g.edition)) continue;
+      const linkRows = buildGkMokuLink(g.edition, g.budget, g.overview, index, sheetRow => {
+        const series = lineage.seriesOf.get(`${g.edition}|${sheetRow}`) ?? '';
+        return series.startsWith('RS:') ? rsKou.get(series.slice(3)) ?? new Set() : new Set();
+      });
+      for (const r of linkRows) {
+        if (r.year !== g.edition) throw new Error(`昔の DB の 2-2 の予算年度が版の年度でない: ${g.edition} ${r.sheetRow} ${r.year}`);
+        const k = `${g.edition}|${r.sheetRow}`;
+        (rowsOf.get(k) ?? rowsOf.set(k, []).get(k)!).push(r);
+      }
+    }
+    // 使った行（系列の年度の額がある事業・年度の、その年度の版の行）。`jigyo` は事業の添字
+    const used: (GkMokuLinkRow & { jigyo: number })[] = [];
+    const stats: GkMokuLinkStats = { rows: {}, jigyo: {} };
+    for (const [series, m] of added.amounts) {
+      const id = series.startsWith('RS:') ? series.slice(3) : added.oldOnly.get(series)!.id;
+      const i = idx.get(id)!;
+      for (const y of m.keys()) {
+        const j = (stats.jigyo[y] ??= { total: 0, withRows: 0, linked: 0, noReport: 0 });
+        j.total++;
+        const member = (lineage.members.get(series) ?? []).find(k => k.startsWith(`${y}|`));
+        if (!member) { j.noReport++; continue; }
+        const rows = rowsOf.get(member) ?? [];
+        if (rows.length > 0) j.withRows++;
+        let any = false;
+        for (const r of rows) {
+          used.push({ ...r, jigyo: i });
+          const st = ((stats.rows[y] ??= {})[r.status] ??= [0, 0]);
+          st[0]++;
+          st[1] += r.yen ?? 0;
+          if (r.kouId === '') continue;
+          any = true;
+          let k = kouIdx.get(r.kouId);
+          if (k === undefined) { k = kous.length; kous.push(r.kouId); kouIdx.set(r.kouId, k); }
+          entries.push([i, y, k, r.moku, r.kind, r.yen, r.status as RsOldLinkBasis]);
+        }
+        if (any) j.linked++;
+      }
+    }
+    return { rows: used, stats };
+  })() : undefined;
   const oldYears = [...new Set(refs.map(r => r[1]))].sort((a, b) => a - b);
   const oldOnly = [...(added?.oldOnly.values() ?? [])].map(e => idx.get(e.id)!).sort((a, b) => a - b);
   // 特別会計の「経理」の行（昔の DB にだけある事業で、事業名が「経理」で終わるもの）。会計全体の歳出を 1 行に書いたもの（`RS_ACCOUNT_NOTE`）
   const accounts = oldOnly.filter(i => /経理$/u.test(jigyo[i]![1]));
-  return { years, kous, jigyo, amounts, links: entries, oldYears, oldOnly, oldRefs: refs, accounts, ...(added ? { lineage: added.lineage } : {}) };
+  return { years, kous, jigyo, amounts, links: entries, oldYears, oldOnly, oldRefs: refs, accounts, ...(added ? { lineage: added.lineage } : {}), ...(oldLink ? { oldLink } : {}) };
 }
