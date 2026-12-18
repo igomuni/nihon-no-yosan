@@ -77,22 +77,6 @@ export const RS_OLD_ONLY_NOTE = 'RS（2025・2026 年度版）に無い、昔の
 /** 特別会計の経理の行の、画面の説明（ツールチップ・フィルタ） */
 export const RS_ACCOUNT_NOTE = '特別会計の「経理」の行（国債整理基金・財政投融資・外国為替資金）。会計全体の歳出を 1 行に書いたもので、昔の DB の 2014・2015 年度版にだけある（2016 年度版から無い）。ほかの年度と比べるときは、フィルタで外せる';
 
-/** 選んだ予算年度の、一覧の上に出す説明。説明が要らない年度は null */
-export function rsYearBanner(index: RsIndex, year: number): string | null {
-  const d = index.data;
-  if (d.oldYears.length === 0) return null;
-  const first = d.years.find(y => !d.oldYears.includes(y));
-  if (d.oldYears.includes(year)) {
-    const base = `FY${year} は、${RS_OLD_SOURCE}（2014〜2023 年度版）の値（元は百万円単位）。同じ年度を載せた版のうち、最も新しい版の値を使う。RS の事業に確かにつなげた事業だけ、RS の事業と同じ行にした（ほかは「昔のみ」）。予算書の項へのつなぎは無い。`;
-    const acc = (d.accounts ?? []).filter(i => index.amountsOf.get(i)?.some(a => a[1] === year && a[2]));
-    if (acc.length === 0) return base;
-    const sum = acc.reduce((n, i) => n + (index.amountsOf.get(i)!.find(a => a[1] === year)![2] ?? 0), 0);
-    return `${base}この年度には、特別会計の「経理」の行 ${acc.length} 件（当初予算 ${(sum / 1e12).toFixed(1)} 兆円。会計全体の歳出を 1 行に書いたもので、2014・2015 年度版にだけある）が入る。ほかの年度と比べるときは、左のフィルタで外せる。`;
-  }
-  if (first !== undefined && year >= first && year <= 2023) return `FY${year} は RS（2025・2026 年度版）の値。RS の版にある事業だけで、それより前に終わった事業は入らない（FY${d.oldYears[d.oldYears.length - 1]} 以前と事業の数がつながらない）。`;
-  return null;
-}
-
 /** 執行額が全事業で 0 の年度の、画面の説明（ツールチップ） */
 export const RS_SPENT_UNFILLED_NOTE = 'RS の CSV では、この年度の執行額が、値のある全事業で 0。まだ入っていない値なのか、実際に 0 なのかは、CSV から区別できないので、値なしとして扱う';
 
