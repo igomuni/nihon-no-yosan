@@ -69,18 +69,13 @@ export function RsFilterPane({ ministries, rows, filters, onChange, hasAccounts 
           </label>
         </fieldset>
         {(hasAccounts || filters.accounts === 'exclude') && (
-          <fieldset className={section}>
-            <legend className={heading} title={RS_ACCOUNT_NOTE}>特別会計の経理の行</legend>
-            <label className={row}>
-              <input type="radio" name="rs-accounts" checked={filters.accounts === 'include'} onChange={() => set({ accounts: 'include' })} />
-              含める
+          <div className={section}>
+            <label className={row} title={RS_ACCOUNT_NOTE}>
+              <input type="checkbox" checked={filters.accounts === 'include'} onChange={e => set({ accounts: e.target.checked ? 'include' : 'exclude' })} />
+              特別会計の経理の行を含める
               <span className={count}>{accounts.toLocaleString()}</span>
             </label>
-            <label className={row} title={RS_ACCOUNT_NOTE}>
-              <input type="radio" name="rs-accounts" checked={filters.accounts === 'exclude'} onChange={() => set({ accounts: 'exclude' })} />
-              外す（ほかの年度と比べるとき）
-            </label>
-          </fieldset>
+          </div>
         )}
       </div>
     </div>
