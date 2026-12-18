@@ -9,10 +9,10 @@ const row = 'flex cursor-pointer items-center gap-1.5 text-xs text-neutral-800 d
 const count = 'ml-auto tabular-nums text-neutral-400';
 
 /**
- * 左のフィルタ（中ペインが「RS」のとき）。府省庁・局・庁・事業名と、予算書の項に結べるかどうか。特別会計の経理の行がある年度は、それを外すかどうか。
+ * 左のフィルタ（中ペインが「RS」のとき）。府省庁・局・庁・事業名と、予算書の項に結べるかどうか。特別会計の経理の行がデータにあれば、どの年度でも、それを外すかどうか。
  * `ministries` は全年度の事業の府省庁（年度を切り替えても選択肢が変わらない）、`rows` は選んだ年度の事業（件数はこれで数える）。
  */
-export function RsFilterPane({ ministries, rows, filters, onChange }: { ministries: readonly string[]; rows: readonly RsListRow[]; filters: RsFilters; onChange: (f: RsFilters) => void }) {
+export function RsFilterPane({ ministries, rows, filters, onChange, hasAccounts }: { ministries: readonly string[]; rows: readonly RsListRow[]; filters: RsFilters; onChange: (f: RsFilters) => void; /** データのどこかの年度に、特別会計の経理の行がある（あれば、どの年度でも切り替えを出す） */ hasAccounts: boolean }) {
   const [open, setOpen] = useState(false);
   const set = (patch: Partial<RsFilters>) => onChange({ ...filters, ...patch });
   const options = useMemo(() => {
@@ -68,7 +68,7 @@ export function RsFilterPane({ ministries, rows, filters, onChange }: { ministri
             <span className={count}>{(rows.length - linked).toLocaleString()}</span>
           </label>
         </fieldset>
-        {(accounts > 0 || filters.accounts === 'exclude') && (
+        {(hasAccounts || filters.accounts === 'exclude') && (
           <fieldset className={section}>
             <legend className={heading} title={RS_ACCOUNT_NOTE}>特別会計の経理の行</legend>
             <label className={row}>
