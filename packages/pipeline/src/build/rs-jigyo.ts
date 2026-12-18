@@ -40,7 +40,18 @@ export interface GkMokuLinkStats {
   rows: Record<number, Partial<Record<GkMokuStatus, [number, number]>>>;
   /** 予算年度 → { 額のある事業, うち予算内訳の行がある事業, うち項に 1 つ以上結べた事業, 予算内訳の行がその年度の版に無い事業（系列にその版の行が無い） } */
   jigyo: Record<number, { total: number; withRows: number; linked: number; noReport: number }>;
+  /**
+   * RS の 2021〜2023 年度（`GK_RS_GAP_YEARS`）→ { RS の額のある事業, うち RS の 2-2 で項に結べた事業（昔の DB は使わない）, 残りのうち昔の DB の版の行がある事業, そのうち昔の DB の予算内訳で項に結べた事業 }。
+   * 同じ年度の `rows` は、昔の DB の予算内訳を使った行だけを数える
+   */
+  rsYears: Record<number, { total: number; rsLinked: number; withReport: number; linked: number }>;
 }
+
+/**
+ * RS の年度のうち、移行データで 2-2 の項がほとんど空の年度（`rs-link.md`）。RS の 2-2 で項に結べる行が 1 つも無い事業・年度に限り、
+ * 同じ系列の昔の DB の、その年度の版の予算内訳を目名（2023 年度版は項の欄も）で結んで足す
+ */
+export const GK_RS_GAP_YEARS = [2021, 2022, 2023] as const;
 
 /** 昔のデータから足す予算年度（2021 年度以降は RS のまま。2012・2013 年度は 2014 年度版にしかなく、その年度の事業がそろわないので足さない） */
 export const GK_YEARS = [2014, 2015, 2016, 2017, 2018, 2019, 2020] as const;
@@ -269,7 +280,7 @@ export function buildRsJigyo(sources: readonly RsSource[], gk: readonly GkSource
     const index = gkBookIndex(book);
     const rowsOf = new Map<string, GkMokuLinkRow[]>();
     for (const g of gk) {
-      if (!g.budget || !(GK_YEARS as readonly number[]).includes(g.edition)) continue;
+      if (!g.budget || !([...GK_YEARS, ...GK_RS_GAP_YEARS] as readonly number[]).includes(g.edition)) continue;
       const linkRows = buildGkMokuLink(g.edition, g.budget, g.overview, index, sheetRow => {
         const series = lineage.seriesOf.get(`${g.edition}|${sheetRow}`) ?? '';
         return series.startsWith('RS:') ? rsKou.get(series.slice(3)) ?? new Set() : new Set();
@@ -282,7 +293,23 @@ export function buildRsJigyo(sources: readonly RsSource[], gk: readonly GkSource
     }
     // 使った行（系列の年度の額がある事業・年度の、その年度の版の行）。`jigyo` は事業の添字
     const used: (GkMokuLinkRow & { jigyo: number })[] = [];
-    const stats: GkMokuLinkStats = { rows: {}, jigyo: {} };
+    const stats: GkMokuLinkStats = { rows: {}, jigyo: {}, rsYears: {} };
+    // 行を項のつなぎにする（使った行と数も残す）。結べた行があれば true
+    const addRows = (i: number, y: number, rows: readonly GkMokuLinkRow[]): boolean => {
+      let any = false;
+      for (const r of rows) {
+        used.push({ ...r, jigyo: i });
+        const st = ((stats.rows[y] ??= {})[r.status] ??= [0, 0]);
+        st[0]++;
+        st[1] += r.yen ?? 0;
+        if (r.kouId === '') continue;
+        any = true;
+        let k = kouIdx.get(r.kouId);
+        if (k === undefined) { k = kous.length; kous.push(r.kouId); kouIdx.set(r.kouId, k); }
+        entries.push([i, y, k, r.moku, r.kind, r.yen, r.status as RsOldLinkBasis]);
+      }
+      return any;
+    };
     for (const [series, m] of added.amounts) {
       const id = series.startsWith('RS:') ? series.slice(3) : added.oldOnly.get(series)!.id;
       const i = idx.get(id)!;
@@ -293,19 +320,23 @@ export function buildRsJigyo(sources: readonly RsSource[], gk: readonly GkSource
         if (!member) { j.noReport++; continue; }
         const rows = rowsOf.get(member) ?? [];
         if (rows.length > 0) j.withRows++;
-        let any = false;
-        for (const r of rows) {
-          used.push({ ...r, jigyo: i });
-          const st = ((stats.rows[y] ??= {})[r.status] ??= [0, 0]);
-          st[0]++;
-          st[1] += r.yen ?? 0;
-          if (r.kouId === '') continue;
-          any = true;
-          let k = kouIdx.get(r.kouId);
-          if (k === undefined) { k = kous.length; kous.push(r.kouId); kouIdx.set(r.kouId, k); }
-          entries.push([i, y, k, r.moku, r.kind, r.yen, r.status as RsOldLinkBasis]);
-        }
-        if (any) j.linked++;
+        if (addRows(i, y, rows)) j.linked++;
+      }
+    }
+    // RS の 2021〜2023 年度: RS の 2-2 で項に結べる行が無い事業・年度だけ、系列の昔の DB の版の予算内訳で結ぶ（RS の行と昔の DB の行を、同じ事業・年度で混ぜない）
+    const rsLinked = new Set(entries.filter(e => e[6] === '').map(e => `${e[0]}|${e[1]}`));
+    for (const y of GK_RS_GAP_YEARS) {
+      const st = (stats.rsYears[y] ??= { total: 0, rsLinked: 0, withReport: 0, linked: 0 });
+      for (const k of vals.keys()) {
+        const [id, yy] = k.split('|') as [string, string];
+        if (Number(yy) !== y) continue;
+        const i = idx.get(id)!;
+        st.total++;
+        if (rsLinked.has(`${i}|${y}`)) { st.rsLinked++; continue; }
+        const member = (lineage.members.get(`RS:${id}`) ?? []).find(m => m.startsWith(`${y}|`));
+        if (!member) continue;
+        st.withReport++;
+        if (addRows(i, y, rowsOf.get(member) ?? [])) st.linked++;
       }
     }
     return { rows: used, stats };

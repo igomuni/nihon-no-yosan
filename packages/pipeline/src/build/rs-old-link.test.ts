@@ -87,6 +87,10 @@ describe('buildGkMokuLink', () => {
     expect(rows.slice(8, 10).map(r => r.status)).toEqual(['sonota', 'noMoku']);
     expect([rows[12]!.status, rows[14]!.status]).toEqual(['noAccount', 'notMoku']);
   });
+  it('links by the 項 column when the edition has it (2023 年度版), and falls back to the 目名 when the 項 is not found', () => {
+    const r = buildGkMokuLink(2018, [{ ...b('1', '職員旅費', 9), 項: '高等教育振興費' }, { ...b('1', 'スポーツ振興事業委託費', 9), 項: '無い項' }], overview, book, () => new Set());
+    expect(r.map(x => [x.status, x.kouId])).toEqual([['kou', 'A2'], ['moku', 'S']]);
+  });
   it('marks every row of a year without the 予算書 as noBook', () => {
     expect(buildGkMokuLink(2016, [{ ...b('1', '職員旅費', 9), 予算年度: '2016' }], overview, book, () => new Set()).map(r => r.status)).toEqual(['noBook']);
   });

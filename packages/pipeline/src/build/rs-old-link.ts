@@ -14,7 +14,7 @@ export type GkMokuBasis = RsOldLinkBasis;
  * `noMoku` = 目名が予算書に無い（言い換え・略称・誤字など）。`noAccount` = 会計区分から、その年度の予算書の会計が分からない。`noBook` = その年度の予算書が無い。
  */
 export type GkMokuStatus = GkMokuBasis | 'ambiguous' | 'kouNameAmbiguous' | 'sonota' | 'notMoku' | 'noMoku' | 'noAccount' | 'noBook';
-export const GK_MOKU_LINKED: readonly GkMokuStatus[] = ['moku', 'mokuAmount', 'mokuRsKou', 'mokuBureau', 'kouName'];
+export const GK_MOKU_LINKED: readonly GkMokuStatus[] = ['kou', 'moku', 'mokuAmount', 'mokuRsKou', 'mokuBureau', 'kouName'];
 
 export interface GkMokuLinkRow {
   edition: number;
@@ -169,6 +169,12 @@ export function buildGkMokuLink(edition: number, budget: readonly Rec[], overvie
     const pool = accountKous(y, ov['旧DB:会計区分'] ?? '', ministry, text.accounts);
     if (pool === null) { row.status = 'noAccount'; continue; }
     const kouCands = (): LifecycleKou[] => pool.filter(k => nameKey(k.name) === text.key);
+    // 項の欄がある版（2023 年度版から）: その会計・府省庁で、その名前の項が 1 つなら結ぶ。無い・複数なら、目名で探す
+    const kouText = nameKey(r['項']);
+    if (kouText !== '') {
+      const ks = pool.filter(k => nameKey(k.name) === kouText);
+      if (ks.length === 1) { row.status = 'kou'; row.kouId = ks[0]!.id; row.candidates = [ks[0]!.id]; continue; }
+    }
     if (text.tag === '項') {
       const ks = kouCands();
       row.candidates = ks.map(k => k.id);
