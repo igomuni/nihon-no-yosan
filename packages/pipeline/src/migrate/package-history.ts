@@ -35,7 +35,10 @@ const list = [...rels, 'manifest.json'].sort();
 const listFile = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'mof-history-')), '.list');
 fs.writeFileSync(listFile, list.join('\n') + '\n');
 const tarPath = path.resolve(outDir, 'mof-history-v0.tar.gz');
-execFileSync('tar', ['-czf', tarPath, '--uid', '0', '--gid', '0', '-C', datasetDir, '-T', listFile], { env: { ...process.env, COPYFILE_DISABLE: '1' } });
+// 所有者を 0 にする指定は、bsdtar（macOS）が `--uid`/`--gid`、GNU tar（Linux。GitHub Actions など）が `--owner`/`--group`
+const gnuTar = execFileSync('tar', ['--version'], { encoding: 'utf8' }).includes('GNU tar');
+const owner = gnuTar ? ['--owner', '0', '--group', '0'] : ['--uid', '0', '--gid', '0'];
+execFileSync('tar', ['-czf', tarPath, ...owner, '-C', datasetDir, '-T', listFile], { env: { ...process.env, COPYFILE_DISABLE: '1' } });
 fs.rmSync(path.dirname(listFile), { recursive: true, force: true });
 const tarBytes = fs.readFileSync(tarPath);
 fs.writeFileSync(

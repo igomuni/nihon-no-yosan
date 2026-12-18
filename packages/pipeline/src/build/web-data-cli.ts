@@ -35,7 +35,7 @@ import { buildBudgetRequestTrendDetail } from './trend-detail.ts';
 
 const [dataset, outDir, termsPath = path.join('datasets', 'terms.json'), historyArg, rsArg, procurementArg, gyoukakuArg] = process.argv.slice(2);
 if (!dataset || !outDir) throw new Error('usage: web-data-cli.ts <dataset> <outDir> [terms.json] [historyDataset]');
-// 過去年度のデータセット（FY2017〜FY2022。`docs/guides/mof-history.md`）は、ディレクトリがあるときだけ使う（無ければ FY2023 以降だけ）
+// 過去年度のデータセット（FY2014〜FY2022。`docs/guides/mof-history.md`）は、ディレクトリがあるときだけ使う（無ければ FY2023 以降だけ）
 const historyDir = historyArg && fs.existsSync(historyArg) ? historyArg : undefined;
 
 // RS の CSV（`docs/guides/rs-tab.md`）は、ディレクトリがあるときだけ使う（無ければ RS のタブを出さない）
@@ -206,7 +206,7 @@ const releaseOf = (dir: string, name: string): { name: string; tag: string; asse
 };
 const catalog = buildDataCatalog({
   files: catalogFiles,
-  releases: [releaseOf('reference-v0', '基準データ（概算要求書・予算書の CSV。公開分）'), releaseOf('mof-history-v0', '過去年度（FY2017〜FY2022 の予算書・決算書の CSV）'), releaseOf('rs-v0', '行政事業レビュー（RS）の CSV 3 ファイル'), releaseOf('gyoukaku-v0', '昔の行政事業レビュー（行革事務局の主要事項のデータベース 2014〜2023 年度版を RS の CSV の形にしたもの）'), releaseOf('p-portal-v0', '調達ポータルの落札実績の CSV（14 年度）')].filter(r => r !== null),
+  releases: [releaseOf('reference-v0', '基準データ（概算要求書・予算書の CSV。公開分）'), releaseOf('mof-history-v0', '過去年度（FY2014〜FY2022 の予算書・決算書の CSV）'), releaseOf('rs-v0', '行政事業レビュー（RS）の CSV 3 ファイル'), releaseOf('gyoukaku-v0', '昔の行政事業レビュー（行革事務局の主要事項のデータベース 2014〜2023 年度版を RS の CSV の形にしたもの）'), releaseOf('p-portal-v0', '調達ポータルの落札実績の CSV（14 年度）')].filter(r => r !== null),
 });
 fs.writeFileSync(path.join(outDir, 'index.json'), JSON.stringify(catalog, null, 1) + '\n');
 console.log(`wrote ${outputs.length + 2} files to ${outDir}`);

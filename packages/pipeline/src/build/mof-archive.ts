@@ -96,7 +96,9 @@ export function buildHoseiKessanCsv(kind: 'hosei' | 'kessan', year: number, acco
   const doc = `${year}${docId}`;
   // 歳出の表は zip の中の b.csv が普通だが、FY2025 の特別会計の補正予算では a.csv と b.csv が入れ替わっている（b.csv が歳入）。
   // 見出しに `主要経費別分類コード` を持つ（歳出の）ファイルを選ぶ。ちょうど 1 つでなければ止まる
-  const spending = ['a', 'b'].filter(x => /主要経費別分類コード/.test(readMember(zip.zipPath, `DL${doc}${x}.csv`).text.split('\n', 1)[0]!));
+  // FY2016 の一般会計の補正予算第 1 号（熊本地震）のように、歳入の表（a.csv）が無い zip もある。zip にある方だけを調べる
+  const members = new Set(execFileSync('unzip', ['-Z1', zip.zipPath], { encoding: 'utf8' }).split('\n').filter(Boolean));
+  const spending = ['a', 'b'].filter(x => members.has(`DL${doc}${x}.csv`) && /主要経費別分類コード/.test(readMember(zip.zipPath, `DL${doc}${x}.csv`).text.split('\n', 1)[0]!));
   if (spending.length !== 1) fail(`${zip.zipPath} 歳出の表（見出しに主要経費別分類コードを持つ csv）がちょうど 1 つでない: ${spending.join(',')}`);
   const { header, rows } = readMember(zip.zipPath, `DL${doc}${spending[0]}.csv`);
   // 金額の列＝見出しが `(円)` か `(千円)` で終わる列（特別会計の決算には `予算総則の規定による経費増額` の列が 1 つ多い）

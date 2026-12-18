@@ -1,8 +1,8 @@
 {
- "tag": "dataset-mof-history-v0-r2",
+ "tag": "dataset-mof-history-v0-r3",
  "asset": "mof-history-v0.tar.gz",
- "sha256": "aa3017afd07853c077aa739abdd15b79f6a4993b228affa90c79c18d44e4b807",
- "bytes": 4963543,
- "manifestSha256": "f48c73da81b5e7ad3ff3669716b9bda2690beb1ceef9e3f45ab435d56252421c",
- "files": 144
+ "sha256": "84a80e1f1befb69161dbb62cefa0d6c06a0dab42405a0db1652697c23bb7a7e3",
+ "bytes": 6906073,
+ "manifestSha256": "cecd157fc09cc1f54b3aac2c8cb1d03437ed2ed14be94ccb9a1acaf9671ae7b9",
+ "files": 191
 }
