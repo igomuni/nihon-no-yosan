@@ -30,7 +30,13 @@ def fetch(url: str) -> bytes:
         try:
             req = urllib.request.Request(url, headers={'User-Agent': UA})
             with urllib.request.urlopen(req, timeout=120) as r:
-                return r.read()
+                body = r.read()
+                ctype = r.headers.get('Content-Type', '')
+                if body[:4] != b'PK\x03\x04':
+                    # ZIP でない（サイトが HTML などを返した）。取れなかったものとして、中身の手がかりを出す
+                    head = body[:300].decode('utf-8', 'replace').replace('\n', ' ')
+                    raise ValueError(f'ZIP でない応答: status={r.status} content-type={ctype} bytes={len(body)} final-url={r.geturl()} head={head!r}')
+                return body
         except Exception as e:  # noqa: BLE001
             last = e
             print(f'::warning::取得に失敗（{attempt + 1} 回目）: {url}: {e}', file=sys.stderr)
