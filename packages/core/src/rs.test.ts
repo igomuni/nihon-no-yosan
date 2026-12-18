@@ -81,3 +81,14 @@ describe('spentUnfilled (執行額が全事業で 0 の年度)', () => {
     expect(rsIndex(mk([[0, 2025, null], [1, 2025, null]])).spentUnfilled.size).toBe(0);
   });
 });
+
+describe('特別会計の経理の行', () => {
+  it('印を付け、フィルタで外せる', () => {
+    const idx = rsIndex({ ...data, accounts: [1] });
+    const rows = rsListRows(idx, 2025);
+    expect(rows.map(r => [r.id, r.account])).toEqual([['1', false], ['2', true]]);
+    expect(filterRsRows(rows, INITIAL_RS_FILTERS, NONE).map(r => r.id)).toEqual(['1', '2']);
+    expect(filterRsRows(rows, { ...INITIAL_RS_FILTERS, accounts: 'exclude' }, NONE).map(r => r.id)).toEqual(['1']);
+    expect(rsListRows(index, 2025).every(r => !r.account)).toBe(true); // accounts の無いデータ
+  });
+});

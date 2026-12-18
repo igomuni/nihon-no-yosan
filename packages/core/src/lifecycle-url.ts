@@ -61,6 +61,7 @@ export function encodeLifecycleUrl(s: LifecycleUrlState): string {
     if (f.name !== '') p.set('name', f.name);
     if (f.nameRegex) p.set('name_re', '1');
     if (f.link !== 'all') p.set('link', f.link);
+    if (f.accounts !== 'include') p.set('accounts', f.accounts);
   } else {
     const f = s.filters;
     for (const [param, key] of LIST_FILTERS) for (const v of f[key]) p.append(param, v);
@@ -91,6 +92,7 @@ export function decodeLifecycleUrl(hash: string): LifecycleUrlState | null {
     rsFilters.name = p.get('name') ?? '';
     rsFilters.nameRegex = flag('name_re');
     rsFilters.link = (['all', 'linked', 'unlinked'] as const).find(v => v === p.get('link')) ?? 'all';
+    rsFilters.accounts = p.get('accounts') === 'exclude' ? 'exclude' : 'include';
   } else {
     for (const [param, key] of LIST_FILTERS) filters[key] = p.getAll(param);
     for (const [param, reKey, key] of TEXT_FILTERS) { filters[key] = p.get(param) ?? ''; filters[reKey] = flag(`${param}_re`); }

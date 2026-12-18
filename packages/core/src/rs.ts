@@ -44,6 +44,11 @@ export interface RsJigyoData {
   oldOnly: number[];
   /** 昔の年度の額の出どころ（事業・年度ごと） */
   oldRefs: RsGyoukakuRef[];
+  /**
+   * 昔の DB にだけある事業のうち、特別会計の「経理」の行（事業名が「経理」で終わる。国債整理基金・財政投融資・外国為替資金。2014・2015 年度版にだけある）の添字。
+   * 会計全体の歳出を 1 行に書いたもので、ほかの年度の事業と並べると合計が大きくふくらむ（`RS_ACCOUNT_NOTE`）。無いビルドは空か無し
+   */
+  accounts?: number[];
 }
 
 export interface RsIndex {
@@ -60,12 +65,17 @@ export interface RsIndex {
   oldOnly: ReadonlySet<number>;
   /** `${事業の添字}|${予算年度}` → 昔の年度の額の出どころ */
   oldRefOf: ReadonlyMap<string, RsGyoukakuRef>;
+  /** 特別会計の経理の行の添字（`RsJigyoData.accounts`） */
+  accounts: ReadonlySet<number>;
 }
 
 /** 昔の年度の、画面の説明 */
 export const RS_OLD_SOURCE = '行政改革・効率化推進事務局「行政事業レビューシートの主要事項のデータベース」';
 /** 昔の DB にだけある事業の、画面の説明（ツールチップ） */
 export const RS_OLD_ONLY_NOTE = 'RS（2025・2026 年度版）に無い、昔の行政事業レビューにだけある事業（2023 年度版までに終わった事業と、RS の事業に確かにつなげなかった事業）';
+
+/** 特別会計の経理の行の、画面の説明（ツールチップ・フィルタ） */
+export const RS_ACCOUNT_NOTE = '特別会計の「経理」の行（国債整理基金・財政投融資・外国為替資金）。会計全体の歳出を 1 行に書いたもので、昔の DB の 2014・2015 年度版にだけある（2016 年度版から無い）。ほかの年度と比べるときは、フィルタで外せる';
 
 /** 選んだ予算年度の、一覧の上に出す説明。説明が要らない年度は null */
 export function rsYearBanner(index: RsIndex, year: number): string | null {
@@ -74,7 +84,10 @@ export function rsYearBanner(index: RsIndex, year: number): string | null {
   const first = d.years.find(y => !d.oldYears.includes(y));
   if (d.oldYears.includes(year)) {
     const base = `FY${year} は、${RS_OLD_SOURCE}（2014〜2023 年度版）の値（元は百万円単位）。同じ年度を載せた版のうち、最も新しい版の値を使う。RS の事業に確かにつなげた事業だけ、RS の事業と同じ行にした（ほかは「昔のみ」）。予算書の項へのつなぎは無い。`;
-    return year === d.oldYears[0] ? `${base}${year} 年度版には、百万円の欄に円で書いたとみられる値があり、合計が大きくふくらむ（元の値のまま）。` : base;
+    const acc = (d.accounts ?? []).filter(i => index.amountsOf.get(i)?.some(a => a[1] === year && a[2]));
+    if (acc.length === 0) return base;
+    const sum = acc.reduce((n, i) => n + (index.amountsOf.get(i)!.find(a => a[1] === year)![2] ?? 0), 0);
+    return `${base}この年度には、特別会計の「経理」の行 ${acc.length} 件（当初予算 ${(sum / 1e12).toFixed(1)} 兆円。会計全体の歳出を 1 行に書いたもので、2014・2015 年度版にだけある）が入る。ほかの年度と比べるときは、左のフィルタで外せる。`;
   }
   if (first !== undefined && year >= first && year <= 2023) return `FY${year} は RS（2025・2026 年度版）の値。RS の版にある事業だけで、それより前に終わった事業は入らない（FY${d.oldYears[d.oldYears.length - 1]} 以前と事業の数がつながらない）。`;
   return null;
@@ -104,7 +117,7 @@ export function rsIndex(data: RsJigyoData): RsIndex {
   }
   const spentUnfilled = new Set([...seen].filter(([, e]) => e.any && !e.nonZero).map(([y]) => y));
   const oldRefOf = new Map((data.oldRefs ?? []).map(r => [`${r[0]}|${r[1]}`, r]));
-  return { data, indexOf: new Map(data.jigyo.map((j, i) => [j[0], i])), amountsOf, linksOf, spentUnfilled, oldOnly: new Set(data.oldOnly ?? []), oldRefOf };
+  return { data, indexOf: new Map(data.jigyo.map((j, i) => [j[0], i])), amountsOf, linksOf, spentUnfilled, oldOnly: new Set(data.oldOnly ?? []), oldRefOf, accounts: new Set(data.accounts ?? []) };
 }
 
 export const rsAmount = (row: RsAmountRow, key: RsAmountKey): number | null => row[RS_AMOUNTS.find(m => m.key === key)!.col] as number | null;
@@ -123,6 +136,8 @@ export interface RsListRow {
   kouCount: number;
   /** 昔の DB にだけある事業 */
   oldOnly: boolean;
+  /** 特別会計の経理の行（`RsJigyoData.accounts`） */
+  account: boolean;
   /** 円。値が無いときは null */
   initial: number | null;
   supp: number | null;
@@ -138,7 +153,7 @@ export function rsListRows(index: RsIndex, year: number): RsListRow[] {
     const a = index.amountsOf.get(idx)?.find(x => x[1] === year);
     if (!a) return;
     const kouCount = new Set((index.linksOf.get(`${idx}|${year}`) ?? []).map(l => l[2])).size;
-    rows.push({ idx, id, name, ministry, bureau, major, kouCount, oldOnly: index.oldOnly.has(idx), initial: a[2], supp: a[3], current: a[6], spent: rsAmountShown(index, a, 'spent'), request: a[9] });
+    rows.push({ idx, id, name, ministry, bureau, major, kouCount, oldOnly: index.oldOnly.has(idx), account: index.accounts.has(idx), initial: a[2], supp: a[3], current: a[6], spent: rsAmountShown(index, a, 'spent'), request: a[9] });
   });
   return rows;
 }
@@ -152,8 +167,10 @@ export interface RsFilters {
   nameRegex: boolean;
   /** 項への結び: `linked` = 結べた事業だけ、`unlinked` = 結べない事業だけ */
   link: 'all' | 'linked' | 'unlinked';
+  /** 特別会計の経理の行（`RS_ACCOUNT_NOTE`）: `exclude` = 外す */
+  accounts: 'include' | 'exclude';
 }
-export const INITIAL_RS_FILTERS: RsFilters = { ministries: [], bureau: '', bureauRegex: false, name: '', nameRegex: false, link: 'all' };
+export const INITIAL_RS_FILTERS: RsFilters = { ministries: [], bureau: '', bureauRegex: false, name: '', nameRegex: false, link: 'all', accounts: 'include' };
 
 export function filterRsRows(rows: readonly RsListRow[], f: RsFilters, noneSelected: string): RsListRow[] {
   if (f.ministries.includes(noneSelected)) return [];
@@ -162,7 +179,8 @@ export function filterRsRows(rows: readonly RsListRow[], f: RsFilters, noneSelec
     (set.size === 0 || set.has(r.ministry))
     && textMatches(r.bureau, f.bureau, f.bureauRegex)
     && textMatches(r.name, f.name, f.nameRegex)
-    && (f.link === 'all' || (f.link === 'linked') === (r.kouCount > 0)));
+    && (f.link === 'all' || (f.link === 'linked') === (r.kouCount > 0))
+    && (f.accounts !== 'exclude' || !r.account));
 }
 
 export type RsSortKey = 'ministry' | 'bureau' | 'name' | 'kou' | 'initial' | 'supp' | 'current' | 'spent' | 'request';

@@ -37,6 +37,30 @@ export const GK_PREV_NUMBER_TEXT = '旧DB:関連する過去の事業番号(前�
 /** 同じく、所管府省名・事業番号-1〜3 の欄に分けて書く様式（2018 年度版から）。欄ごとに「所管府省名|番号1|番号2|番号3」、欄が複数あれば改行でつなぐ（全部空の欄は出さない） */
 export const GK_PREV_NUMBER_PARTS = '旧DB:関連する過去の事業番号(前年度・欄)';
 
+/** 2-1 の、補正一覧（`GkCorrection`）で直した行の印。直し方と理由。元のセルの値は、この行の額から戻せる（円で書かれていた行なら、額（円）がそのまま元のセルの数） */
+export const GK_CORRECTION_COLUMN = '旧DB:補正';
+
+/**
+ * 補正一覧の 1 行（`datasets/gyoukaku-v0/corrections.csv`）。元の Excel で、金額の欄（百万円）に別の単位で書いたとみられる事業シートの行。
+ * 変換で、その行の 2-1 のすべての金額（当初予算〜執行額・翌年度へ繰越し・補正予算の内訳・翌年度要求）を、書かれていた単位で読む（年度・列を書いた行は、そのセルだけ）。元データは変えない
+ */
+export interface GkCorrection {
+  edition: number;
+  sheetRow: number;
+  /** 確かめ用（違えば止まる） */
+  ministry: string;
+  name: string;
+  /** 元のセルに書かれていたとみられる単位 */
+  unit: GkCorrectionUnit;
+  /** 直す予算年度（無ければ行のすべての年度） */
+  year?: number;
+  /** 直す 2-1 の列（無ければ行のすべての金額の列） */
+  column?: string;
+  reason: string;
+}
+export type GkCorrectionUnit = '円' | '千円' | '兆円';
+const UNIT_TEXT: Record<GkCorrectionUnit, string> = { 円: '円', 千円: '千円', 兆円: '兆円' };
+
 const COMMON = ['シート種別', '事業年度', '予算事業ID', '事業名', '府省庁の建制順', '政策所管府省庁', '府省庁', '局・庁', '部', '課', '室', '班', '係'] as const;
 
 /** RS の CSV の列（NFKC にした見出し）と、後ろに足す旧 DB の列 */
@@ -50,7 +74,7 @@ export const GK_COLUMNS: Record<GkTableKey, readonly string[]> = {
     '会計区分', '会計', '勘定', '当初予算', '第1次補正予算', '第2次補正予算', '第3次補正予算', '第4次補正予算', '第5次補正予算', '前年度から繰越し', '予備費等1', '予備費等2', '予備費等3', '予備費等4',
     '歳出予算現額', '執行額', '翌年度要求額', '要望額', '備考',
     '旧DB:シート行', '旧DB:翌年度へ繰越し', '旧DB:当初予算+補正予算に対する執行額の割合', '旧DB:第1次補正予算(内)', '旧DB:第2次補正予算(内)', '旧DB:第3次補正予算(内)', '旧DB:第4次補正予算(内)', '旧DB:第5次補正予算(内)',
-    '旧DB:翌年度要求-前年度から繰越し', '旧DB:翌年度要求-計'],
+    '旧DB:翌年度要求-前年度から繰越し', '旧DB:翌年度要求-計', GK_CORRECTION_COLUMN],
   '2-2': [...COMMON, '予算年度', '会計区分', '会計', '勘定', '予算種別', '所管', '組織・勘定', '項', '目', '歳出予算項目の補足情報', '予算額(歳出予算項目ごと)', '翌年度要求額(歳出予算項目ごと)', '備考(歳出予算項目ごと)',
     '旧DB:シート行', '旧DB:内訳の行'],
   '5-1': [...COMMON, '支出先ブロック番号', '支出先ブロック名', '支出先の数', '事業を行う上での役割', 'ブロックの合計支出額', '支出先名', '法人番号', '所在地', '法人種別', 'その他支出先', '支出先の合計支出額',
@@ -93,6 +117,8 @@ export interface GkStats {
   breakdownTotalMismatch: { initial: number; request: number };
   /** 費目・使途の行の合計が「計」と違うブロックの数 */
   himokuTotalMismatch: number;
+  /** 補正一覧（`GkCorrection`）で金額の単位を読み替えた事業シートの行の数 */
+  corrected: number;
 }
 
 export interface GkConverted {
@@ -150,6 +176,22 @@ export function millionToYen(raw: string | undefined): Parsed {
   const neg = fixed.startsWith('-');
   const digits = fixed.replace(/^-/u, '').replace('.', '').replace(/^0+(?=\d)/u, '');
   return { ok: true, value: neg && digits !== '0' ? `-${digits}` : digits };
+}
+
+/** 百万円の欄に、別の単位で書かれたとみられる値を円（整数の文字）にする（補正一覧の行だけ。`GkCorrection`） */
+export function unitToYen(raw: string | undefined, unit: GkCorrectionUnit): Parsed {
+  if (unit === '兆円') {
+    // 兆円 = 百万円 × 1,000,000。百万円として読んだ円の値に 0 を 6 つ足す
+    const p = millionToYen(raw);
+    return p.ok && p.value !== '' && p.value !== '0' ? { ok: true, value: `${p.value}000000` } : p;
+  }
+  const t = gkLine(raw);
+  if (t === '') return EMPTY;
+  const v = toNumber(t);
+  if (v === null) return { ok: false, reason: '金額が数でない' };
+  const yen = Math.round(unit === '千円' ? v * 1000 : v);
+  if (!Number.isSafeInteger(yen)) return { ok: false, reason: '金額が大きすぎる' };
+  return { ok: true, value: String(yen === 0 ? 0 : yen) };
 }
 
 /** 執行率など（旧 DB は割合 0.875 で入っている）を、RS と同じ百分率・小数 1 桁にする。「95.1%」の文字も読む */
@@ -310,15 +352,26 @@ const sumAdd = (sums: Record<string, string>, key: string, yen: string): void =>
   sums[key] = (BigInt(sums[key] ?? '0') + BigInt(yen)).toString();
 };
 
-/** 事業シートを RS の CSV の形の表にする */
-export function convertGk(info: GkHeaderInfo, rows: readonly GkRowInput[]): GkConverted {
+/**
+ * 事業シートを RS の CSV の形の表にする
+ * @param corrections 補正一覧（この版の行だけ使う）。行が無い、府省庁・事業名が違う、同じ行が 2 つあれば止まる
+ */
+export function convertGk(info: GkHeaderInfo, rows: readonly GkRowInput[], corrections: readonly GkCorrection[] = []): GkConverted {
   const Y = info.base;
+  const fixOf = new Map<number, GkCorrection[]>();
+  for (const c of corrections) {
+    if (c.edition !== Y) continue;
+    const list = fixOf.get(c.sheetRow) ?? fixOf.set(c.sheetRow, []).get(c.sheetRow)!;
+    if (list.some(o => (o.year === undefined || c.year === undefined || o.year === c.year) && (o.column === undefined || c.column === undefined || o.column === c.column))) throw new Error(`補正一覧で、同じセルを直す行が 2 つある: ${Y} ${c.sheetRow}`);
+    list.push(c);
+  }
+  const fixUsed = new Set<GkCorrection>();
   const ix = indexColumns(info.columns);
   const tables: Record<GkTableKey, Rec[]> = { '1-2': [], '2-1': [], '2-2': [], '5-1': [], '5-3': [], '5-4': [] };
   const anomalies: GkAnomaly[] = [];
   const stats: GkStats = {
     sheetRows: rows.length, skippedRows: 0, rows: { '1-2': 0, '2-1': 0, '2-2': 0, '5-1': 0, '5-3': 0, '5-4': 0 }, sums: {},
-    bidRateFractions: 0, methodOther: {}, breakdownTotalMismatch: { initial: 0, request: 0 }, himokuTotalMismatch: 0,
+    bidRateFractions: 0, methodOther: {}, breakdownTotalMismatch: { initial: 0, request: 0 }, himokuTotalMismatch: 0, corrected: 0,
   };
   ix.parts.sort((a, b) => (a.part ?? 0) - (b.part ?? 0));
   ix.prevText.sort((a, b) => (a.slot ?? 0) - (b.slot ?? 0));
@@ -353,6 +406,8 @@ export function convertGk(info: GkHeaderInfo, rows: readonly GkRowInput[]): GkCo
       '局・庁': gkLine(sf('担当部局庁')), 部: '', 課: '', 室: '', 班: '', 係: '',
     });
     const sheetRow = String(r.row);
+    const fixes = fixOf.get(r.row) ?? [];
+    for (const fix of fixes) if (fix.ministry !== ministry || fix.name !== name) throw new Error(`補正一覧の行が事業シートと違う: ${Y} ${r.row} 「${fix.ministry} ${fix.name}」と「${ministry} ${name}」`);
 
     // 1-2 事業概要等
     {
@@ -388,7 +443,16 @@ export function convertGk(info: GkHeaderInfo, rows: readonly GkRowInput[]): GkCo
     // 2-1 予算・執行のサマリ（年度ごと）
     for (const y of budgetYears) {
       const b = ix.budget.get(y) ?? new Map<GkField, GkColumn>();
-      const yen = (col: string, f: GkField): string => get('2-1', col, b.get(f), millionToYen);
+      /** 2-1 の金額の読み方（補正一覧のセルは、書かれていた単位で読む） */
+      const applied: GkCorrection[] = [];
+      const money = (col: string) => (s: string): Parsed => {
+        const fix = fixes.find(f => (f.year === undefined || f.year === y) && (f.column === undefined || f.column === col));
+        if (!fix) return millionToYen(s);
+        const p = unitToYen(s, fix.unit);
+        if (p.ok && p.value !== '') { fixUsed.add(fix); if (!applied.includes(fix)) applied.push(fix); }
+        return p;
+      };
+      const yen = (col: string, f: GkField): string => get('2-1', col, b.get(f), money(col));
       const rec: Rec = {
         ...common(), 予算年度: String(y),
         '当初予算(一般会計・特別会計合計)': yen('当初予算(一般会計・特別会計合計)', '当初予算'),
@@ -402,15 +466,16 @@ export function convertGk(info: GkHeaderInfo, rows: readonly GkRowInput[]): GkCo
         '旧DB:翌年度へ繰越し': yen('旧DB:翌年度へ繰越し', '翌年度へ繰越し'),
         '旧DB:当初予算+補正予算に対する執行額の割合': get('2-1', '旧DB:当初予算+補正予算に対する執行額の割合', b.get('当初予算+補正予算に対する執行額の割合'), fractionToPercent1),
       };
-      for (const [n, c] of ix.hosei.get(y) ?? []) rec[`旧DB:第${n}次補正予算(内)`] = get('2-1', `旧DB:第${n}次補正予算(内)`, c, millionToYen);
+      for (const [n, c] of ix.hosei.get(y) ?? []) rec[`旧DB:第${n}次補正予算(内)`] = get('2-1', `旧DB:第${n}次補正予算(内)`, c, money(`旧DB:第${n}次補正予算(内)`));
       if (y === Y) {
-        rec['翌年度要求額(一般会計・特別会計合計)'] = get('2-1', '翌年度要求額(一般会計・特別会計合計)', ix.request.get('要求-当初予算'), millionToYen);
-        rec['旧DB:翌年度要求-前年度から繰越し'] = get('2-1', '旧DB:翌年度要求-前年度から繰越し', ix.request.get('要求-前年度から繰越し'), millionToYen);
-        rec['旧DB:翌年度要求-計'] = get('2-1', '旧DB:翌年度要求-計', ix.request.get('要求-計'), millionToYen);
+        rec['翌年度要求額(一般会計・特別会計合計)'] = get('2-1', '翌年度要求額(一般会計・特別会計合計)', ix.request.get('要求-当初予算'), money('翌年度要求額(一般会計・特別会計合計)'));
+        rec['旧DB:翌年度要求-前年度から繰越し'] = get('2-1', '旧DB:翌年度要求-前年度から繰越し', ix.request.get('要求-前年度から繰越し'), money('旧DB:翌年度要求-前年度から繰越し'));
+        rec['旧DB:翌年度要求-計'] = get('2-1', '旧DB:翌年度要求-計', ix.request.get('要求-計'), money('旧DB:翌年度要求-計'));
         rec['主な増減理由'] = gkText(cell(ix.breakdownSingle.get('内訳-主な増減理由')));
       }
       const filled = Object.entries(rec).some(([k, v]) => v !== '' && !(k in common()) && k !== '予算年度' && k !== '旧DB:シート行');
       if (!filled) continue;
+      if (applied.length > 0) rec[GK_CORRECTION_COLUMN] = applied.map(fix => `${fix.column === undefined ? '' : `${fix.column}: `}百万円の欄に${UNIT_TEXT[fix.unit]}で書かれていたとみられ、${UNIT_TEXT[fix.unit]}として読んだ（元のセルの値は${fix.unit === '円' ? '、この行の額（円）と同じ数' : ` この行の額（円）÷ ${fix.unit === '千円' ? '1,000' : '1,000,000,000,000'}`}）。${fix.reason}`).join('\n');
       tables['2-1'].push(rec);
       sumAdd(stats.sums, `2-1:当初予算:${y}`, rec['当初予算(一般会計・特別会計合計)'] ?? '');
       sumAdd(stats.sums, `2-1:執行額:${y}`, rec['執行額(一般会計・特別会計合計)'] ?? '');
@@ -553,5 +618,8 @@ export function convertGk(info: GkHeaderInfo, rows: readonly GkRowInput[]): GkCo
     }
   }
   for (const k of GK_TABLE_KEYS) stats.rows[k] = tables[k].length;
+  const missing = [...fixOf.values()].flat().filter(f => !fixUsed.has(f));
+  if (missing.length > 0) throw new Error(`補正一覧の行で、直す値が事業シートに無い: ${Y} ${missing.map(f => `${f.sheetRow}${f.year === undefined ? '' : ` ${f.year}`}${f.column === undefined ? '' : ` ${f.column}`}`).join('、')}`);
+  stats.corrected = new Set([...fixUsed].map(f => f.sheetRow)).size;
   return { year: Y, tables, anomalies, stats };
 }

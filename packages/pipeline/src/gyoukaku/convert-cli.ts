@@ -18,7 +18,7 @@
 import { createHash } from 'node:crypto';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import { convertGk, GK_COLUMNS, GK_TABLE_KEYS, GK_TABLE_NAMES, hasNoCorpNumber, readGkHeaders, readRsCsv, redactSpend, renderCsv, type GkTableKey, type Rec, type SpendRedactReport } from '@nihon-no-yosan/core';
+import { convertGk, GK_COLUMNS, type GkCorrection, type GkCorrectionUnit, GK_TABLE_KEYS, GK_TABLE_NAMES, hasNoCorpNumber, readGkHeaders, readRsCsv, redactSpend, renderCsv, type GkTableKey, type Rec, type SpendRedactReport } from '@nihon-no-yosan/core';
 import { GK_SOURCES, readGkSheet } from './sources.ts';
 
 const [mode, rawDir, recordPath, ...rest] = process.argv.slice(2);
@@ -52,6 +52,21 @@ function addKnown(known: Set<string>, name: string | undefined, corp: string | u
   if (!hasNoCorpNumber(corp) || ENTITY.test(n)) known.add(n);
 }
 
+const UNITS: readonly GkCorrectionUnit[] = ['円', '千円', '兆円'];
+/** 補正一覧を読む（列: 版・旧DB:シート行・府省庁・事業名・予算年度・列・書かれていた単位・理由。予算年度・列が空なら、行のすべての金額） */
+function readCorrections(p: string): GkCorrection[] {
+  if (!fs.existsSync(p)) throw new Error(`補正一覧が無い: ${p}`);
+  return readRsCsv(fs.readFileSync(p, 'utf8')).map(r => {
+    const unit = r['書かれていた単位'] as GkCorrectionUnit;
+    if (!UNITS.includes(unit)) throw new Error(`補正一覧の単位が読めない: ${r['書かれていた単位']}`);
+    const edition = Number(r['版']), sheetRow = Number(r['旧DB:シート行']);
+    if (!Number.isInteger(edition) || !Number.isInteger(sheetRow)) throw new Error(`補正一覧の版・シート行が読めない: ${r['版']} ${r['旧DB:シート行']}`);
+    const y = (r['予算年度'] ?? '').trim(), col = (r['列'] ?? '').trim();
+    if (y !== '' && !/^\d{4}$/u.test(y)) throw new Error(`補正一覧の予算年度が読めない: ${y}`);
+    return { edition, sheetRow, ministry: r['府省庁'] ?? '', name: r['事業名'] ?? '', unit, reason: r['理由'] ?? '', ...(y === '' ? {} : { year: Number(y) }), ...(col === '' ? {} : { column: col }) };
+  });
+}
+
 interface Inputs { schema: string; note: string; downloadedAt: string; inputs: Record<string, { year: number; url: string; sha256: string; bytes: number }> }
 
 if (mode === 'record') {
@@ -75,6 +90,8 @@ if (mode === 'record') {
   if (!recordPath || !outDir) throw new Error(usage);
   const rec = JSON.parse(fs.readFileSync(recordPath, 'utf8')) as Inputs;
   const years = yearsArg ? yearsArg.split(',').map(Number) : GK_SOURCES.map(s => s.year);
+  // 補正一覧（inputs.json と同じディレクトリの corrections.csv）。元の Excel で、金額の欄に別の単位で書いたとみられる行
+  const corrections = readCorrections(path.join(path.dirname(recordPath), 'corrections.csv'));
   for (const year of years) {
     const src = GK_SOURCES.find(s => s.year === year);
     if (!src) throw new Error(`年度 ${year} の元ファイルが無い`);
@@ -85,7 +102,7 @@ if (mode === 'record') {
     const { headers, rows } = readGkSheet(rawDir, src);
     const info = readGkHeaders(headers);
     if (info.base !== year) throw new Error(`${src.file}: 見出しから読んだ版の年度 ${info.base} が ${year} と違う`);
-    const out = convertGk(info, rows);
+    const out = convertGk(info, rows, corrections);
     const dir = path.join(outDir, String(year));
     const work = path.join(outDir, 'work', String(year));
     fs.mkdirSync(dir, { recursive: true });
@@ -155,7 +172,8 @@ if (mode === 'record') {
     schema: 'nihon-no-yosan/gyoukaku-manifest/v0',
     note: '行政改革・効率化推進事務局の「行政事業レビューシートの主要事項のデータベース」（2014〜2023 年度版の Excel）の事業シートを、行政事業レビュー見える化サイト（RS システム）の CSV の形（1-2・2-1・2-2・5-1・5-3・5-4）に組み替えた。' +
       '加工は、(1) 列の組み替えと名前の付け替え（RS の列の名前。RS に無い列は「旧DB:」を付けて残す）、(2) 金額を百万円から円に、割合を百分率に、年度を西暦に直すこと、(3) 文字の正規化（NFKC）と前後の空白の除去、' +
-      '(4) 支出先の表で、個人名の可能性がある名前を伏せること（伏せた箇所は「非表示（個人名の可能性あり）」）。読めない値は空にした（元の値は直さない）。機械的な規則による加工で、取りこぼしや誤りがありうる。' +
+      '(4) 支出先の表で、個人名の可能性がある名前を伏せること（伏せた箇所は「非表示（個人名の可能性あり）」）、' +
+      '(5) 金額の欄（百万円）に別の単位（円・千円・兆円）で書いたとみられる事業の行を、補正一覧（datasets/gyoukaku-v0/corrections.csv）の行だけ、その単位で読むこと（2-1 の「旧DB:補正」に直し方と理由。元のセルの値はその行の額から戻せる）。読めない値は空にした（元の値は直さない）。機械的な規則による加工で、取りこぼしや誤りがありうる。' +
       `出典: 行政改革・効率化推進事務局ホームページ（https://www.gyoukaku.go.jp/index.html）の主要事項のデータベースを加工して作成。利用条件: ${t.url}（PDL1.0 に準拠）。加工したものを、国（府省庁）が作ったように見せない。` +
       '元ファイルの URL・SHA-256・取得日は datasets/gyoukaku-v0/inputs.json。作り方と限界は docs/guides/gyoukaku.md',
     source: { inputs: 'inputs.json', terms: [t.url] },
