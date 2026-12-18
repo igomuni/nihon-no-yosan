@@ -32,7 +32,7 @@ export const DATA_FILE_SPECS: Record<string, DataFileSpec> = {
     keys: { dataset: '基準データの版と、取り込んだ書・ファイルの数', authorities: '取り込んだ機関（要求書の公開元）と、利用規約のページと、状態', budgetBook: '予算書の出どころ（財務省 予算書・決算書データベース）', rs: '行政事業レビュー（RS）の出どころと、事業数・予算年度（RS を載せたビルドだけ）', procurement: '調達ポータルの落札実績の出どころと、行数・年度（落札実績を載せたビルドだけ）' },
   },
   'lifecycle/data.json.gz': {
-    description: '予算の一生の表（項の粒度。FY2017〜FY2027）。項ごとに、概算要求・政府案（当初予算）・補正・決算の値（events）と、年度をまたぐ項の対応（links）、検算（checks）。',
+    description: '予算の一生の表（項の粒度。FY2014〜FY2027）。項ごとに、概算要求・政府案（当初予算）・補正・決算の値（events）と、年度をまたぐ項の対応（links）、検算（checks）。',
     docs: [guide('budget-lifecycle'), guide('lifecycle-status')],
     keys: {
       years: '年度（西暦。令和 8 年度 = 2026）',
@@ -48,7 +48,7 @@ export const DATA_FILE_SPECS: Record<string, DataFileSpec> = {
     keys: { years: '年度', kous: '項の id（`lifecycle/data.json.gz` の kous[].id）。nodes の先頭は、この配列の添字', nodes: '事項 1 件（1 年度）。配列の配列。額は千円', links: '確定した年度をまたぐ事項の対応（前の年度の事項・次の年度の事項の添字、根拠のビット、額の確認）', requestRead: '概算要求の事項を読めた項（kous の添字）' },
   },
   'lifecycle/moku.json.gz': {
-    description: '目（項の下の区分）のデータ（FY2017〜FY2027）。当初予算・補正・決算・概算要求の額と、分類コード（主要経費別・目的別・財政法・経済性質別・使途別）。',
+    description: '目（項の下の区分）のデータ（FY2014〜FY2027）。当初予算・補正・決算・概算要求の額と、分類コード（主要経費別・目的別・財政法・経済性質別・使途別）。',
     docs: [guide('lifecycle-moku'), guide('budget-codes')],
     keys: { years: '目がある年度', suppYears: '補正の書を読んだ年度', settleYears: '決算の書を読んだ年度', requestYears: '概算要求の目を読んだ年度', kous: '項の id（`lifecycle/data.json.gz` の kous[].id）。nodes の先頭は、この配列の添字', nodes: '目 1 件（1 年度）。配列の配列。額は千円（決算は原本が円なので千円に直した値で、小数がありうる）。分類コードは `|` でつなぐ', requestCoverage: '項ごとの概算要求の目の取れ方（[kous の添字, full・partial・none・noReq]）' },
   },

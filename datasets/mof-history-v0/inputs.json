@@ -1,7 +1,95 @@
 {
  "schema": "nihon-no-yosan/mof-archive-inputs/v0",
- "note": "財務省の予算書・決算書データベースの公式 CSV の zip（手元にあったもの）。取得日の記録は無い。取得元の URL の形（https://www.bb.mof.go.jp/server/{年}/csv/{ファイル名}）は、44 本の全部について、サイトにあり、バイト数が一致することを確かめた（2026-10-25、ヘッダだけ）。FY2018・FY2020 の特別会計の決算は、最初の取得物に無く、あとからサイトから取得して足した",
+ "note": "財務省の予算書・決算書データベースの公式 CSV の zip（手元にあったもの）。取得日の記録は無い。取得元の URL の形（https://www.bb.mof.go.jp/server/{年}/csv/{ファイル名}）は、44 本の全部について、サイトにあり、バイト数が一致することを確かめた（2026-10-25、ヘッダだけ）。FY2018・FY2020 の特別会計の決算は、最初の取得物に無く、あとからサイトから取得して足した。FY2014〜FY2016 の 22 本は、2026-12-19 に https://www.bb.mof.go.jp/server/{年}/csv/{ファイル名} から取得して足した（同じ日に、既存の 44 本もサイトから取り直し、SHA-256 が記録と一致した）",
  "inputs": {
+  "DL201411001.zip": {
+   "sha256": "fa6c85bac34c54eb73302d91d75f531ba77d057abcfa6b4c263d4dc0ea2024f6",
+   "bytes": 155570
+  },
+  "DL201412001.zip": {
+   "sha256": "e6ce2ef78a188e8ebc5912fdd34f7c41a057f9613b0c7746a4b4d1275d390e75",
+   "bytes": 49842
+  },
+  "DL201421001.zip": {
+   "sha256": "4570a01f662d3cb2aa6bd54fb2ed323a05ea55242ca25602a03f2e7de71ad9ba",
+   "bytes": 53448
+  },
+  "DL201422001.zip": {
+   "sha256": "0f00215e88ba285b389b0461e3adc99c4cb686f5a79618df7fd2cf2bd162f8c6",
+   "bytes": 13029
+  },
+  "DL201477001.zip": {
+   "sha256": "f82c8db474f501505613a7e39903c54fc16107adf443fac0cd580603ae0310a1",
+   "bytes": 218166
+  },
+  "DL201478001.zip": {
+   "sha256": "43568a220cf62386dda42874acf3c9cd676610701509c8f26e7742612464bbdf",
+   "bytes": 70307
+  },
+  "DL201511001.zip": {
+   "sha256": "c9adae87fb6d7dd876294dbad7f8f95d6834d02c7ff24a544a6394f7e215fc2e",
+   "bytes": 155154
+  },
+  "DL201512001.zip": {
+   "sha256": "5e7353672d910b619071949fd6ee92c9afe6e141eac4f1e885455476489f3833",
+   "bytes": 48217
+  },
+  "DL201521001.zip": {
+   "sha256": "c53e471ef49dd210a76e30e8cbd3bc3d6ed0b99c2eee3231ada3dd511a478e8e",
+   "bytes": 54058
+  },
+  "DL201522001.zip": {
+   "sha256": "5780d1d5ccd52ee3c48b89b759cc69a848e00a9b812f61a3acfb4ffed1f8ca35",
+   "bytes": 12220
+  },
+  "DL201577001.zip": {
+   "sha256": "5dadc2dd4564dcc69868d7e84f8e6602158abec1013d021d9f3c7f8123a8bff7",
+   "bytes": 219353
+  },
+  "DL201578001.zip": {
+   "sha256": "7e246f342f2a2b1e0fd177931241f8dd3c0cef5713bdae8f4cb0b7f162df9e89",
+   "bytes": 67256
+  },
+  "DL201611001.zip": {
+   "sha256": "7c61a051ba37ad6c14734adec1dfbd74a18afa10c74206052c1a3b2d982a7b56",
+   "bytes": 157133
+  },
+  "DL201612001.zip": {
+   "sha256": "3d50a905d2065040ca4119a2b26cf336d5e4798a3e0e2402942e12d1d87ec582",
+   "bytes": 46692
+  },
+  "DL201621001.zip": {
+   "sha256": "d103dea92a2d19bee69ec1d290d3e3e9982ec05fb82b18b89235b437a6bc27bf",
+   "bytes": 2049
+  },
+  "DL201621002.zip": {
+   "sha256": "6c1fd8e0afdfe6e8bd66c8b1e8b75942e127d3fb9c346f89696198d94b89d35f",
+   "bytes": 35694
+  },
+  "DL201621003.zip": {
+   "sha256": "4ae6ad0ff010273fac16963b7ef3b1405c839c3323e719b90b5dbc3d2b54b120",
+   "bytes": 43863
+  },
+  "DL201622001.zip": {
+   "sha256": "76f9e59a934c100dc4302e583427b3688c5970aaf276c1ed953effbdcee7ce1e",
+   "bytes": 1455
+  },
+  "DL201622002.zip": {
+   "sha256": "994414bc71a2979b36825e4544bbc235f412c237d73d994b97897714d49164b9",
+   "bytes": 9728
+  },
+  "DL201622003.zip": {
+   "sha256": "cf61e70f3bd47075231b2c395eadd2ad0aabb8e7f50d18a158440804fafa5372",
+   "bytes": 11422
+  },
+  "DL201677001.zip": {
+   "sha256": "b41d0e6f59936e1d0f11814604f032736b637d8514b5662256286162b2c94dba",
+   "bytes": 220868
+  },
+  "DL201678001.zip": {
+   "sha256": "2baa1fa73bf86464cfe531dd5eda7352b3c138473901c7aa18516c4d502a1b02",
+   "bytes": 62809
+  },
   "DL201711001.zip": {
    "sha256": "1ad3a947ba6592807a7cc85b50f2552fc8539557da0398f611bd061e7d4298cd",
    "bytes": 158766

@@ -2,6 +2,194 @@
  "schema": "nihon-no-yosan/mof-archive-manifest/v0",
  "inputs": "inputs.json",
  "files": {
+  "mof-archive/2014/kou-general-hosei.csv": {
+   "sha256": "f3eb3c94430d9b43d4d7683ec0ffee1c0cd8f92148e8a3e5c19cac0488bf1e5d",
+   "bytes": 79082
+  },
+  "mof-archive/2014/kou-general-kessan.csv": {
+   "sha256": "41a77721d8ecb698c5dfe0ec2b509b5b05b98e5c4c5f8b0f26c5b46bd4930c65",
+   "bytes": 116618
+  },
+  "mof-archive/2014/kou-general.csv": {
+   "sha256": "cde1d7cb095f21047eb6291ecdf0fa3d695958e96427db87af6a3b35fe555d39",
+   "bytes": 74051
+  },
+  "mof-archive/2014/kou-special-hosei.csv": {
+   "sha256": "a98c655a6132fa05895e52b5485cf681d6095c89ccf6497ea4a8605e056b734a",
+   "bytes": 37118
+  },
+  "mof-archive/2014/kou-special-kessan.csv": {
+   "sha256": "970605aa5f04e34911358853ffed79d445dd90179efadac5eccadc83b85b4db1",
+   "bytes": 99234
+  },
+  "mof-archive/2014/kou-special.csv": {
+   "sha256": "bbe54b9761157df1d2ac352062d0f33339574ba81e1f4033319676b32a6b3275",
+   "bytes": 57944
+  },
+  "mof-archive/2014/moku-general-hosei.csv": {
+   "sha256": "219e1fa2c3ba78ab8f508cb519001d625536063eb82bc0b54a42fdbab145bbaa",
+   "bytes": 242374
+  },
+  "mof-archive/2014/moku-general-kessan.csv": {
+   "sha256": "491ad618da4ff1bd3cdbd0f80c29982b2ea7693d30787e9be10298b43b3864a7",
+   "bytes": 1042717
+  },
+  "mof-archive/2014/moku-general.csv": {
+   "sha256": "1fdec38c93902cf7bff785b823dc228bab2901638eac41f8dc66308a6be57145",
+   "bytes": 836228
+  },
+  "mof-archive/2014/moku-special-hosei.csv": {
+   "sha256": "15aa5d253e3a4ab34affa3837cce7ac5f163c90a3e39f55ea24d395097c1bed7",
+   "bytes": 71818
+  },
+  "mof-archive/2014/moku-special-kessan.csv": {
+   "sha256": "9e6ad433fa9773b1bb4d00ca519e83e9cd405d018a54a4abb2c6c05d7f13546c",
+   "bytes": 462054
+  },
+  "mof-archive/2014/moku-special.csv": {
+   "sha256": "42436beb8aa1ca6814fd294ff6fbee88fdd10e4aa3ac0d8ae977708fecdcbe20",
+   "bytes": 361485
+  },
+  "mof-archive/2014/summary.json": {
+   "sha256": "9bae3245080c2498ba5f01b9ade2d28e2b298eb8009ab00c6d800518aeeaa68e",
+   "bytes": 4169
+  },
+  "mof-archive/2015/kou-general-hosei.csv": {
+   "sha256": "198267b01cb11fa20d1398f8a60e21e2700b3713971ad726b6af075cbf1724f5",
+   "bytes": 78002
+  },
+  "mof-archive/2015/kou-general-kessan.csv": {
+   "sha256": "5be6105e6d3262ff6edb80aa0aa71c4019ea71e20b2dd9ffb616aa5398c13b1c",
+   "bytes": 115043
+  },
+  "mof-archive/2015/kou-general.csv": {
+   "sha256": "f2608858c44bb4513baf1017c70189529062cadd2d1b5a6da57465e51edf8b48",
+   "bytes": 69939
+  },
+  "mof-archive/2015/kou-special-hosei.csv": {
+   "sha256": "638f36e7bc694d652582b2f1c33a511af5a0239f760b411379b856face5c5e3e",
+   "bytes": 36013
+  },
+  "mof-archive/2015/kou-special-kessan.csv": {
+   "sha256": "b3cbd9939f9736ddfcfe3b66edefc9f2ec8ac68d133e4e049f2e61048ca901ac",
+   "bytes": 98027
+  },
+  "mof-archive/2015/kou-special.csv": {
+   "sha256": "95a241c9391071c9fb7e6e52c5dcf4465842cdd74033e5152cd868888066e429",
+   "bytes": 55478
+  },
+  "mof-archive/2015/moku-general-hosei.csv": {
+   "sha256": "79c3a644e587b1d339627dfb938aef7317cdbdb440b728e79e12fc28f1972459",
+   "bytes": 243444
+  },
+  "mof-archive/2015/moku-general-kessan.csv": {
+   "sha256": "b8bf9493a5bcb610cf97a4152418803edd1a75c4ce83d5c2189ad3417c134088",
+   "bytes": 1052857
+  },
+  "mof-archive/2015/moku-general.csv": {
+   "sha256": "ed70c4c342ff8a5341160dd5ddfacd32d0c3e42bca181cb091aab98bd520c9e9",
+   "bytes": 830839
+  },
+  "mof-archive/2015/moku-special-hosei.csv": {
+   "sha256": "998eb39d836125a0361db0ac653384087a34626d4513ae9f577117cc356e0ea3",
+   "bytes": 69129
+  },
+  "mof-archive/2015/moku-special-kessan.csv": {
+   "sha256": "950096571bbc210d783188fdb1c1112d546c8cdbcb8b794f0f8795426f78a015",
+   "bytes": 438351
+  },
+  "mof-archive/2015/moku-special.csv": {
+   "sha256": "0bf4744c3a351d498ea7647aa654b0496586a4b96f651eaf5e7f776cca76f35b",
+   "bytes": 345086
+  },
+  "mof-archive/2015/summary.json": {
+   "sha256": "3a762f4cdee671b839a907477354872436c0fc5367b3a19515c9779957c45c4e",
+   "bytes": 4170
+  },
+  "mof-archive/2016/kou-general-hosei-2.csv": {
+   "sha256": "185231558d92481fb89699a01862a9acc39ba1d112af6073c15642175c576bdd",
+   "bytes": 68810
+  },
+  "mof-archive/2016/kou-general-hosei-3.csv": {
+   "sha256": "13e2ada4375b50f1e4c6629a460a39f5c23b09596513609c043d182df3ed6656",
+   "bytes": 75556
+  },
+  "mof-archive/2016/kou-general-hosei.csv": {
+   "sha256": "9e27320af8ed776d3508ca3bf9c51ee3d97cfdde8755ae437c4ca7a6bebf7d6e",
+   "bytes": 4179
+  },
+  "mof-archive/2016/kou-general-kessan.csv": {
+   "sha256": "fed15ebe001882bfb0b290abfb9928b01898a8b687132926313d1362f8324032",
+   "bytes": 111403
+  },
+  "mof-archive/2016/kou-general.csv": {
+   "sha256": "dd634f06200add32d69ca1821179ee8121357f07851592e6e671677f8f778388",
+   "bytes": 69774
+  },
+  "mof-archive/2016/kou-special-hosei-2.csv": {
+   "sha256": "15548f2bca0d483c40970f76abc07521e333861205e6c7b4619b75550c7bc9f2",
+   "bytes": 31742
+  },
+  "mof-archive/2016/kou-special-hosei-3.csv": {
+   "sha256": "b9d5abf8f47be8efd8c8c2c34749663a3787b988b89cc77ef7bf2036da3b0e55",
+   "bytes": 28523
+  },
+  "mof-archive/2016/kou-special-hosei.csv": {
+   "sha256": "03d6679875a3c8dd1b30ab45f9b6969521632abc07527c8867f76888a5edfa39",
+   "bytes": 499
+  },
+  "mof-archive/2016/kou-special-kessan.csv": {
+   "sha256": "6db5ab936e994e9de061c8005164110e2de2c029805059290b6a5ea7506db7bc",
+   "bytes": 84336
+  },
+  "mof-archive/2016/kou-special.csv": {
+   "sha256": "d41e11257710cb96ebf598dd65ffeb731e4cfe9e3b4638b70a37bfd68d549360",
+   "bytes": 53632
+  },
+  "mof-archive/2016/moku-general-hosei-2.csv": {
+   "sha256": "4d1eee7c5426eefa2e9b7ca5326a448c2c66e888dc603496231161f006e0add4",
+   "bytes": 160159
+  },
+  "mof-archive/2016/moku-general-hosei-3.csv": {
+   "sha256": "7655802387e098bcf850fc2e7ca8f838acdf80a677730a39b942806396d37798",
+   "bytes": 191171
+  },
+  "mof-archive/2016/moku-general-hosei.csv": {
+   "sha256": "e11698540caa2471506e065497552e6ae8abe7e11daa9352a757a989c6e36b9a",
+   "bytes": 5424
+  },
+  "mof-archive/2016/moku-general-kessan.csv": {
+   "sha256": "6ea819801f777c68fedaba285c2df45ee5c3166a7bf552ea234ead790f8d03eb",
+   "bytes": 1045949
+  },
+  "mof-archive/2016/moku-general.csv": {
+   "sha256": "395c0fd51482ae1f89a4f00e2417a3ab241916f2594c61b2d5a46257e0f05f13",
+   "bytes": 842973
+  },
+  "mof-archive/2016/moku-special-hosei-2.csv": {
+   "sha256": "70a244bdcce985b054eb1982085b447a2215f526ef5dc51ac90a06fc50d9a30f",
+   "bytes": 44334
+  },
+  "mof-archive/2016/moku-special-hosei-3.csv": {
+   "sha256": "62ac676dcd7d4399573fd979d37c391a2b7dec1771e518df1a95bafe7e89a1a6",
+   "bytes": 63915
+  },
+  "mof-archive/2016/moku-special-hosei.csv": {
+   "sha256": "c1dbf28736bb5ea077d9dbd4a0be5178f774c6cdf9335b49dd435e55782b74c3",
+   "bytes": 760
+  },
+  "mof-archive/2016/moku-special-kessan.csv": {
+   "sha256": "f44b24bcf69592295191eb24636e44022df9e5f61d493b4a8e984c72a7241ce1",
+   "bytes": 391650
+  },
+  "mof-archive/2016/moku-special.csv": {
+   "sha256": "ffbc0c28cba4f0d2a0c8556c8fc5cd1cd42d3f1db3bd6de806241f814ba569e6",
+   "bytes": 330036
+  },
+  "mof-archive/2016/summary.json": {
+   "sha256": "3b4cd1ce9a09751b385a8a5660d9eacd3683a62ec501e43f5f337180a8a21e17",
+   "bytes": 6391
+  },
   "mof-archive/2017/jikou-general-hosei.csv": {
    "sha256": "6acd0430b4b7aeaa8e42233f2ece826b366cec991371dc67de5bec450beb6bcc",
    "bytes": 191127

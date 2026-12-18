@@ -195,3 +195,23 @@ describe('過去年度（財務省の CSV だけ。概算要求書なし）と�
     expect(c('enacted_eq_budget')).toBeUndefined(); // 第 1 回の行が最後の回でない項（010）は比べない。040 は当初に無い
   });
 });
+
+describe('決算の CSV に「予算決定後移替増△減額」の列が無い年度（FY2016 の一般会計）', () => {
+  const hist = fs.mkdtempSync(path.join(os.tmpdir(), 'lifecycle-no-transfer-'));
+  afterAll(() => fs.rmSync(hist, { recursive: true, force: true }));
+  const dir = path.join(hist, 'mof-archive', '2016');
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'kou-general.csv'), `${G},平成28年度要求額(千円)の合計,前年度予算額(千円)の合計\n内閣府,本府,010,共通費,1,100,90\n`);
+  fs.writeFileSync(path.join(dir, 'kou-special.csv'), `${S},平成28年度予定額(千円)の合計,前年度予算額(千円)の合計\n`);
+  // 列: 歳出予算額・前年度繰越額・予備費使用額・流用等増△減額・歳出予算現額・支出済歳出額・翌年度繰越額・不用額（移替の列が無い）
+  fs.writeFileSync(path.join(dir, 'kou-general-kessan.csv'), '所管,組織,項コード,項名,目の行数,歳出予算額(円)の合計,前年度繰越額(円)の合計,予備費使用額(円)の合計,流用等増△減額(円)の合計,歳出予算現額(円)の合計,支出済歳出額(円)の合計,翌年度繰越額(円)の合計,不用額(円)の合計\n内閣府,本府,010,共通費,1,100000,5000,0,-1000,104000,100000,3000,1000\n');
+  const sources: LifecycleSource[] = [{ year: 2016, root: 'history', budgetVersion: 'unconfirmed', budget: '2016', supp: {}, settle: { general: '2016' } }];
+  const r = buildLifecycle({ datasetDir: tmp, historyDir: hist, requestOfMofRow: new Map(), sources });
+
+  it('still checks 歳出予算現額 without the missing column', () => {
+    const c = (name: string) => r.checks.find(x => x.year === 2016 && x.account === 'general' && x.name === name);
+    expect(c('settle_current')).toMatchObject({ ok: 1, ng: 0 });
+    expect(c('settle_unused')).toMatchObject({ ok: 1, ng: 0 });
+    expect(r.events.some(x => x[5] === 'transfer')).toBe(false);
+  });
+});

@@ -37,7 +37,7 @@ export interface LifecycleSource {
   year: number;
   /** `history`: 財務省の過去年度の CSV（`mof-history` のデータセット。概算要求書の無い年度）。省略は基準データ */
   root?: 'history';
-  /** 政府案の版。省略は国会への提出時（`submitted`）。FY2017〜FY2021 は、提出時か成立後か判定できない（`unconfirmed`） */
+  /** 政府案の版。省略は国会への提出時（`submitted`）。FY2014〜FY2021 は、提出時か成立後か判定できない（`unconfirmed`） */
   budgetVersion?: 'submitted' | 'unconfirmed';
   budget: string | null;
   supp: Partial<Record<'general' | 'special', string>>;
@@ -59,10 +59,13 @@ export const LIFECYCLE_YEARS: readonly number[] = LIFECYCLE_SOURCES.map(s => s.y
  */
 const histories = (year: number, settle: { general?: string; special?: string }): LifecycleSource => ({
   // 政府案の版: FY2022 は zip の中の CSV の日付が 2022-01-19（FY2023 は 2023-01-24、FY2024 は 2024-01-17 で、基準データはこの日付を根拠に提出時としている）なので提出時。
-  // FY2017〜FY2021 は、日付が再作成日（2022-02-22）で、版を判定できない
+  // FY2014〜FY2021 は、日付が再作成日（2022-02-22・2022-02-24）で、版を判定できない
   year, root: 'history', budgetVersion: year >= 2022 ? 'submitted' : 'unconfirmed', budget: String(year), supp: both(String(year)), settle,
 });
 export const HISTORY_SOURCES: readonly LifecycleSource[] = [
+  histories(2014, both('2014')),
+  histories(2015, both('2015')),
+  histories(2016, both('2016')),
   histories(2017, both('2017')),
   histories(2018, both('2018')),
   histories(2019, both('2019')),
@@ -360,8 +363,10 @@ export function buildLifecycle({ datasetDir, historyDir, requestOfMofRow, reques
           push(i, 'settle', 'settled', part, m, String(r[c]), x, 'derived', src, note);
           v[m] = x;
         }
-        if (['appropriation', 'carryover_in', 'reserve_use', 'fungible', 'transfer', 'current_amount'].every(m => v[m] !== undefined)) {
-          const sum = v['appropriation']! + v['carryover_in']! + v['reserve_use']! + (v['general_provision'] ?? 0) + v['fungible']! + v['transfer']!;
+        // FY2016 の一般会計の決算の CSV には「予算決定後移替増△減額」の列そのものが無い（列があって空欄なのとは違う）。列が無いときだけ、式から外す
+        const hasTransfer = colOf(r, k => k.startsWith('予算決定後移替増△減額(')) !== undefined;
+        if (['appropriation', 'carryover_in', 'reserve_use', 'fungible', 'current_amount', ...(hasTransfer ? ['transfer'] : [])].every(m => v[m] !== undefined)) {
+          const sum = v['appropriation']! + v['carryover_in']! + v['reserve_use']! + (v['general_provision'] ?? 0) + v['fungible']! + (v['transfer'] ?? 0);
           check('settle_current', sum === v['current_amount']);
         }
         if (['current_amount', 'spent', 'carryover_out', 'unused'].every(m => v[m] !== undefined)) check('settle_unused', v['current_amount']! - v['spent']! - v['carryover_out']! === v['unused']!);
