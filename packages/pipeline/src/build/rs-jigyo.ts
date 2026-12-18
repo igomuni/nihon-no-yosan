@@ -251,5 +251,7 @@ export function buildRsJigyo(sources: readonly RsSource[], gk: readonly GkSource
   });
   const oldYears = [...new Set(refs.map(r => r[1]))].sort((a, b) => a - b);
   const oldOnly = [...(added?.oldOnly.values() ?? [])].map(e => idx.get(e.id)!).sort((a, b) => a - b);
-  return { years, kous, jigyo, amounts, links: entries, oldYears, oldOnly, oldRefs: refs, ...(added ? { lineage: added.lineage } : {}) };
+  // 特別会計の「経理」の行（昔の DB にだけある事業で、事業名が「経理」で終わるもの）。会計全体の歳出を 1 行に書いたもの（`RS_ACCOUNT_NOTE`）
+  const accounts = oldOnly.filter(i => /経理$/u.test(jigyo[i]![1]));
+  return { years, kous, jigyo, amounts, links: entries, oldYears, oldOnly, oldRefs: refs, accounts, ...(added ? { lineage: added.lineage } : {}) };
 }

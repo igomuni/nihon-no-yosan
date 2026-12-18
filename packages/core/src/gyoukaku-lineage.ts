@@ -151,6 +151,38 @@ export function gkPrevKeys(r: Pick<GkLineageRow, 'ministry' | 'prevText' | 'prev
   return { keys, saidNew };
 }
 
+/**
+ * 前年度の欄の、2 つ以上の番号がくっついた数（2015〜2017 年度版の 28 セル。`2780280` = 278 と 280、`1300132` = 130 と 132、`553613620` = 553・613・620 など）を分ける。
+ * 元の Excel では、4 桁に 0 を詰めた番号か、3 桁の番号を、区切りなしにつないだ形になっている（数のセルなので頭の 0 は落ちている）。
+ * 1〜4 桁ずつに切り、どの切れ端も前の版の同じ府省に番号のある分け方のうち、切れ端の数が最も少ないものが 1 つだけのときだけ、その分け方を使う（2 つ以上なら分けない）。
+ * 前の版に元の数そのものの番号があれば分けない（呼ぶ側で、番号が見つからないときだけ呼ぶ）。分けた番号も、ほかの番号と同じく、名前か金額で確かめる（`linkGkEditions`）。
+ * @param digits くっついた数（6 桁以上の数字だけ）
+ * @param exists 前の版の、同じ府省に、その番号（頭の 0 を落とした形）の行があるか
+ */
+export function gkSplitMergedNumber(digits: string, exists: (n: string) => boolean): string[] | null {
+  if (!/^\d{6,}$/u.test(digits)) return null;
+  // best[i] = digits[i..] の最少の切れ端の数と、その分け方（2 つ以上あれば null）
+  const best: ({ n: number; parts: string[] | null } | undefined)[] = new Array(digits.length + 1);
+  best[digits.length] = { n: 0, parts: [] };
+  for (let i = digits.length - 1; i >= 0; i--) {
+    let cur: { n: number; parts: string[] | null } | undefined;
+    for (let len = 1; len <= 4 && i + len <= digits.length; len++) {
+      const piece = digits.slice(i, i + len);
+      const num = piece.replace(/^0+/u, '');
+      if (num === '' || !exists(num)) continue;
+      const rest = best[i + len];
+      if (!rest) continue;
+      const n = rest.n + 1;
+      const parts = rest.parts === null ? null : [num, ...rest.parts];
+      if (!cur || n < cur.n) cur = { n, parts };
+      else if (n === cur.n) cur = { n, parts: null };
+    }
+    best[i] = cur;
+  }
+  const r = best[0];
+  return r && r.n >= 2 && r.parts ? r.parts : null;
+}
+
 /** 当初予算の一致: 両方の行にある年度で比べ、[一致した年数, 比べた年数]（両方 0 か空の年度は数えない） */
 function amountAgree(a: GkLineageRow, b: GkLineageRow): [number, number] {
   let eq = 0, cmp = 0;
@@ -209,9 +241,18 @@ export function linkGkEditions(rows: readonly GkLineageRow[]): { links: GkOldLin
     for (const r of byEd.get(ed)!) {
       const { keys, saidNew } = gkPrevKeys(r, shortToFull);
       const found = new Map<number, GkLineageRow>();
+      let split = false;
       for (const k of keys) {
         let hit = exact.get(ped)?.get(numKeyStr(k));
         if (!hit && k[3] === '') hit = loose.get(ped)?.get(numKeyStr(k));
+        // 番号が見つからず、くっついた数に見えるとき: 前の版の番号で分ける（`gkSplitMergedNumber`）
+        if (!hit && k[1] === '' && k[3] === '') {
+          const parts = gkSplitMergedNumber(k[2], n => loose.get(ped)?.has(numKeyStr([k[0], '', n, ''])) ?? false);
+          if (parts) {
+            split = true;
+            hit = parts.flatMap(n => loose.get(ped)?.get(numKeyStr([k[0], '', n, ''])) ?? []);
+          }
+        }
         for (const h of hit ?? []) found.set(h.sheetRow, h);
       }
       const foundRows = [...found.values()].sort((a, b) => a.sheetRow - b.sheetRow);
@@ -225,6 +266,7 @@ export function linkGkEditions(rows: readonly GkLineageRow[]): { links: GkOldLin
         else if (chosen.length === 0 && foundRows.length > 0) { chosen = foundRows; method = '明示のみ（名前も金額も違う。前身・関連の事業の可能性）'; }
       }
       if (chosen.length === 0 || method === null) { count(ed, saidNew ? 'つながらない（新規と記載）' : 'つながらない'); continue; }
+      if (split && chosen.some(p => found.has(p.sheetRow))) method += '［くっついた番号を分けて読んだ］';
       for (const p of chosen) links.push({ edition: ed, sheetRow: r.sheetRow, prevSheetRow: p.sheetRow, method, strength: oldStrength(method) });
       count(ed, method);
     }

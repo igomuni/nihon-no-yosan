@@ -115,5 +115,9 @@ describe('buildRsJigyo', () => {
     expect(d.amounts.filter(a => a[1] <= 2020).map(a => [a[0], a[1], a[2], a[7]])).toEqual([[0, 2019, 1 * M, null], [0, 2020, 2 * M, 1.5 * M], [1, 2020, 7 * M, null]]);
     expect(d.oldRefs).toEqual([[0, 2019, 2021, '2021-府-20-2', '', ''], [0, 2020, 2022, '2022-府-21-2', '', ''], [1, 2020, 2021, '2021-府-20-3', '', '']]);
     expect(d.lineage?.seriesOf.get('2021|2')).toBe('RS:1');
+    expect(d.accounts).toEqual([]);
+    // 昔のみの事業で、事業名が「経理」で終わるもの（特別会計の経理の行）に印を付ける
+    const gk2 = gk.map(e => (e.edition === 2021 ? { ...e, overview: [e.overview[0]!, g1(2021, 3, { 事業名: '国債整理基金の経理' })] } : e));
+    expect(buildRsJigyo([src({ overview: [ov({ 府省庁: '内閣府' })], summary: rsSummary })], gk2).accounts).toEqual([1]);
   });
 });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bidRate, bidders, convertGk, corpNumber, fractionToPercent1, gkLine, gkText, methodFlags, millionToYen, parseNendo, splitStartEnd, startEnd } from './gyoukaku-convert.ts';
+import { bidRate, bidders, convertGk, corpNumber, fractionToPercent1, gkLine, gkText, methodFlags, millionToYen, parseNendo, splitStartEnd, startEnd, unitToYen } from './gyoukaku-convert.ts';
 import { readGkHeaders } from './gyoukaku-headers.ts';
 
 describe('値の読み方', () => {
@@ -130,6 +130,24 @@ describe('convertGk', () => {
     expect(out.tables['5-3'].map(r => [r['支出先ブロック番号'], r['費目'], r['金額']])).toEqual([['A', '庁費', '50500000']]);
     expect(out.stats.himokuTotalMismatch).toBe(0);
     expect(out.stats.sums['5-1:金額']).toBe('50500000');
+  });
+  it('補正一覧の行は、2-1 の金額を書かれていた単位で読み、旧DB:補正に印を付ける（年度・列を書いたものはそのセルだけ）', () => {
+    const fix = { edition: 2023, sheetRow: 2, ministry: '内閣府', name: '事業X', reason: '理由' };
+    const o2 = convertGk(info, [{ row: 2, cells }], [{ ...fix, unit: '千円' }]);
+    expect(o2.tables['2-1'].map(r => [r['当初予算(一般会計・特別会計合計)'], r['執行額(一般会計・特別会計合計)'], r['翌年度要求額(一般会計・特別会計合計)'] ?? ''])).toEqual([['100000', '80000', ''], ['120000', '', '130000']]);
+    expect(o2.tables['2-1'][0]?.['旧DB:補正']).toContain('千円として読んだ');
+    expect(o2.tables['2-2'][0]?.['予算額(歳出予算項目ごと)']).toBe('120000000');
+    expect(o2.stats.corrected).toBe(1);
+    const o3 = convertGk(info, [{ row: 2, cells }], [{ ...fix, unit: '円', year: 2023, column: '当初予算(一般会計・特別会計合計)' }]);
+    expect(o3.tables['2-1'].map(r => [r['当初予算(一般会計・特別会計合計)'], Boolean(r['旧DB:補正'])])).toEqual([['100000000', false], ['120', true]]);
+    expect(() => convertGk(info, [{ row: 2, cells }], [{ ...fix, name: '別の事業', unit: '円' }])).toThrow('補正一覧の行が事業シートと違う');
+    expect(() => convertGk(info, [{ row: 2, cells }], [{ ...fix, sheetRow: 9, unit: '円' }])).toThrow('直す値が事業シートに無い');
+  });
+  it('unitToYen', () => {
+    expect(unitToYen('7299221000', '円')).toEqual({ ok: true, value: '7299221000' });
+    expect(unitToYen('544238', '千円')).toEqual({ ok: true, value: '544238000' });
+    expect(unitToYen('214.086088', '兆円')).toEqual({ ok: true, value: '214086088000000' });
+    expect(unitToYen('', '円')).toEqual({ ok: true, value: '' });
   });
   it('名前の無い支出先は残し、金額があれば記録する', () => {
     const c2 = [...cells];

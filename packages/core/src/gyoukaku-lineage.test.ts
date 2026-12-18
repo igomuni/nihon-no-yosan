@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { gkLineage, gkOwnKey, gkPrevKeys, linkGkEditions, linkGkToRs, type GkLineageRow, type GkRsInfo } from './gyoukaku-lineage.ts';
+import { gkLineage, gkOwnKey, gkSplitMergedNumber, gkPrevKeys, linkGkEditions, linkGkToRs, type GkLineageRow, type GkRsInfo } from './gyoukaku-lineage.ts';
 
 const M = 1_000_000;
 const row = (o: Partial<GkLineageRow> & Pick<GkLineageRow, 'edition' | 'sheetRow'>): GkLineageRow => ({ ministry: '内閣府', name: '研修事業', number: '1', prevText: '', prevParts: '', initial: new Map(), ...o });
@@ -25,6 +25,20 @@ describe('gkPrevKeys', () => {
   });
 });
 
+describe('gkSplitMergedNumber', () => {
+  it('くっついた番号を、前の版にある番号で、切れ端の最も少ない分け方が 1 つのときだけ分ける', () => {
+    const has = (ns: number[]) => (n: string) => ns.includes(Number(n));
+    expect(gkSplitMergedNumber('2780280', has([277, 278, 279, 280]))).toEqual(['278', '280']); // 4 桁に 0 を詰めた形
+    expect(gkSplitMergedNumber('553613620', has([553, 613, 620]))).toEqual(['553', '613', '620']); // 3 桁の形
+    expect(gkSplitMergedNumber('7200730074', has([72, 73, 74]))).toEqual(['72', '73', '74']);
+    expect(gkSplitMergedNumber('2280229236', has([228, 229, 236]))).toEqual(['228', '229', '236']);
+    expect(gkSplitMergedNumber('121212', has([12, 121, 212]))).toEqual(['121', '212']); // 12|12|12 より切れ端が少ない
+    expect(gkSplitMergedNumber('123123', has([23, 123, 1231]))).toBeNull(); // 123|123 と 1231|23 の 2 通り
+    expect(gkSplitMergedNumber('12345', has([12, 345]))).toBeNull(); // 5 桁以下は分けない
+    expect(gkSplitMergedNumber('2780280', has([]))).toBeNull();
+  });
+});
+
 describe('linkGkEditions', () => {
   it('前年度の番号の行は、名前か当初予算が合えば確か。合わなければ前身・関連。番号が無くても、当初予算が 2 年以上合う 1 行なら確か、名前だけなら推測', () => {
     const rows = [
@@ -43,6 +57,18 @@ describe('linkGkEditions', () => {
       [3, 3, 'related', '明示のみ（名前も金額も違う。前身・関連の事業の可能性）'],
       [4, 4, 'certain', '金額一致'],
       [5, 5, 'guess', '名前一致のみ（推測）'],
+    ]);
+  });
+  it('前年度の欄のくっついた番号（`2780280`）を分けて、前の版の 2 行につなぐ', () => {
+    const rows = [
+      row({ edition: 2014, sheetRow: 2, number: '278', name: '電源立地地域対策交付金', initial: ini([[2013, 7411 * M]]) }),
+      row({ edition: 2014, sheetRow: 3, number: '280', name: '交付金事務等交付金', initial: ini([[2013, 2 * M]]) }),
+      row({ edition: 2015, sheetRow: 2, number: '268', name: '電源立地地域対策交付金、交付金事務等交付金', prevText: '2780280', initial: ini([[2013, 7413 * M]]) }),
+    ];
+    const { links } = linkGkEditions(rows);
+    expect(links.map(l => [l.sheetRow, l.prevSheetRow, l.strength, l.method])).toEqual([
+      [2, 2, 'related', '明示のみ（名前も金額も違う。前身・関連の事業の可能性）［くっついた番号を分けて読んだ］'],
+      [2, 3, 'related', '明示のみ（名前も金額も違う。前身・関連の事業の可能性）［くっついた番号を分けて読んだ］'],
     ]);
   });
 });

@@ -59,7 +59,7 @@ RS の支出先の CSV（5-1〜5-4）を、個人名の可能性がある名前�
 - **作り方:** `node packages/pipeline/src/migrate/package-gyoukaku.ts <変換の出力ディレクトリ> datasets/gyoukaku-v0/manifest.json datasets/terms.json <出力ディレクトリ> [タグ（既定 dataset-gyoukaku-v0）]`。manifest の全ファイルの SHA-256・バイト数が一致しなければ止まる。`terms.json` で `gyoukaku.go.jp` が、本文を読んだ（`page-read`）PDL1.0 でなければ止まる。出力は `gyoukaku-v0.tar.gz`・`release.json`。`gh release create <タグ> <出力ディレクトリ>/gyoukaku-v0.tar.gz ... --latest=false` で置き、`release.json` を `datasets/gyoukaku-v0/` に置く。tar.gz の SHA-256 は、リリースに置いたものを正とする。
 - **照合:** 作った tar.gz を展開し、`verify.ts` で manifest と全件一致することを確かめた（2026-12-19）。
 - **CI:** `pages.yml` が、タグから tar.gz をダウンロードし、SHA-256 を `release.json` と照合し、`data/dataset/gyoukaku-v0/` に展開して、`verify.ts` で manifest と全件照合してから、`npm run build:data` に渡す。
-- **タグの履歴:** `dataset-gyoukaku-v0`（2026-12-19）→ `dataset-gyoukaku-v0-r2`（2026-12-19。1-2 に前の版の番号の 2 列を足した。ほかの表は変わらない）。
+- **タグの履歴:** `dataset-gyoukaku-v0`（2026-12-19）→ `dataset-gyoukaku-v0-r2`（2026-12-19。1-2 に前の版の番号の 2 列を足した。ほかの表は変わらない） → `dataset-gyoukaku-v0-r3`（2026-12-19。2014 年度版の、金額の欄に別の単位で書いたとみられる 21 か所を、補正一覧 `datasets/gyoukaku-v0/corrections.csv` で直した。全版の 2-1 に `旧DB:補正` の列を足した。1-2・2-2・支出先の表は変わらない）。
 - **中身を出し直すときは、タグを変える**。**順序:** Releases に置いてから、`release.json` をコミットした変更を `main` に入れる（置く前に入れると、`main` に入るたびに動く CI がダウンロードに失敗する）。
 - **出典:** 「出典：行政改革・効率化推進事務局ホームページ（https://www.gyoukaku.go.jp/index.html）の「行政事業レビューシートの主要事項のデータベース」を加工して作成」。利用条件は `https://www.gyoukaku.go.jp/riyoukiyaku/riyoukiyaku.html`（PDL1.0 に準拠）。
 

@@ -1,5 +1,5 @@
 import { useEffect, useRef, type MouseEvent as ReactMouseEvent } from 'react';
-import { RS_OLD_ONLY_NOTE, formatSen, type LifecycleSortDir, type RsListRow, type RsSortKey } from '@nihon-no-yosan/core';
+import { RS_ACCOUNT_NOTE, RS_OLD_ONLY_NOTE, formatSen, type LifecycleSortDir, type RsListRow, type RsSortKey } from '@nihon-no-yosan/core';
 import { Icon } from '../components/Icon.tsx';
 import { scrollRowIntoView } from '../components/scrollRowIntoView.ts';
 import { useListKeys } from '../components/useListKeys.ts';
@@ -132,7 +132,7 @@ export function RsListPane({ items, loading, failed, sortKey, sortDir, onSort, s
                 >
                   <td className="break-words px-2 py-1 text-left">{r.ministry}</td>
                   <td className="break-words px-2 py-1 text-left">{r.bureau}</td>
-                  <td className="break-words px-2 py-1 text-left font-medium" title={`${r.oldOnly ? RS_OLD_ONLY_NOTE : `予算事業 ID ${r.id}`}${r.major ? ` · 主要経費: ${r.major.split('|').join('、')}` : ''}`}>{r.name}{r.oldOnly && <span className="ml-1 whitespace-nowrap rounded bg-neutral-100 px-1 text-[10px] font-normal text-neutral-500 dark:bg-neutral-800 dark:text-neutral-400">昔のみ</span>}</td>
+                  <td className="break-words px-2 py-1 text-left font-medium" title={`${r.oldOnly ? RS_OLD_ONLY_NOTE : `予算事業 ID ${r.id}`}${r.major ? ` · 主要経費: ${r.major.split('|').join('、')}` : ''}`}>{r.name}{r.oldOnly && <span className="ml-1 whitespace-nowrap rounded bg-neutral-100 px-1 text-[10px] font-normal text-neutral-500 dark:bg-neutral-800 dark:text-neutral-400">昔のみ</span>}{r.account && <span className="ml-1 whitespace-nowrap rounded bg-amber-100 px-1 text-[10px] font-normal text-amber-800 dark:bg-amber-900/40 dark:text-amber-300" title={RS_ACCOUNT_NOTE}>特会の経理</span>}</td>
                   {r.kouCount > 0
                     ? <td className="whitespace-nowrap px-2 py-1 text-right tabular-nums">{r.kouCount}</td>
                     : <td className="whitespace-nowrap px-2 py-1 text-right text-neutral-300 dark:text-neutral-600" title="この年度に、予算書の項に結べた行が無い">—</td>}

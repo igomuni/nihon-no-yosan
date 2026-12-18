@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { INITIAL_RS_FILTERS, MAX_REGEX_PATTERN_LENGTH, type RsFilters, type RsListRow } from '@nihon-no-yosan/core';
+import { INITIAL_RS_FILTERS, MAX_REGEX_PATTERN_LENGTH, RS_ACCOUNT_NOTE, type RsFilters, type RsListRow } from '@nihon-no-yosan/core';
 import { MultiSelectCombo, NONE_SELECTED } from '../components/MultiSelectCombo.tsx';
 import { RegexTextFilter } from '../components/RegexTextFilter.tsx';
 
@@ -9,7 +9,7 @@ const row = 'flex cursor-pointer items-center gap-1.5 text-xs text-neutral-800 d
 const count = 'ml-auto tabular-nums text-neutral-400';
 
 /**
- * 左のフィルタ（中ペインが「RS」のとき）。府省庁・局・庁・事業名と、予算書の項に結べるかどうか。
+ * 左のフィルタ（中ペインが「RS」のとき）。府省庁・局・庁・事業名と、予算書の項に結べるかどうか。特別会計の経理の行がある年度は、それを外すかどうか。
  * `ministries` は全年度の事業の府省庁（年度を切り替えても選択肢が変わらない）、`rows` は選んだ年度の事業（件数はこれで数える）。
  */
 export function RsFilterPane({ ministries, rows, filters, onChange }: { ministries: readonly string[]; rows: readonly RsListRow[]; filters: RsFilters; onChange: (f: RsFilters) => void }) {
@@ -25,6 +25,7 @@ export function RsFilterPane({ ministries, rows, filters, onChange }: { ministri
   const labelOf = new Map(options.map(([m, n]) => [m, `${m}（${n.toLocaleString()}）`]));
   const nameOf = new Map([...labelOf].map(([m, l]) => [l, m]));
   const linked = rows.filter(r => r.kouCount > 0).length;
+  const accounts = rows.filter(r => r.account).length;
   return (
     <div className="flex h-full min-h-0 flex-col">
       <div className="flex items-center justify-between border-b border-neutral-200 px-3 py-2 dark:border-neutral-800">
@@ -67,6 +68,20 @@ export function RsFilterPane({ ministries, rows, filters, onChange }: { ministri
             <span className={count}>{(rows.length - linked).toLocaleString()}</span>
           </label>
         </fieldset>
+        {(accounts > 0 || filters.accounts === 'exclude') && (
+          <fieldset className={section}>
+            <legend className={heading} title={RS_ACCOUNT_NOTE}>特別会計の経理の行</legend>
+            <label className={row}>
+              <input type="radio" name="rs-accounts" checked={filters.accounts === 'include'} onChange={() => set({ accounts: 'include' })} />
+              含める
+              <span className={count}>{accounts.toLocaleString()}</span>
+            </label>
+            <label className={row} title={RS_ACCOUNT_NOTE}>
+              <input type="radio" name="rs-accounts" checked={filters.accounts === 'exclude'} onChange={() => set({ accounts: 'exclude' })} />
+              外す（ほかの年度と比べるとき）
+            </label>
+          </fieldset>
+        )}
       </div>
     </div>
   );
