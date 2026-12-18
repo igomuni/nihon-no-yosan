@@ -51,6 +51,16 @@ RS の支出先の CSV（5-1〜5-4）を、個人名の可能性がある名前�
 - **置くもの:** 版（2025 年度版・2026 年度版）ごとに 4 ファイルと `manifest.json`（計 9 ファイル、15.7 MB（tar.gz）。tar.gz の中は `2025/`・`2026/`）。サイトの配布物から、見出しとセルの NFKC・前後の空白の除去と、伏せ字をして作る（元号は変えない。伏せる名前は版ごとに別々に決める）。`manifest.json` は `datasets/rs-spend-v0/manifest.json` に置く。
 - **公開:** Releases（タグ `dataset-rs-spend-v0-r3`、2026-12-02。前は `dataset-rs-spend-v0`・`-r2`）に置いた。`release.json` は `datasets/rs-spend-v0/`。tar.gz の SHA-256 は、リリースに置いたものを正とする。中身を出し直すときは、タグを変える。
 
+## 昔の行政事業レビューのデータ（`gyoukaku-v0`）
+
+行革事務局の「主要事項のデータベース」（2014〜2023 年度版）の事業シートを、RS の CSV の形にしたデータセット。作り方・限界は `gyoukaku.md`。画面は読まない（`build:data` と CI は使わない）。
+
+- **入れるもの:** `datasets/gyoukaku-v0/manifest.json` の全ファイル（年度ごとに 1-2・2-1・2-2・5-1・5-3・5-4 の 6 表、名前を伏せたあと）と `manifest.json`。計 61 ファイル、64.3 MB（tar.gz。展開すると 約 429 MB）。tar.gz の中は `2014/`〜`2023/`。変換の出力にある `anomalies.csv`（元のセルの文字をそのまま持つ）と `kept-names-without-corp-number.txt`（確認用）は入れない。
+- **作り方:** `node packages/pipeline/src/migrate/package-gyoukaku.ts <変換の出力ディレクトリ> datasets/gyoukaku-v0/manifest.json datasets/terms.json <出力ディレクトリ> [タグ（既定 dataset-gyoukaku-v0）]`。manifest の全ファイルの SHA-256・バイト数が一致しなければ止まる。`terms.json` で `gyoukaku.go.jp` が、本文を読んだ（`page-read`）PDL1.0 でなければ止まる。出力は `gyoukaku-v0.tar.gz`・`release.json`。`gh release create <タグ> <出力ディレクトリ>/gyoukaku-v0.tar.gz ... --latest=false` で置き、`release.json` を `datasets/gyoukaku-v0/` に置く。tar.gz の SHA-256 は、リリースに置いたものを正とする。
+- **照合:** 作った tar.gz を展開し、`verify.ts` で manifest と全件一致することを確かめた（2026-12-19）。
+- **中身を出し直すときは、タグを変える**（例: `dataset-gyoukaku-v0-r2`）。**順序:** Releases に置いてから、`release.json` をコミットした変更を `main` に入れる。
+- **出典:** 「出典：行政改革・効率化推進事務局ホームページ（https://www.gyoukaku.go.jp/index.html）の「行政事業レビューシートの主要事項のデータベース」を加工して作成」。利用条件は `https://www.gyoukaku.go.jp/riyoukiyaku/riyoukiyaku.html`（PDL1.0 に準拠）。
+
 ## 調達ポータルの落札実績のデータ（`p-portal-v0`）
 
 画面「調達を観る」（`procurement.md`）のデータは、調達ポータルの落札実績オープンデータ（全件データ）から作る、5 つ目のデータセット（タグ `dataset-p-portal-v0`）。

@@ -25,7 +25,7 @@ FY2017〜FY2022 の項・目の CSV は、基準データ（`reference-v0`）と
 
 ## 昔の行政事業レビュー（別のデータセット）
 
-RS システムの CSV より前（2014〜2023 年度版）の行政事業レビューシートは、行政改革・効率化推進事務局の「主要事項のデータベース」（Excel、`gyoukaku.go.jp`）にある。この事業シートを、RS の CSV と同じ表・列の形（1-2・2-1・2-2・5-1・5-3・5-4）にして、別のデータセット `gyoukaku-v0`（`data/dataset/gyoukaku-v0/`、git に入れない）に置く。支出先の表は、RS の支出先のデータセットと同じ規則で、個人名の可能性がある名前を伏せる。元ファイルの記録と出力の SHA-256 は `datasets/gyoukaku-v0/`。作り方・確かめたこと・限界は `docs/guides/gyoukaku.md`。利用条件は `datasets/terms.json` の `gyoukaku.go.jp`（`pdl1.0`）。Releases にはまだ置いていない。画面は読まない。
+RS システムの CSV より前（2014〜2023 年度版）の行政事業レビューシートは、行政改革・効率化推進事務局の「主要事項のデータベース」（Excel、`gyoukaku.go.jp`）にある。この事業シートを、RS の CSV と同じ表・列の形（1-2・2-1・2-2・5-1・5-3・5-4）にして、別のデータセット `gyoukaku-v0`（`data/dataset/gyoukaku-v0/`、git に入れない）に置く。支出先の表は、RS の支出先のデータセットと同じ規則で、個人名の可能性がある名前を伏せる。元ファイルの記録と出力の SHA-256 は `datasets/gyoukaku-v0/`。作り方・確かめたこと・限界は `docs/guides/gyoukaku.md`。利用条件は `datasets/terms.json` の `gyoukaku.go.jp`（`pdl1.0`）。GitHub Releases（タグ `dataset-gyoukaku-v0`）に置く（`web-publish.md`）。画面は読まない。
 
 ## 調達ポータルの落札実績（別のデータセット）
 
