@@ -32,13 +32,19 @@ export const GK_TABLE_NAMES: Record<GkTableKey, string> = {
   '5-4': '支出先_国庫債務負担行為等による契約',
 };
 
+/** 1-2 の、前の版のシートの事業番号（関連する過去のレビューシートの事業番号の、前年度の欄）。1 つのセルに書く様式の元の文字。欄が複数あれば改行でつなぐ */
+export const GK_PREV_NUMBER_TEXT = '旧DB:関連する過去の事業番号(前年度)';
+/** 同じく、所管府省名・事業番号-1〜3 の欄に分けて書く様式（2018 年度版から）。欄ごとに「所管府省名|番号1|番号2|番号3」、欄が複数あれば改行でつなぐ（全部空の欄は出さない） */
+export const GK_PREV_NUMBER_PARTS = '旧DB:関連する過去の事業番号(前年度・欄)';
+
 const COMMON = ['シート種別', '事業年度', '予算事業ID', '事業名', '府省庁の建制順', '政策所管府省庁', '府省庁', '局・庁', '部', '課', '室', '班', '係'] as const;
 
 /** RS の CSV の列（NFKC にした見出し）と、後ろに足す旧 DB の列 */
 export const GK_COLUMNS: Record<GkTableKey, readonly string[]> = {
   '1-2': [...COMMON.slice(0, 13), '事業の目的', '現状・課題', '事業の概要', '事業概要URL', '事業区分', '事業開始年度', '開始年度不明', '事業終了(予定)年度', '終了予定なし', '主要経費', '備考',
     '実施方法ー直接実施', '実施方法ー補助', '実施方法ー負担', '実施方法ー交付', '実施方法ー分担金・拠出金', '実施方法ーその他', '旧事業番号', '整理表表示順',
-    '旧DB:シート行', '旧DB:府省庁ORDER', '旧DB:担当課室', '旧DB:会計区分', '旧DB:主要政策・施策', '旧DB:実施方法', '旧DB:事業開始年度', '旧DB:事業終了(予定)年度', '旧DB:事業開始・終了(予定)年度'],
+    '旧DB:シート行', '旧DB:府省庁ORDER', '旧DB:担当課室', '旧DB:会計区分', '旧DB:主要政策・施策', '旧DB:実施方法', '旧DB:事業開始年度', '旧DB:事業終了(予定)年度', '旧DB:事業開始・終了(予定)年度',
+    GK_PREV_NUMBER_TEXT, GK_PREV_NUMBER_PARTS],
   '2-1': [...COMMON, '予算年度', '当初予算(一般会計・特別会計合計)', '補正予算(一般会計・特別会計合計)', '前年度から繰越し(一般会計・特別会計合計)', '予備費等(一般会計・特別会計合計)',
     '計(一般会計・特別会計歳出予算現額合計)', '執行額(一般会計・特別会計合計)', '執行率', '翌年度要求額(一般会計・特別会計合計)', '主な増減理由', 'その他特記事項',
     '会計区分', '会計', '勘定', '当初予算', '第1次補正予算', '第2次補正予算', '第3次補正予算', '第4次補正予算', '第5次補正予算', '前年度から繰越し', '予備費等1', '予備費等2', '予備費等3', '予備費等4',
@@ -256,6 +262,9 @@ export function methodFlags(raw: string | undefined): { flags: Record<string, st
 interface Index {
   single: Map<GkField, GkColumn>;
   parts: GkColumn[];
+  /** 前年度の事業番号の欄（欄の順） */
+  prevText: GkColumn[];
+  prevParts: Map<number, Map<number, GkColumn>>;
   budget: Map<number, Map<GkField, GkColumn>>;
   hosei: Map<number, Map<number, GkColumn>>;
   request: Map<GkField, GkColumn>;
@@ -268,11 +277,15 @@ interface Index {
 }
 
 function indexColumns(columns: readonly GkColumn[]): Index {
-  const ix: Index = { single: new Map(), parts: [], budget: new Map(), hosei: new Map(), request: new Map(), breakdown: new Map(), breakdownSingle: new Map(), spend: new Map(), himoku: new Map(), himokuTotal: new Map(), kokko: new Map() };
+  const ix: Index = { single: new Map(), parts: [], prevText: [], prevParts: new Map(), budget: new Map(), hosei: new Map(), request: new Map(), breakdown: new Map(), breakdownSingle: new Map(), spend: new Map(), himoku: new Map(), himokuTotal: new Map(), kokko: new Map() };
   const sub = <K, V>(m: Map<K, V>, k: K, mk: () => V): V => { let v = m.get(k); if (!v) m.set(k, (v = mk())); return v; };
   for (const c of columns) {
     const f = c.field;
     if (f === '事業番号' && c.part !== undefined) ix.parts.push(c);
+    else if (f === '前年度の事業番号') {
+      if (c.part === undefined) ix.prevText.push(c);
+      else sub(ix.prevParts, c.slot ?? 0, () => new Map()).set(c.part, c);
+    }
     else if (f === '補正予算内訳') sub(ix.hosei, c.year ?? 0, () => new Map()).set(c.hosei ?? 0, c);
     else if (f.startsWith('要求-')) ix.request.set(f, c);
     else if (f.startsWith('内訳-')) {
@@ -308,6 +321,7 @@ export function convertGk(info: GkHeaderInfo, rows: readonly GkRowInput[]): GkCo
     bidRateFractions: 0, methodOther: {}, breakdownTotalMismatch: { initial: 0, request: 0 }, himokuTotalMismatch: 0,
   };
   ix.parts.sort((a, b) => (a.part ?? 0) - (b.part ?? 0));
+  ix.prevText.sort((a, b) => (a.slot ?? 0) - (b.slot ?? 0));
   const budgetYears = [...ix.budget.keys()].sort((a, b) => a - b);
   for (const [y] of ix.hosei) if (!ix.budget.has(y)) throw new Error(`補正予算内訳の年度 ${y} に、予算額の列が無い`);
   const blockOrder = [...ix.spend.values()];
@@ -364,6 +378,10 @@ export function convertGk(info: GkHeaderInfo, rows: readonly GkRowInput[]): GkCo
         '旧DB:シート行': sheetRow, '旧DB:府省庁ORDER': gkLine(sf('府省庁ORDER')), '旧DB:担当課室': gkLine(sf('担当課室')), '旧DB:会計区分': gkLine(sf('会計区分')),
         '旧DB:主要政策・施策': gkLine(sf('主要政策・施策')), '旧DB:実施方法': gkLine(sf('実施方法')), '旧DB:事業開始年度': gkLine(sf('事業開始年度')),
         '旧DB:事業終了(予定)年度': gkLine(sf('事業終了(予定)年度')), '旧DB:事業開始・終了(予定)年度': combined,
+        [GK_PREV_NUMBER_TEXT]: ix.prevText.map(c => gkText(cell(c))).filter(Boolean).join('\n'),
+        [GK_PREV_NUMBER_PARTS]: [...ix.prevParts.keys()].sort((a, b) => a - b)
+          .map(slot => [0, 1, 2, 3].map(n => gkLine(cell(ix.prevParts.get(slot)?.get(n))).replace(/\|/gu, '｜')))
+          .filter(v => v.some(x => x !== '')).map(v => v.join('|')).join('\n'),
       });
     }
 

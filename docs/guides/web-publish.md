@@ -53,12 +53,14 @@ RS の支出先の CSV（5-1〜5-4）を、個人名の可能性がある名前�
 
 ## 昔の行政事業レビューのデータ（`gyoukaku-v0`）
 
-行革事務局の「主要事項のデータベース」（2014〜2023 年度版）の事業シートを、RS の CSV の形にしたデータセット。作り方・限界は `gyoukaku.md`。画面は読まない（`build:data` と CI は使わない）。
+行革事務局の「主要事項のデータベース」（2014〜2023 年度版）の事業シートを、RS の CSV の形にしたデータセット。作り方・限界は `gyoukaku.md`。`build:data` は、ディレクトリ（`data/dataset/gyoukaku-v0`）があれば、1-2・2-1 から RS のタブに 2014〜2020 年度を足す（`rs-tab.md` の「昔の年度」）。
 
 - **入れるもの:** `datasets/gyoukaku-v0/manifest.json` の全ファイル（年度ごとに 1-2・2-1・2-2・5-1・5-3・5-4 の 6 表、名前を伏せたあと）と `manifest.json`。計 61 ファイル、64.3 MB（tar.gz。展開すると 約 429 MB）。tar.gz の中は `2014/`〜`2023/`。変換の出力にある `anomalies.csv`（元のセルの文字をそのまま持つ）と `kept-names-without-corp-number.txt`（確認用）は入れない。
 - **作り方:** `node packages/pipeline/src/migrate/package-gyoukaku.ts <変換の出力ディレクトリ> datasets/gyoukaku-v0/manifest.json datasets/terms.json <出力ディレクトリ> [タグ（既定 dataset-gyoukaku-v0）]`。manifest の全ファイルの SHA-256・バイト数が一致しなければ止まる。`terms.json` で `gyoukaku.go.jp` が、本文を読んだ（`page-read`）PDL1.0 でなければ止まる。出力は `gyoukaku-v0.tar.gz`・`release.json`。`gh release create <タグ> <出力ディレクトリ>/gyoukaku-v0.tar.gz ... --latest=false` で置き、`release.json` を `datasets/gyoukaku-v0/` に置く。tar.gz の SHA-256 は、リリースに置いたものを正とする。
 - **照合:** 作った tar.gz を展開し、`verify.ts` で manifest と全件一致することを確かめた（2026-12-19）。
-- **中身を出し直すときは、タグを変える**（例: `dataset-gyoukaku-v0-r2`）。**順序:** Releases に置いてから、`release.json` をコミットした変更を `main` に入れる。
+- **CI:** `pages.yml` が、タグから tar.gz をダウンロードし、SHA-256 を `release.json` と照合し、`data/dataset/gyoukaku-v0/` に展開して、`verify.ts` で manifest と全件照合してから、`npm run build:data` に渡す。
+- **タグの履歴:** `dataset-gyoukaku-v0`（2026-12-19）→ `dataset-gyoukaku-v0-r2`（2026-12-19。1-2 に前の版の番号の 2 列を足した。ほかの表は変わらない）。
+- **中身を出し直すときは、タグを変える**。**順序:** Releases に置いてから、`release.json` をコミットした変更を `main` に入れる（置く前に入れると、`main` に入るたびに動く CI がダウンロードに失敗する）。
 - **出典:** 「出典：行政改革・効率化推進事務局ホームページ（https://www.gyoukaku.go.jp/index.html）の「行政事業レビューシートの主要事項のデータベース」を加工して作成」。利用条件は `https://www.gyoukaku.go.jp/riyoukiyaku/riyoukiyaku.html`（PDL1.0 に準拠）。
 
 ## 調達ポータルの落札実績のデータ（`p-portal-v0`）

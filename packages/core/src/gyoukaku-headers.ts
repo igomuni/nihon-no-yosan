@@ -53,7 +53,9 @@ export type GkField =
   | '支出先-グループ' | '支出先-番号' | '支出先-支出先' | '支出先-法人番号' | '支出先-業務概要' | '支出先-支出額' | '支出先-契約方式等'
   | '支出先-入札者数' | '支出先-落札率' | '支出先-一者応札理由'
   // 国庫債務負担行為等による契約先上位10者（順位ごと）
-  | '国庫-ブロック名' | '国庫-契約先' | '国庫-法人番号' | '国庫-業務概要' | '国庫-契約額' | '国庫-契約方式等' | '国庫-入札者数' | '国庫-落札率' | '国庫-一者応札理由';
+  | '国庫-ブロック名' | '国庫-契約先' | '国庫-法人番号' | '国庫-業務概要' | '国庫-契約額' | '国庫-契約方式等' | '国庫-入札者数' | '国庫-落札率' | '国庫-一者応札理由'
+  // 関連する過去のレビューシートの事業番号（前年度の版のシートの番号だけ。年度ごとに並ぶうち、版の年度の前年度の列）
+  | '前年度の事業番号';
 
 export interface GkColumn {
   /** 0 始まりの列位置 */
@@ -70,8 +72,10 @@ export interface GkColumn {
   rank?: number;
   /** 予算内訳・費目使途の行、2014 年度版の支出先の行（1〜） */
   row?: number;
-  /** 事業番号の何番目の部分か（1〜） */
+  /** 事業番号の何番目の部分か（1〜）。前年度の事業番号では、0 = 所管府省名、1〜3 = 事業番号の部分、無し = 1 つのセルに書く様式 */
   part?: number;
+  /** 前年度の事業番号の何番目の欄か（1〜。同じ見出しが並ぶ順） */
+  slot?: number;
 }
 
 export interface GkHeaderInfo {
@@ -161,6 +165,7 @@ export function readGkHeaders(headers: readonly string[]): GkHeaderInfo {
     if (single) return { field: single };
     if (KNOWN_IGNORED.has(p)) return 'ignore';
     if (/^事業番号-\d$/u.test(p)) return { field: '事業番号', part: Number(p.slice(-1)) };
+    if (p.startsWith('関連する過去のレビューシートの事業番号-')) return related(p, k);
     if (p.startsWith('予算額・執行額(単位:百万円)-')) return budget(p);
     if (YEAR_PAIR.test(p)) return breakdown(p.replace(YEAR_PAIR, '予算内訳').replace(/^予算内訳\(単位:百万円\)-/u, ''), k);
     if (p.startsWith('費目・使途(')) {
@@ -194,6 +199,19 @@ export function readGkHeaders(headers: readonly string[]): GkHeaderInfo {
       return { field: f, rank: Number(m[1]) };
     }
     return 'ignore';
+  }
+
+  /**
+   * 関連する過去のレビューシートの事業番号。版の年度の前年度の列だけを読む（前の版の、同じ事業のシートの番号）。
+   * 2015〜2017 年度版と、2018〜2020 年度版の古い年度は 1 つのセルに書く様式。2018 年度版からの前年度は「所管府省名」「事業番号-1〜3」の欄が並ぶ（欄の順は、同じ見出しの何番目か）。
+   * 2023 年度版の「年度」の欄（どの年度の番号か）は、見出しの年度と同じなので読まない
+   */
+  function related(p: string, k: number): Omit<GkColumn, 'index' | 'raw'> | 'ignore' {
+    const m = /^関連する過去のレビューシートの事業番号-(平成|令和)?(\d{1,4}|元)年度(?:-(所管府省名|事業番号-([123])|年度))?$/u.exec(p);
+    if (!m?.[2]) throw new Error(`関連する過去のレビューシートの事業番号の見出しが読めない: ${p}`);
+    if (eraYear(m[1], m[2]) !== base - 1 || m[3] === '年度') return 'ignore';
+    if (m[3] === undefined) return { field: '前年度の事業番号', slot: k };
+    return { field: '前年度の事業番号', slot: k, part: m[3] === '所管府省名' ? 0 : Number(m[4]) };
   }
 
   function budget(p: string): Omit<GkColumn, 'index' | 'raw'> {
@@ -243,7 +261,7 @@ export function readGkHeaders(headers: readonly string[]): GkHeaderInfo {
 function checkUnique(columns: GkColumn[]): void {
   const keys = new Set<string>();
   for (const c of columns) {
-    const key = [c.field, c.year, c.hosei, c.block, c.rank, c.row, c.part].join('|');
+    const key = [c.field, c.year, c.hosei, c.block, c.rank, c.row, c.part, c.slot].join('|');
     if (keys.has(key)) throw new Error(`同じ項目の列が 2 つある: ${c.raw}（${key}）`);
     keys.add(key);
   }

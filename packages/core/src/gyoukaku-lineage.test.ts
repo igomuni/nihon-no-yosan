@@ -1,0 +1,87 @@
+import { describe, expect, it } from 'vitest';
+import { gkLineage, gkOwnKey, gkPrevKeys, linkGkEditions, linkGkToRs, type GkLineageRow, type GkRsInfo } from './gyoukaku-lineage.ts';
+
+const M = 1_000_000;
+const row = (o: Partial<GkLineageRow> & Pick<GkLineageRow, 'edition' | 'sheetRow'>): GkLineageRow => ({ ministry: '内閣府', name: '研修事業', number: '1', prevText: '', prevParts: '', initial: new Map(), ...o });
+const ini = (pairs: [number, number | null][]): Map<number, number | null> => new Map(pairs);
+const rs = (id: string, name: string, initial: [number, number][]): GkRsInfo => ({ id, ministry: '内閣府', name, initial: new Map(initial.map(([y, v]) => [y, new Set([v])])) });
+
+describe('gkOwnKey', () => {
+  it('版ごとの番号の書き方を、[府省庁, 番号1, 番号2, 番号3] にそろえる（番号3 の 0 は空）', () => {
+    expect(gkOwnKey({ edition: 2014, ministry: '内閣府', number: '0069-01' })).toEqual(['内閣府', '', '0069-01', '']);
+    expect(gkOwnKey({ edition: 2018, ministry: '内閣府', number: '新30-1-0' })).toEqual(['内閣府', '新30', '1', '']);
+    expect(gkOwnKey({ edition: 2018, ministry: '内閣府', number: '36-1' })).toEqual(['内閣府', '', '36', '1']);
+    expect(gkOwnKey({ edition: 2022, ministry: '内閣府', number: '2022-府-21-15' })).toEqual(['内閣府', '21', '15', '']);
+    expect(gkOwnKey({ edition: 2023, ministry: '内閣府', number: '2023-府-新23-4-1' })).toEqual(['内閣府', '新23', '4', '1']);
+  });
+});
+
+describe('gkPrevKeys', () => {
+  it('1 つのセルの書き方（区切り・括弧の府省名・新規の番号）と、欄の書き方（略称の府省名・前の 0）を読む', () => {
+    const short = new Map([['府', '内閣府']]);
+    expect(gkPrevKeys({ ministry: '内閣府', prevText: '12、新27-0003\n総務省(5)', prevParts: '' }, short).keys).toEqual([['内閣府', '', '12', ''], ['内閣府', '新27', '3', ''], ['総務省', '', '5', '']]);
+    expect(gkPrevKeys({ ministry: '内閣府', prevText: '', prevParts: '府|21|0015|0\n||-|' }, short).keys).toEqual([['内閣府', '21', '15', '']]);
+    expect(gkPrevKeys({ ministry: '内閣府', prevText: '新規', prevParts: '' }, short)).toEqual({ keys: [], saidNew: true });
+  });
+});
+
+describe('linkGkEditions', () => {
+  it('前年度の番号の行は、名前か当初予算が合えば確か。合わなければ前身・関連。番号が無くても、当初予算が 2 年以上合う 1 行なら確か、名前だけなら推測', () => {
+    const rows = [
+      row({ edition: 2015, sheetRow: 2, number: '1', initial: ini([[2014, 10 * M], [2015, 11 * M]]) }),
+      row({ edition: 2015, sheetRow: 3, number: '2', name: '調査', initial: ini([[2014, 5 * M]]) }),
+      row({ edition: 2015, sheetRow: 4, number: '3', name: '広報', initial: ini([[2014, 7 * M], [2015, 8 * M]]) }),
+      row({ edition: 2015, sheetRow: 5, number: '4', name: '統計' }),
+      row({ edition: 2016, sheetRow: 2, number: '1', name: '研修事業（改）', prevText: '1', initial: ini([[2015, 11.4 * M], [2016, 12 * M]]) }),
+      row({ edition: 2016, sheetRow: 3, number: '2', name: '別の名前', prevText: '2', initial: ini([[2014, 9 * M]]) }),
+      row({ edition: 2016, sheetRow: 4, number: '3', name: '広報の事業', initial: ini([[2014, 7 * M], [2015, 8 * M]]) }),
+      row({ edition: 2016, sheetRow: 5, number: '9', name: '統計' }),
+    ];
+    const { links } = linkGkEditions(rows);
+    expect(links.map(l => [l.sheetRow, l.prevSheetRow, l.strength, l.method])).toEqual([
+      [2, 2, 'certain', '明示（名前か金額も合う）'],
+      [3, 3, 'related', '明示のみ（名前も金額も違う。前身・関連の事業の可能性）'],
+      [4, 4, 'certain', '金額一致'],
+      [5, 5, 'guess', '名前一致のみ（推測）'],
+    ]);
+  });
+});
+
+describe('linkGkToRs', () => {
+  it('府省＋2021〜2023 年度の当初予算＋事業名で、RS の予算事業 ID に結ぶ', () => {
+    const rows = [
+      row({ edition: 2023, sheetRow: 2, initial: ini([[2021, 3 * M], [2022, 4 * M], [2023, 5 * M]]) }),
+      row({ edition: 2023, sheetRow: 3, name: '新しい名前', initial: ini([[2022, 6 * M], [2023, 7 * M]]) }),
+      row({ edition: 2023, sheetRow: 4, name: '名前だけ' }),
+      row({ edition: 2023, sheetRow: 5, ministry: '中小企業庁', name: '中小の事業', initial: ini([[2023, 8 * M]]) }),
+    ];
+    const out = linkGkToRs(rows, [rs('10', '研修事業', [[2021, 3 * M], [2022, 4 * M], [2023, 5 * M]]), rs('11', '古い名前', [[2022, 6 * M], [2023, 7 * M]]), rs('12', '名前だけ', []), { ...rs('13', '中小の事業', [[2023, 8 * M]]), ministry: '経済産業省' }]);
+    expect(out.map(l => [l.sheetRow, l.rsId, l.method, l.strength])).toEqual([
+      [2, '10', '金額一致+名前一致', 'certain'],
+      [3, '11', '金額一致（名前違い）', 'certain'],
+      [4, '12', '名前一致のみ（推測）', 'guess'],
+      [5, '13', '金額一致+名前一致', 'certain'],
+    ]);
+  });
+});
+
+describe('gkLineage', () => {
+  it('確かなつなぎで、前後が 1 対 1 のときだけ系列を延ばし、2023 年度版から RS の ID に結ぶ。分割で切る', () => {
+    const a = (y: number): Map<number, number | null> => ini([[y - 1, 3 * M], [y, 3 * M]]);
+    const rows = [
+      row({ edition: 2021, sheetRow: 2, number: '2021-府-20-1', initial: ini([[2020, 3 * M], [2021, 3 * M]]) }),
+      row({ edition: 2022, sheetRow: 2, number: '2022-府-21-1', prevParts: '府|20|1|', initial: a(2022) }),
+      row({ edition: 2023, sheetRow: 2, number: '2023-府-22-1', prevParts: '府|21|1|', initial: ini([[2021, 3 * M], [2022, 3 * M], [2023, 3 * M]]) }),
+      // 2021 の 1 行が 2022 の 2 行に分かれる
+      row({ edition: 2021, sheetRow: 3, number: '2021-府-20-2', name: '分かれる事業', initial: ini([[2021, 9 * M]]) }),
+      row({ edition: 2022, sheetRow: 3, number: '2022-府-21-2', name: '分かれた一', prevParts: '府|20|2|', initial: ini([[2021, 9 * M]]) }),
+      row({ edition: 2022, sheetRow: 4, number: '2022-府-21-3', name: '分かれた二', prevParts: '府|20|2|', initial: ini([[2021, 9 * M]]) }),
+    ];
+    const L = gkLineage(rows, [rs('500', '研修事業', [[2021, 3 * M], [2022, 3 * M], [2023, 3 * M]])]);
+    expect(L.seriesOf.get('2021|2')).toBe('RS:500');
+    expect(L.members.get('RS:500')).toEqual(['2021|2', '2022|2', '2023|2']);
+    expect(L.seriesOf.get('2021|3')).toBe('GK:2021|3');
+    expect(L.seriesOf.get('2022|3')).toBe('GK:2022|3');
+    expect(L.stats.rsSeriesReach).toEqual({ 2021: 1 });
+  });
+});

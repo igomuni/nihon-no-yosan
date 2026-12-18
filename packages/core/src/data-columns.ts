@@ -113,6 +113,14 @@ export const DATA_COLUMNS: Record<string, Record<string, DataColumn[]>> = {
       col('kind', 'string', '予算種別（当初予算・第1次補正予算・前年度から繰越し・予備費等1 など。空のことがある）'),
       col('yen', 'number | null', '予算額（歳出予算項目ごと）', { unit: '円' }),
     ],
+    oldRefs: [
+      col('jigyo', 'number', '事業の添字（jigyo の配列の位置）'),
+      col('year', 'number', '予算年度（西暦。2014〜2020。額は amounts の同じ事業・年度の行）'),
+      col('edition', 'number', '額を取った、昔の行政事業レビュー（行革事務局の主要事項のデータベース）の版の年度'),
+      col('number', 'string', 'その版の旧事業番号'),
+      col('ministry', 'string', 'その版の府省庁（jigyo の府省庁と同じなら空）'),
+      col('name', 'string', 'その版の事業名（jigyo の事業名と同じなら空）'),
+    ],
   },
   'procurement/meta.json.gz': {
     ministries: [
