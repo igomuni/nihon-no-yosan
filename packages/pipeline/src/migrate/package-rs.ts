@@ -59,7 +59,10 @@ const list = [...rels, 'manifest.json'].sort();
 const listFile = path.join(staging, '.list');
 fs.writeFileSync(listFile, list.join('\n') + '\n');
 const tarPath = path.resolve(outDir, 'rs-v0.tar.gz');
-execFileSync('tar', ['-czf', tarPath, '--uid', '0', '--gid', '0', '-C', staging, '-T', listFile], { env: { ...process.env, COPYFILE_DISABLE: '1' } });
+// 持ち主を 0 にする指定は、bsdtar（macOS）と GNU tar（Linux・GitHub Actions）で書き方が違う
+const gnuTar = execFileSync('tar', ['--version']).toString().includes('GNU tar');
+const owner = gnuTar ? ['--owner=0', '--group=0', '--numeric-owner'] : ['--uid', '0', '--gid', '0'];
+execFileSync('tar', ['-czf', tarPath, ...owner, '-C', staging, '-T', listFile], { env: { ...process.env, COPYFILE_DISABLE: '1' } });
 fs.rmSync(staging, { recursive: true, force: true });
 const tarBytes = fs.readFileSync(tarPath);
 fs.writeFileSync(

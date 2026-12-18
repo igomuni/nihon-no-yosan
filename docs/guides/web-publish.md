@@ -39,6 +39,7 @@ cp <出力ディレクトリ>/release.json datasets/mof-history-v0/release.json
 
 - **入れるもの:** 版（2025 年度版・2026 年度版）ごとに、画面のデータ作りに使う 3 ファイル（`1-2` 事業概要等、`2-1` 予算・執行サマリ、`2-2` 予算種別・歳出予算項目）を、**手を加えずに**（サイトの配布物の ZIP を展開した CSV。`datasets/rs-v0/inputs.json` に、ZIP と CSV の SHA-256 を記録）、と `manifest.json`。tar.gz の中は `2025/`・`2026/`。見出しの NFKC とセルの前後の空白の除去は、読む側（`readRsCsv`）が行う。計 7 ファイル、13 MB（tar.gz）。ほかの 12 ファイル（支出先・効果発現経路など）は入れない。
 - **作り方:** `node packages/pipeline/src/migrate/package-rs.ts data/download/rs datasets/terms.json <出力ディレクトリ> <タグ> [版（既定 2025,2026）]`（第 1 引数は、`2025/`・`2026/` を持つ親のディレクトリ）。`terms.json` で `rssystem.go.jp` が、本文を読んだ（`page-read`）PDL1.0 でなければ止まる。出力は `manifest.json`・`rs-v0.tar.gz`・`release.json`。`gh release create <タグ> <出力ディレクトリ>/rs-v0.tar.gz ...` で置き、`manifest.json` と `release.json` を `datasets/rs-v0/` に置く。tar.gz の SHA-256 は、リリースに置いたものを正とする。現行の Release は `dataset-rs-v0-r3`（2026-12-02）。
+- **GitHub Actions で作る（ふつうはこちら）:** 下の「Actions でデータセットを作る」（`dataset` に `rs-v0`）。サイトの ZIP を取り直して `inputs.json` と照合し（サイトが出し直していたら止まる。`refresh_inputs` で `inputs.json` を書き直して進める）、`package-rs.ts` で作る。2026-12-19 に、手元（クラウドの作業環境）で同じ手順を通し、`manifest.json` が `dataset-rs-v0-r3` のものとバイト列まで一致した。
 - **CI:** `pages.yml` が、タグから tar.gz をダウンロードし、SHA-256 を `release.json` と照合し、`data/download/rs/` に展開して、`verify.ts` で manifest と全件照合してから、`npm run build:data`（RS のディレクトリがあれば `rs/jigyo.json.gz` を作り、`about.json` に `rs` を出す）に渡す。展開した 3 ファイルから作ったデータは、手元の CSV から作ったものと同じだった（`rs/jigyo.json.gz` の SHA-256 が一致。2026-10-28）。 2026-12-02 に、展開した tar.gz から作った `rs/jigyo.json.gz` が、手元の CSV から作ったものとバイト列まで一致することを確かめた（r3）。
 - **中身を足して出し直すときは、タグを変える**（過去年度と同じ。同じタグの差し替えは、`main` の CI が SHA-256 の不一致で失敗する）。**順序:** Releases に置いてから、`release.json` をコミットした変更を `main` に入れる。
 - **出典:** 出典は「行政事業レビュー見える化サイト（https://rssystem.go.jp）」。RS のタブの出典の表示と、「出典と利用条件」の RS の節は、`about.json` の `rs` から出す。
@@ -58,6 +59,7 @@ RS の支出先の CSV（5-1〜5-4）を、個人名の可能性がある名前�
 - **入れるもの:** `datasets/gyoukaku-v0/manifest.json` の全ファイル（年度ごとに 1-2・2-1・2-2・5-1・5-3・5-4 の 6 表、名前を伏せたあと）と `manifest.json`。計 61 ファイル、64.3 MB（tar.gz。展開すると 約 429 MB）。tar.gz の中は `2014/`〜`2023/`。変換の出力にある `anomalies.csv`（元のセルの文字をそのまま持つ）と `kept-names-without-corp-number.txt`（確認用）は入れない。
 - **作り方:** `node packages/pipeline/src/migrate/package-gyoukaku.ts <変換の出力ディレクトリ> datasets/gyoukaku-v0/manifest.json datasets/terms.json <出力ディレクトリ> [タグ（既定 dataset-gyoukaku-v0）]`。manifest の全ファイルの SHA-256・バイト数が一致しなければ止まる。`terms.json` で `gyoukaku.go.jp` が、本文を読んだ（`page-read`）PDL1.0 でなければ止まる。出力は `gyoukaku-v0.tar.gz`・`release.json`。`gh release create <タグ> <出力ディレクトリ>/gyoukaku-v0.tar.gz ... --latest=false` で置き、`release.json` を `datasets/gyoukaku-v0/` に置く。tar.gz の SHA-256 は、リリースに置いたものを正とする。
 - **照合:** 作った tar.gz を展開し、`verify.ts` で manifest と全件一致することを確かめた（2026-12-19）。
+- **GitHub Actions で作る（ふつうはこちら）:** 下の「Actions でデータセットを作る」（`dataset` に `gyoukaku-v0`）。
 - **CI:** `pages.yml` が、タグから tar.gz をダウンロードし、SHA-256 を `release.json` と照合し、`data/dataset/gyoukaku-v0/` に展開して、`verify.ts` で manifest と全件照合してから、`npm run build:data` に渡す。
 - **タグの履歴:** `dataset-gyoukaku-v0`（2026-12-19）→ `dataset-gyoukaku-v0-r2`（2026-12-19。1-2 に前の版の番号の 2 列を足した。ほかの表は変わらない） → `dataset-gyoukaku-v0-r3`（2026-12-19。2014 年度版の、金額の欄に別の単位で書いたとみられる 21 か所を、補正一覧 `datasets/gyoukaku-v0/corrections.csv` で直した。全版の 2-1 に `旧DB:補正` の列を足した。1-2・2-2・支出先の表は変わらない）。
 - **中身を出し直すときは、タグを変える**。**順序:** Releases に置いてから、`release.json` をコミットした変更を `main` に入れる（置く前に入れると、`main` に入るたびに動く CI がダウンロードに失敗する）。
@@ -72,6 +74,22 @@ RS の支出先の CSV（5-1〜5-4）を、個人名の可能性がある名前�
 - **CI:** `pages.yml` が、タグから tar.gz をダウンロードし、SHA-256 を `release.json` と照合し、`data/dataset/p-portal-v0/` に展開して、`verify.ts` で manifest と全件照合してから、`npm run build:data`（ディレクトリがあれば `procurement/*.json.gz` を作り、`about.json` に `procurement` を出す）に渡す。 2026-12-02 に、展開した tar.gz から作った `rs/jigyo.json.gz` が、手元の CSV から作ったものとバイト列まで一致することを確かめた（r3）。
 - **中身を足して出し直すときは、タグを変える**（同じタグの差し替えは、`main` の CI が SHA-256 の不一致で失敗する）。**順序:** Releases に置いてから、`release.json` をコミットした変更を `main` に入れる。
 - **出典:** 「出典：調達ポータル（https://www.p-portal.go.jp/）」。画面の下の出典の表示と、「出典と利用条件」の調達ポータルの節は、`about.json` の `procurement` から出す。
+
+## Actions でデータセットを作る（`dataset-release`）
+
+`.github/workflows/dataset-release.yml`。Actions のタブから手で動かす（Run workflow）。今は `gyoukaku-v0`・`rs-v0`。データセットごとの作り方は `scripts/datasets/<名前>/`（決まりは `scripts/datasets/README.md`）。
+
+1. **元ファイルを取る**（`fetch.sh`）: サイトからブラウザの User-Agent で取り、`datasets/<名前>/inputs.json` と SHA-256・バイト数を照合する。違えば止まる（`refresh_inputs` を入れると、`inputs.json` を書き直して進める）。サイトに届かないときは、リリース `dataset-<名前>-inputs` があれば、そこから取る。
+2. **作る**（`build.sh`）: tar.gz・`release.json`・`manifest.json`。`datasets/<名前>/manifest.json` を書き直す。
+3. **照合**: tar.gz を展開して、`verify.ts` で manifest と全件照合する。
+4. **変わったか**: 作り直した manifest の SHA-256 が、今の `release.json` の `manifestSha256` と同じなら、ここで終わる（リリースも PR も作らない。`force` で作る）。
+5. **リリース**: `gh release create <タグ> ... --latest=false`。タグを空にすると、今のタグの次の `-rN`。同じタグがあれば止まる。置いたものを取り直して、SHA-256 を照合する。
+6. **更新を出す**: `main` で動かしたときは、`datasets/<名前>/` の変更（`manifest.json`・`release.json`、書き直したときは `inputs.json`）を、draft PR（ブランチ `data/<タグ>`）にする。作業ブランチで動かしたときは、そのブランチに積む（変換の直しと同じ PR に入る）。マージは人が行う。マージすると `pages.yml` が新しいリリースで画面を作り直す。
+
+- run の Artifacts に、`manifest.json`・`release.json`・確認の数（`gyoukaku-v0` の `checks/`）を残す。`anomalies.csv`（元のセルの文字をそのまま持つ）は残さない。
+- リポジトリの設定: PR を出すには、Settings → Actions → General → Workflow permissions の「Allow GitHub Actions to create and approve pull requests」を入れる。切れていると、ブランチだけ push して、PR を作る URL を run の Summary に書く。Actions（`GITHUB_TOKEN`）が作った PR と push では、`ci` のワークフローは動かない（GitHub の仕様）。
+- 手元で同じことをするときは、`bash scripts/datasets/<名前>/fetch.sh <保存先>` と `bash scripts/datasets/<名前>/build.sh <元ファイル> <作業> <出力> <タグ>`（リポジトリの直下で）。2026-12-19 に、クラウドの作業環境で両方を通し、`gyoukaku-v0` は `dataset-gyoukaku-v0-r3`、`rs-v0` は `dataset-rs-v0-r3` の `manifest.json` と、それぞれバイト列まで一致した（元ファイルもサイトから取り直し、`inputs.json` と一致）。GitHub Actions のネットワークから両サイトに届くかは、未確認（最初に動かしたときにわかる）。
+- 予算系のデータ（`reference-v0`・`mof-history-v0` など）は、まだ手作業（このページの上の節）。同じ決まりで `scripts/datasets/` に足せる。
 
 ## AI・プログラムから使うための入口
 

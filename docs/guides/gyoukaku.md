@@ -20,9 +20,10 @@ node --max-old-space-size=6144 packages/pipeline/src/gyoukaku/check-cli.ts data/
 ```
 
 - 元ファイルの置き場は各自（git に入れない。10 ファイル、計 235 MB）。2022・2023 年度版は zip で、中の xlsx を読む（展開しない）。
+- 元ファイルの取得から tar.gz までを 1 つにしたスクリプト: `scripts/datasets/gyoukaku-v0/fetch.sh <保存先>`（`inputs.json` の URL からブラウザの User-Agent で取り、照合する）と `scripts/datasets/gyoukaku-v0/build.sh <元ファイル> <作業> <出力> <タグ>`（上の build・redact・manifest・check と `package-gyoukaku.ts`）。リリースに置くのは、これを使う GitHub Actions のワークフロー `dataset-release`（`web-publish.md` の「Actions でデータセットを作る」）。
 - 実装: 見出しの読み方は core の `gyoukaku-headers.ts`、表への組み替えは `gyoukaku-convert.ts`（どちらも純粋な関数とテスト）、Excel の読み込みは `packages/pipeline/src/gyoukaku/xlsx.ts`（xlsx の zip と XML を読む最小のもの）と `sources.ts`（版ごとのファイル名・シート名）、CLI は `convert-cli.ts`・`check-cli.ts`。
 - 出力: `{年度}/{表}_旧DB_{年度}_{表の名前}.csv`（例: `2023/5-1_旧DB_2023_支出先_支出情報.csv`。UTF-8、BOM 付き、改行 LF）、`{年度}/anomalies.csv`（読めずに空にした値と、元のセルの文字）、`{年度}/kept-names-without-corp-number.txt`（伏せずに残した、法人番号の無い名前。確認用）、`summary.json`（版ごとの件数・合計・読めなかった値の数・伏せた数）。伏せる前の支出先の表は `work/{年度}/` に置く（配らない）。
-- git に入れるのは、入力の記録 `datasets/gyoukaku-v0/inputs.json` と、出力の記録 `manifest.json`（6 表 × 10 版の 60 ファイル、計 428.7 MB の SHA-256・バイト数・行数、版ごとの伏せた数、出典と加工の説明）。2014・2023 年度版を作り直すと、1-2・2-1・2-2 と伏せる前の支出先の表の SHA-256 が同じだった（伏せる処理の作り直しは確かめていない）。`manifest` は、記録するファイルを読み直して、`summary.json` の SHA-256 と同じか確かめる。
+- git に入れるのは、入力の記録 `datasets/gyoukaku-v0/inputs.json` と、出力の記録 `manifest.json`（6 表 × 10 版の 60 ファイル、計 428.7 MB の SHA-256・バイト数・行数、版ごとの伏せた数、出典と加工の説明）。2014・2023 年度版を作り直すと、1-2・2-1・2-2 と伏せる前の支出先の表の SHA-256 が同じだった。2026-12-19 に、全 10 版を元ファイル（サイトから取り直したもの）から作り直し、伏せる処理も含めて `manifest.json` が `dataset-gyoukaku-v0-r3` のものとバイト列まで一致した。`manifest` は、記録するファイルを読み直して、`summary.json` の SHA-256 と同じか確かめる。
 
 ## 入力
 
