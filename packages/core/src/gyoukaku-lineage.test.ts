@@ -59,6 +59,24 @@ describe('linkGkEditions', () => {
       [5, 5, 'guess', '名前一致のみ（推測）'],
     ]);
   });
+  it('後ろの版につながらない行を、別の府省の行と、両方にある年度の当初予算が 2 年以上合い、名前が合うか 1,000 億円以上なら結ぶ', () => {
+    const B = 1_000_000_000_000;
+    const rows = [
+      row({ edition: 2015, sheetRow: 2, ministry: '厚生労働省', number: '676', name: '子どものための金銭の給付交付金', initial: ini([[2013, 1.43 * B], [2014, 1.42 * B], [2015, null]]) }),
+      row({ edition: 2015, sheetRow: 3, ministry: '内閣府', number: '新27-5', name: '児童手当等交付金', initial: ini([[2015, 1.41 * B]]) }),
+      row({ edition: 2015, sheetRow: 4, ministry: '農林水産省', number: '9', name: '調査', initial: ini([[2014, 5 * M], [2015, 6 * M]]) }),
+      row({ edition: 2015, sheetRow: 5, ministry: '内閣府', number: '10', name: '施策推進経費', initial: ini([[2014, 7 * M], [2015, 8 * M]]) }),
+      row({ edition: 2016, sheetRow: 2, ministry: '内閣府', number: '108', name: '児童手当等交付金', prevText: '新27-0005', initial: ini([[2013, 1.43 * B], [2014, 1.42 * B], [2015, 1.41 * B]]) }),
+      row({ edition: 2016, sheetRow: 3, ministry: '国土交通省', number: '1', name: '別の事業', initial: ini([[2014, 5 * M], [2015, 6 * M]]) }), // 額が小さく名前も違う
+      row({ edition: 2016, sheetRow: 4, ministry: '警察庁', number: '2', name: '施策推進経費', initial: ini([[2014, 7 * M], [2015, 8 * M]]) }), // 名前が合う
+    ];
+    const { links } = linkGkEditions(rows);
+    expect(links.map(l => [l.sheetRow, l.prevSheetRow, l.strength, l.method])).toEqual([
+      [2, 3, 'certain', '明示（名前か金額も合う）'],
+      [2, 2, 'certain', '金額一致（府省をまたぐ。1,000 億円以上）'],
+      [4, 5, 'certain', '金額一致+名前一致（府省をまたぐ）'],
+    ]);
+  });
   it('前年度の欄のくっついた番号（`2780280`）を分けて、前の版の 2 行につなぐ', () => {
     const rows = [
       row({ edition: 2014, sheetRow: 2, number: '278', name: '電源立地地域対策交付金', initial: ini([[2013, 7411 * M]]) }),

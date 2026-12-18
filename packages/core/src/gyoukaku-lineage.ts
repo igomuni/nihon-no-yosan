@@ -4,6 +4,7 @@
  * つなぎは 2 段:
  * 1. 版 e の事業 → 版 e−1 の事業: シートの「関連する過去のレビューシートの事業番号」（前年度の欄）で前の版の行を探し、事業名か当初予算（両方の版にある年度）も合うものを確かなつなぎとする。
  *    番号が無い・合わないときは、同じ府省の前の版の中で、当初予算が 2 年以上すべて合う行が 1 つ、または事業名が同じ行が 1 つのものを探す（事業名だけは推測）。
+ *    後ろの版につながらない前の版の行は、別の府省の行（所管が移った事業）と、当初予算が 2 年以上合い、事業名が合うか 1,000 億円以上のときだけ結ぶ。
  * 2. 2023 年度版の事業 → RS の予算事業 ID: RS の 2021〜2023 年度は行革事務局の DB から移した値なので、府省（RS は政策所管府省庁）＋当初予算＋事業名で照らし合わせる。
  * 金額は、百万円の丸めの差（1 百万円未満）を同じとみなす。
  *
@@ -84,6 +85,8 @@ export const gkNameKey = (s: string): string => nk(s).replace(/[\s\u3000]/gu, ''
 const zeroBlank = (s: string): string => (s === '0' || s === '' ? '' : s);
 const approx = (x: number, z: number): boolean => Math.abs(x - z) < 1_000_000;
 const keyOf = (edition: number, sheetRow: number): string => `${edition}|${sheetRow}`;
+/** 府省をまたぐつなぎで、事業名が合わなくても金額だけで結ぶ下限（円）。これより小さい額は、府省の違う別の事業と偶然合うことが多い（`linkGkEditions`） */
+const CROSS_MINISTRY_MIN_YEN = 100_000_000_000;
 
 /** 事業の番号の鍵: [府省庁, 番号1, 番号2, 番号3]。版で書き方が違う（2014 は 1 つ、2015〜2020 は「新NN-」の付くものがある、2021 からは「版-府省略称-」が前に付く） */
 type NumKey = [string, string, string, string];
@@ -268,6 +271,36 @@ export function linkGkEditions(rows: readonly GkLineageRow[]): { links: GkOldLin
       if (chosen.length === 0 || method === null) { count(ed, saidNew ? 'つながらない（新規と記載）' : 'つながらない'); continue; }
       if (split && chosen.some(p => found.has(p.sheetRow))) method += '［くっついた番号を分けて読んだ］';
       for (const p of chosen) links.push({ edition: ed, sheetRow: r.sheetRow, prevSheetRow: p.sheetRow, method, strength: oldStrength(method) });
+      count(ed, method);
+    }
+    // 府省をまたぐつなぎ（所管が移った事業）: 前の版で、後ろの版のどの行にもつながらない行を、別の府省の行と結ぶ。
+    // 両方に値のある年度の当初予算が 2 年以上あってすべて合い、互いにほかの候補が無く、さらに事業名が合う（括弧書きを除いて同じか、一方が他方を含む）か、合った額がどれも 1,000 億円以上のときだけ（小さい額は偶然の一致が多い）
+    const linkedPrev = new Set(links.filter(l => l.edition === ed).map(l => l.prevSheetRow));
+    const orphans = (byEd.get(ped) ?? []).filter(p => !linkedPrev.has(p.sheetRow));
+    const both = (a: GkLineageRow, b: GkLineageRow): number[] | null => {
+      const ys: number[] = [];
+      for (const [y, x] of a.initial) {
+        const z = b.initial.get(y) ?? null;
+        if (!x || !z) continue;
+        if (!approx(x, z)) return null;
+        ys.push(x);
+      }
+      return ys.length >= 2 ? ys : null;
+    };
+    const bare = (n: string): string => gkNameKey(n).replace(/[(（][^)）]*[)）]/gu, '');
+    const nameLike = (a: GkLineageRow, b: GkLineageRow): boolean => { const x = bare(a.name), y = bare(b.name); return x !== '' && y !== '' && (x.includes(y) || y.includes(x)); };
+    const crossOk = (r: GkLineageRow, p: GkLineageRow): boolean => {
+      if (nk(r.ministry) === nk(p.ministry)) return false;
+      const ys = both(r, p);
+      return ys !== null && (nameLike(r, p) || ys.every(v => v >= CROSS_MINISTRY_MIN_YEN));
+    };
+    for (const p of orphans) {
+      const cands = byEd.get(ed)!.filter(r => crossOk(r, p));
+      if (cands.length !== 1) continue;
+      const r = cands[0]!;
+      if (orphans.some(q => q !== p && crossOk(r, q))) continue;
+      const method = nameLike(r, p) ? '金額一致+名前一致（府省をまたぐ）' : '金額一致（府省をまたぐ。1,000 億円以上）';
+      links.push({ edition: ed, sheetRow: r.sheetRow, prevSheetRow: p.sheetRow, method, strength: 'certain' });
       count(ed, method);
     }
   }
