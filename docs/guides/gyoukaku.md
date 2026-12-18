@@ -146,7 +146,7 @@ URL は `https://www.gyoukaku.go.jp/review/database/` の下（各年度のペ�
 
 - 利用条件は `datasets/terms.json` の `gyoukaku.go.jp`（2026-12-19 に本文を読んだ。PDL1.0 に準拠。出典の例「出典：行政改革・効率化推進事務局ホームページ(https://www.gyoukaku.go.jp/index.html)」、加工したことを書く、国が作ったかのように見せない）。データベースのページには、各府省庁のレビューシートから作ったもので、内容を保証しない旨がある。
 - 出典の書き方（このデータセット）: `出典：行政改革・効率化推進事務局ホームページ（https://www.gyoukaku.go.jp/index.html）の「行政事業レビューシートの主要事項のデータベース」を加工して作成`。加工の内容は `manifest.json` の `note`。
-- **Releases にはまだ置いていない**。置くときは、RS と同じく、別のデータセット（タグ `dataset-gyoukaku-v0`、`gyoukaku-v0.tar.gz` と `release.json`）にする。tar.gz を作る処理は、まだ無い。画面は読まない。
+- **Releases:** タグ `dataset-gyoukaku-v0` に `gyoukaku-v0.tar.gz`（年度ごとの 6 表の CSV 60 ファイルと `manifest.json`。`anomalies.csv` と `kept-names-without-corp-number.txt` は入れない）。`release.json` は `datasets/gyoukaku-v0/`。作り方は `web-publish.md`。画面は読まない。
 
 ## 未確認
 
