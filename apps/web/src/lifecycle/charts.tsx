@@ -15,7 +15,7 @@ export const TREND_SERIES = [
   { key: 'spent', label: '決算（支出済）', stroke: 'stroke-[#eda100] dark:stroke-[#c98500]', fill: 'fill-[#eda100] dark:fill-[#c98500]', shape: 'triangle' },
 ] as const;
 export type TrendSeriesKey = (typeof TREND_SERIES)[number]['key'];
-/** 繰越額の棒（右の目盛り）。折れ線の 4 色とは別の色（紫 = 翌年度繰越、灰 = 前年度繰越） */
+/** 繰越額の棒（折れ線と同じ目盛り）。折れ線の 4 色とは別の色（紫 = 翌年度繰越、灰 = 前年度繰越） */
 export const CARRY_BARS = [
   { key: 'carriedIn', label: '前年度繰越', fill: 'fill-[#9aa3b2] dark:fill-[#6b7385]', swatch: 'bg-[#9aa3b2] dark:bg-[#6b7385]' },
   { key: 'carried', label: '翌年度繰越', fill: 'fill-[#8f6fe0] dark:fill-[#7d5fd0]', swatch: 'bg-[#8f6fe0] dark:bg-[#7d5fd0]' },
@@ -35,21 +35,19 @@ function Mark({ shape, x, y, className }: { shape: (typeof TREND_SERIES)[number]
 /**
  * 項の年度推移（折れ線）。横軸は、確定した対応でたどれた年度（連続）、縦軸は円（0 から。1 本の軸）。値が無い年度は、線をつながず（補間しない）、印も置かない。
  * 印は 1 つずつ、値をツールチップ（title）に持つ。線の太さは 2px。選んだ年度は、縦の破線。年度の列（横軸の年と、その上の帯）を押すと、その年度に移る（`onSelect`）。
- * 繰越額（前年度繰越・翌年度繰越）の値がある年度があれば、年度ごとの棒（0 から）を線の後ろに描き、右に棒の目盛りを置く（左は線の目盛り。繰越額は現額よりずっと小さいので、軸を分ける）。
+ * 繰越額（前年度繰越・翌年度繰越）の値がある年度があれば、年度ごとの棒（0 から）を線の後ろに描く。棒も線も、左の同じ金額の目盛り（右の目盛りは置かない。2 つの目盛りでは、どの額がどちらの目盛りか見分けにくいため）。
  * このとき年度は、棒がはみ出さないよう、列の中央に置く。
  */
 export function TrendChart({ points, current, onSelect, series, labels }: { points: readonly TrendPoint[]; current: number; onSelect?: (year: number) => void; /** 描く系列。省略すると 4 つすべて（事項は決算が無いので、決算を除く） */ series?: readonly TrendSeriesKey[]; /** 系列の名前を変える（RS は、政府案 = 当初予算、補正後 = 歳出予算現額、決算 = 執行額）。繰越額の棒は、同じ名前 */ labels?: Partial<Record<TrendSeriesKey, string>> }) {
   const shown = TREND_SERIES.filter(s => !series || series.includes(s.key)).map(s => ({ ...s, label: labels?.[s.key] ?? s.label }));
   const bars = CARRY_BARS.filter(b => points.some(p => p[b.key] !== undefined));
-  const W = 560, H = 230, top = 12, bottom = 30, left = 74, right = bars.length > 0 ? 66 : 14;
+  const W = 560, H = 230, top = 12, bottom = 30, left = 74, right = 14;
   const plotW = W - left - right, plotH = H - top - bottom;
-  const max = Math.max(1, ...points.flatMap(p => shown.map(s => p[s.key] ?? 0)));
-  const barMax = Math.max(0, ...points.flatMap(p => bars.map(b => p[b.key] ?? 0)));
-  const barScale = barMax > 0 ? barMax : 1;
+  const max = Math.max(1, ...points.flatMap(p => [...shown, ...bars].map(s => p[s.key] ?? 0)));
   const colW = bars.length > 0 ? plotW / points.length : points.length === 1 ? plotW : plotW / (points.length - 1);
   const x = (i: number): number => (bars.length > 0 ? left + colW * (i + 0.5) : points.length === 1 ? left + plotW / 2 : left + (plotW * i) / (points.length - 1));
   const barW = Math.min(16, colW * 0.3);
-  const barH = (v: number): number => (v > 0 ? Math.max(2, (v / barScale) * plotH) : 0);
+  const barH = (v: number): number => (v > 0 ? Math.max(2, (v / max) * plotH) : 0);
   const y = (v: number): number => top + plotH - (v / max) * plotH;
   const ticks = [0, max / 2, max];
   const curIdx = points.findIndex(p => p.year === current);
@@ -61,9 +59,6 @@ export function TrendChart({ points, current, onSelect, series, labels }: { poin
             <line x1={left} x2={W - right} y1={y(t)} y2={y(t)} className="stroke-neutral-200 dark:stroke-neutral-700" />
             <text x={left - 6} y={y(t) + 3.5} textAnchor="end" className={`${muted} text-[10px] tabular-nums`}>{t === 0 ? '0' : sen(t)}</text>
           </g>
-        ))}
-        {bars.length > 0 && (barMax > 0 ? [0, barMax / 2, barMax] : [0]).map(t => (
-          <text key={`r-${t}`} x={W - right + 6} y={y(t * (max / barScale)) + 3.5} className={`${muted} text-[10px] tabular-nums`}>{t === 0 ? '0' : sen(t)}</text>
         ))}
         {points.map((p, i) => bars.map((b, k) => {
           const v = p[b.key];
@@ -117,7 +112,7 @@ export function TrendChart({ points, current, onSelect, series, labels }: { poin
         {bars.map(b => (
           <li key={b.key} className="flex items-center gap-1.5">
             <span className={`inline-block h-2.5 w-3 rounded-sm opacity-80 ${b.swatch}`} aria-hidden="true" />
-            <span>{b.label}（右目盛り）</span>
+            <span>{b.label}</span>
           </li>
         ))}
       </ul>
