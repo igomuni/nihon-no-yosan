@@ -79,7 +79,7 @@ RS の支出先の CSV（5-1〜5-4）を、個人名の可能性がある名前�
 
 `.github/workflows/dataset-release.yml`。Actions のタブから手で動かす（Run workflow）。今は `gyoukaku-v0`・`rs-v0`・`mof-history-v0`。データセットごとの作り方は `scripts/datasets/<名前>/`（決まりは `scripts/datasets/README.md`）。
 
-1. **元ファイルを取る**（`fetch.sh`）: サイトからブラウザの User-Agent で取り、`datasets/<名前>/inputs.json` と SHA-256・バイト数を照合する。違えば止まる（`refresh_inputs` を入れると、`inputs.json` を書き直して進める）。サイトに届かないときは、リリース `dataset-<名前>-inputs` があれば、そこから取る（`gyoukaku-v0`）。`rs-v0` は、サイトが Actions のサーバーに ZIP を返さないので、ブランチ `inputs/rs-v0` の ZIP を使う（`scripts/datasets/README.md`）。
+1. **元ファイルを取る**（`fetch.sh`）: サイトからブラウザの User-Agent で取り、`datasets/<名前>/inputs.json` と SHA-256・バイト数を照合する。違えば止まる（`refresh_inputs` を入れると、`inputs.json` を書き直して進める）。サイトに届かないときは、リリース `dataset-<名前>-inputs` があれば、そこから取る（`gyoukaku-v0`）。`rs-v0` は、サイトが Actions のサーバーに ZIP を返さないので、ブランチ `inputs/rs-v0` の ZIP を使う。`mof-history-v0` も、サイトが Actions のサーバーに 404 を返すので、ブランチ `inputs/mof-history-v0` の元ファイルを使う（どちらも `scripts/datasets/README.md`）。
 2. **作る**（`build.sh`）: tar.gz・`release.json`・`manifest.json`。`datasets/<名前>/manifest.json` を書き直す。
 3. **照合**: tar.gz を展開して、`verify.ts` で manifest と全件照合する。
 4. **変わったか**: 作り直した manifest の SHA-256 が、今の `release.json` の `manifestSha256` と同じなら、ここで終わる（リリースも PR も作らない。`force` で作る）。
@@ -88,7 +88,7 @@ RS の支出先の CSV（5-1〜5-4）を、個人名の可能性がある名前�
 
 - run の Artifacts に、`manifest.json`・`release.json`・確認の数（`gyoukaku-v0` の `checks/`）を残す。`anomalies.csv`（元のセルの文字をそのまま持つ）は残さない。
 - リポジトリの設定: PR を出すには、Settings → Actions → General → Workflow permissions の「Allow GitHub Actions to create and approve pull requests」を入れる。切れていると、ブランチだけ push して、PR を作る URL を run の Summary に書く。Actions（`GITHUB_TOKEN`）が作った PR と push では、`ci` のワークフローは動かない（GitHub の仕様）。
-- 手元で同じことをするときは、`bash scripts/datasets/<名前>/fetch.sh <保存先>` と `bash scripts/datasets/<名前>/build.sh <元ファイル> <作業> <出力> <タグ>`（リポジトリの直下で）。2026-12-19 に、クラウドの作業環境で両方を通し、`gyoukaku-v0` は `dataset-gyoukaku-v0-r3`、`rs-v0` は `dataset-rs-v0-r3` の `manifest.json` と、それぞれバイト列まで一致した（元ファイルもサイトから取り直し、`inputs.json` と一致）。GitHub Actions から: www.gyoukaku.go.jp は届いた（2026-12-19、`gyoukaku-v0` が最後まで通った）。rssystem.go.jp は ZIP を返さない（上）。
+- 手元で同じことをするときは、`bash scripts/datasets/<名前>/fetch.sh <保存先>` と `bash scripts/datasets/<名前>/build.sh <元ファイル> <作業> <出力> <タグ>`（リポジトリの直下で）。2026-12-19 に、クラウドの作業環境で両方を通し、`gyoukaku-v0` は `dataset-gyoukaku-v0-r3`、`rs-v0` は `dataset-rs-v0-r3` の `manifest.json` と、それぞれバイト列まで一致した（元ファイルもサイトから取り直し、`inputs.json` と一致）。GitHub Actions から: www.gyoukaku.go.jp は届いた（2026-12-19、`gyoukaku-v0` が最後まで通った）。rssystem.go.jp は ZIP を返さず、www.bb.mof.go.jp は 404 を返す（上）。
 - `mof-history-v0` も 2026-12-19 に足した。クラウドの作業環境で、元ファイル（zip 66 本・XML 7,599 件）をサイトから取り直して作り、`manifest.json` が `dataset-mof-history-v0-r3` のものとバイト列まで一致した。
 - 基準データ（`reference-v0`）は、まだ手作業（このページの上の節）。同じ決まりで `scripts/datasets/` に足せる。
 

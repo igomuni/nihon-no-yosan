@@ -6,7 +6,8 @@
  * - 予算書【XML版】: `jikou-inputs.json`（当初）と `jikou-hosei-inputs.json`（補正）の帳票ごとに、目次 `https://www.bb.mof.go.jp/server/{年}/html/{帳票}menu.html` と、
  *   目次が挙げる XML `https://www.bb.mof.go.jp/server/{年}/xml/{名前}` を `<保存先>/xml/mof_{年}/xml/` に取る（各 CLI の XML の置き場の形）。
  *   目次と XML の集合の照合は、CLI の build が記録と比べて行う（ここでは目次の SHA-256 だけ先に確かめる）。
- * - ブラウザの User-Agent で取る。同時に 4 件まで。失敗は 3 回まで取り直す。
+ * - ブラウザの User-Agent で取る。同時に 4 件まで。失敗は 3 回まで取り直す。保存先に同じ名前のファイルが既にあれば、取らずにそれを使う（照合は同じ）。
+ * - www.bb.mof.go.jp は、GitHub Actions のサーバーには、ある zip にも 404 を返す（2026-12-19）。そのため fetch.sh が、先にブランチ `inputs/mof-history-v0` の元ファイルを保存先に置く。
  */
 import { createHash } from 'node:crypto';
 import * as fs from 'node:fs';
@@ -44,7 +45,8 @@ const zipRec = readJson<{ inputs: Record<string, { sha256: string; bytes: number
 fs.mkdirSync(path.join(dest, 'zip'), { recursive: true });
 await pool(Object.entries(zipRec), 4, async ([name, e]) => {
   const year = name.slice(2, 6);
-  const b = await get(`${BASE}/${year}/csv/${name}`);
+  const local = path.join(dest, 'zip', name);
+  const b = fs.existsSync(local) ? fs.readFileSync(local) : await get(`${BASE}/${year}/csv/${name}`);
   if (sha256(b) !== e.sha256 || b.length !== e.bytes) throw new Error(`${name} が inputs.json と違う`);
   fs.writeFileSync(path.join(dest, 'zip', name), b);
 });
@@ -61,7 +63,8 @@ for (const d of docs) {
   const year = d.documentId.slice(0, 4);
   const dir = path.join(dest, 'xml', `mof_${year}`, 'xml');
   fs.mkdirSync(dir, { recursive: true });
-  const menu = await get(`${BASE}/${year}/html/${d.documentId}menu.html`);
+  const menuPath = path.join(dir, `${d.documentId}menu.html`);
+  const menu = fs.existsSync(menuPath) ? fs.readFileSync(menuPath) : await get(`${BASE}/${year}/html/${d.documentId}menu.html`);
   if (sha256(menu) !== d.menuSha256) throw new Error(`${d.documentId}: 目次の SHA-256 が記録と違う`);
   fs.writeFileSync(path.join(dir, `${d.documentId}menu.html`), menu);
   const files = parseMenuXmlFileNames(decodeEucJpMenu(menu).text);
