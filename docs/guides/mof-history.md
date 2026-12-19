@@ -18,6 +18,8 @@ npm run build:data
 - 読む帳票: 当初予算 `11001`（一般）・`12001`（特別）、補正予算 `21xxx`（一般）・`22xxx`（特別）（`xxx` は回）、決算 `77001`（一般）・`78001`（特別）。政府関係機関の帳票（`13001`・`23001`・`76001`）は読まない。歳入の表（`a.csv`）は読まない。
 - 出力は `mof-archive/{年度}/`。補正が年度に複数回あるときは、第 1 回が `kou-{general,special}-hosei.csv`・`moku-…`、第 2 回以降が `…-hosei-2.csv`、`…-hosei-3.csv`。
 
+- 元ファイルの取得から tar.gz までは `scripts/datasets/mof-history-v0/`（`fetch.ts`: zip と予算書【XML版】の目次・XML を `www.bb.mof.go.jp` から取る。`build.sh`: 上の build の 3 つと `package-history.ts`）。リリースに置くのは GitHub Actions のワークフロー `dataset-release`（`web-publish.md` の「Actions でデータセットを作る」）。
+
 ## 確かめたこと
 
 | 確認 | 結果 |

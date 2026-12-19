@@ -5,7 +5,8 @@
 | データセット | 元ファイル | 作り方 |
 |---|---|---|
 | `gyoukaku-v0` | www.gyoukaku.go.jp の Excel 10 個（`datasets/gyoukaku-v0/inputs.json`） | 変換・名前を伏せる処理・manifest・確認の数・`package-gyoukaku.ts`（`docs/guides/gyoukaku.md`） |
-| `rs-v0` | rssystem.go.jp の ZIP（版ごとに 15 本、`datasets/rs-v0/inputs.json`） | `package-rs.ts`（1-2・2-1・2-2 を手を加えずに） |
+| `rs-v0` | rssystem.go.jp の ZIP（`datasets/rs-v0/inputs.json`。使うのは版ごとに 1-2・2-1・2-2 の 3 本）。Actions からは取れないので、ブランチ `inputs/rs-v0` に置く（下） | `package-rs.ts`（1-2・2-1・2-2 を手を加えずに） |
+| `mof-history-v0` | www.bb.mof.go.jp の CSV の zip 66 本（`inputs.json`）と、予算書【XML版】の目次と XML 7,599 件（`jikou-inputs.json`・`jikou-hosei-inputs.json`。約 190 MB、取るのに約 8 分）。Actions からは取れないので、ブランチ `inputs/mof-history-v0` に置く（下） | `mof-archive-cli.ts`・`mof-jikou-cli.ts`・`mof-jikou-hosei-cli.ts`（突き合わせに基準データ `reference-v0` をリリースから取る）・`package-history.ts`（`docs/guides/mof-history.md`） |
 
 ## 決まり（データセットを足すとき）
 
@@ -16,6 +17,18 @@
 - `datasets/terms.json` で、元のサイトの利用条件が公開してよい状態でなければ止まること（各 `package-*.ts` が確かめる）。
 - 足したら、ワークフローの `dataset` の `options` に名前を足す。
 
+## RS の ZIP のブランチ（`inputs/rs-v0`）
+
+rssystem.go.jp は、GitHub Actions のサーバーには、ZIP の URL にもサイトのページ（HTML、200）を返す（2026-12-19。日本からは同じ URL で ZIP が取れる）。そのため、日本から取った ZIP を、手を加えずに、ブランチ `inputs/rs-v0`（main と履歴を共有しない）に `<版>/<ZIP の名前>` で置く。`fetch.sh` は、そのブランチの ZIP を `inputs.json` と照合して使う。
+
+- 置く ZIP は、版ごとに 1-2・2-1・2-2 の 3 本（2026-12-19 に 2025・2026 年度版の 6 本、計 13 MB）。
+- サイトが出し直したら: 日本から取った新しい ZIP をブランチにコミットして push し、ワークフローを `refresh_inputs` を入れて動かす（`inputs.json` の 3 本ずつの記録が書き直され、PR に入る。ほかの 12 本の記録は古いまま）。版を足すときは、`inputs.json` の `editions` に版を足す変更を先に入れる。
+- 取り方: `python3 -I scripts/datasets/rs-v0/fetch.py datasets/rs-v0/inputs.json <保存先> --only 1-2,2-1,2-2`（`<保存先>/_zips/<版>/` に ZIP が残る）。
+
+## 予算書・決算書の元ファイルのブランチ（`inputs/mof-history-v0`）
+
+www.bb.mof.go.jp も、GitHub Actions のサーバーには、ある zip に 404 を返す（2026-12-19。日本からは取れる）。そのため、日本から `fetch.ts` で取った元ファイル（`zip/`・`xml/`）を、手を加えずに `mof-history-inputs.tar.gz`（2026-12-19 に 23 MB）にまとめて、ブランチ `inputs/mof-history-v0` に置く。`fetch.sh` が保存先に展開し、`fetch.ts` と各 CLI の build が記録と照合する。元ファイルを足したら（年度を足すなど）、記録（`record`）を main に入れ、tar.gz を作り直してブランチにコミットする。
+
 ## これから足すもの（予定）
 
-予算書・決算書などの予算系のデータ（`reference-v0`・`mof-history-v0` など）も、同じ決まりで足せる。今は手作業でリリースしている（`docs/guides/web-publish.md`）。
+基準データ（`reference-v0`）など、ほかの予算系のデータも、同じ決まりで足せる。今は手作業でリリースしている（`docs/guides/web-publish.md`）。
