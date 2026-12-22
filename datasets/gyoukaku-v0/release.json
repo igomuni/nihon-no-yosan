@@ -1,8 +1,8 @@
 {
- "tag": "dataset-gyoukaku-v0-r4",
+ "tag": "dataset-gyoukaku-v0-r5",
  "asset": "gyoukaku-v0.tar.gz",
- "sha256": "80be22425bf7857c0eadac82608e555d5978bd2ffa9e11e68795bfd2c9c7cc3e",
- "bytes": 64929399,
- "manifestSha256": "a0fcad0a5c851b270f2874620040a6f12999b5af0f1d5b3cb9aacf7a96c753e3",
+ "sha256": "d38ecccf24a17b1f298595ed3f105f95693dfa5fde14201530abbc592042b31d",
+ "bytes": 64929641,
+ "manifestSha256": "35b09e093f5b9e48fd338e283d1cb11bf0b204aaefcb605e5346db56b8bd981a",
  "files": 61
 }
