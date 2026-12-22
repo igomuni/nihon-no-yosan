@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { normalizeRsText } from './csv.ts';
-import { assertSpendColumns, hasNoCorpNumber, redactSpend, REDACT_MARK, type SpendKey } from './rs-spend-redact.ts';
+import { assertSpendColumns, hasNoCorpNumber, placeMasker, redactSpend, REDACT_MARK, type SpendKey } from './rs-spend-redact.ts';
 import type { Rec } from './csv.ts';
 import type { PayeeNameLists } from './payee-name.ts';
 
 // 人の名前は、すべて架空のもの
-const lists: PayeeNameLists = { municipalities: new Set(['高山市', '岐阜県高山市']), reviewed: new Set() };
+const lists: PayeeNameLists = { municipalities: new Set(['高山市', '岐阜県高山市']), reviewed: new Set(), maskedPlaces: [] };
 
 const empty = (): Record<SpendKey, Rec[]> => ({ '5-1': [], '5-2': [], '5-3': [], '5-4': [] });
 const r51 = (name: string, corp: string, extra: Rec = {}): Rec => ({ 府省庁: '厚生労働省', 支出先名: name, 法人番号: corp, 所在地: '東京都千代田区', 契約概要: '', ...extra });
@@ -91,6 +91,43 @@ describe('redactSpend', () => {
     expect(o.tables['5-1'][0]!['支出先名']).toBe(REDACT_MARK);
     expect(o.tables['5-1'][1]!['契約概要']).toBe('見本太郎の件');
     expect(o.report.freeTextNamesExcludedAsGeneric).toBe(1);
+  });
+});
+
+describe('場所の一覧（maskedPlaces）', () => {
+  const M = REDACT_MARK;
+  const places: PayeeNameLists = {
+    ...lists,
+    maskedPlaces: [
+      { column: '支出先名', corp: '6666666666666', masked: M },
+      { column: '支出先名', corp: '', masked: `株式会社見本組${M}` },
+      { column: '自由記述', corp: '7777777777777', masked: M },
+      { column: '自由記述', corp: '', masked: `見本装置の研究開発(${M})` },
+      { column: '自由記述', corp: '', masked: `航空券(${M} 見本博物館)、${M}氏` },
+      { column: '所在地', corp: '', masked: `東京都見本区1番地${M}方` },
+    ],
+  };
+  const t = empty();
+  t['5-1'] = [
+    r51('山田太郎', '6666666666666', { 契約概要: '見本装置の研究開発(鈴木 花子)', 所在地: '東京都見本区1番地山田太郎方' }),
+    r51('見本次郎', '7777777777777', { 契約概要: '見本装置の研究開発(第2期)' }), // 番号の違う行と、名前の形でない注記には当てない
+    r51('株式会社見本組山田 太郎', '7777777777777', { 契約概要: '航空券(Hanako Suzuki 見本博物館)、山田氏' }),
+    r51('株式会社見本組東京支店', '7777777777777', { 契約概要: '人件費等', 事業を行う上での役割: '鈴木 花子' }),
+  ];
+  const o = redactSpend(t, { lists: places });
+  it('一覧に当たるセルだけを、伏せたあとの文にする', () => {
+    expect(o.tables['5-1'].map(r => r['支出先名'])).toEqual([M, '見本次郎', `株式会社見本組${M}`, '株式会社見本組東京支店']);
+    expect(o.tables['5-1'].map(r => r['契約概要'])).toEqual([`見本装置の研究開発(${M})`, '見本装置の研究開発(第2期)', `航空券(${M} 見本博物館)、${M}氏`, '人件費等']);
+    expect(o.tables['5-1'][3]!['事業を行う上での役割']).toBe(M);
+    expect(o.tables['5-1'][0]!['所在地']).toBe(`東京都見本区1番地${M}方`);
+    expect(o.report.stat['5-1']!.placeCells).toBe(6);
+  });
+  it('もう一度通しても、変わらない', () => {
+    expect(redactSpend(o.tables, { lists: places }).tables).toEqual(o.tables);
+  });
+  it('伏せる所の無い文と、短くて法人番号の無い文は、止まる', () => {
+    expect(() => placeMasker([{ column: '自由記述', corp: '', masked: '見本の文だけ' }])).toThrow('伏せる所');
+    expect(() => placeMasker([{ column: '支出先名', corp: '', masked: M }])).toThrow('法人番号');
   });
 });
 

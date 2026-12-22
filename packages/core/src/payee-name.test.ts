@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { EMPTY_PAYEE_LISTS, isAnonymousLabel, isMunicipality, isNonPersonalName, isSearchablePerson, judgePayeeName, payeeCore, personParts, type PayeeNameLists } from './payee-name.ts';
 
 // 人の名前は、すべて架空のもの
-const lists: PayeeNameLists = { municipalities: new Set(['高山市', '岐阜県高山市', '新温泉町', '兵庫県新温泉町']), reviewed: new Set(['アサヒ堂', '見本陶器店']) };
+const lists: PayeeNameLists = { municipalities: new Set(['高山市', '岐阜県高山市', '新温泉町', '兵庫県新温泉町']), reviewed: new Set(['アサヒ堂', '見本陶器店']), maskedPlaces: [] };
 const action = (n: string, known = false, hasCorp = false): string => judgePayeeName(n, lists, known, hasCorp).action;
 const persons = (n: string): string[] => personParts(n).map(p => p.person);
 

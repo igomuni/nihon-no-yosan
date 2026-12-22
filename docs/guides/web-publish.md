@@ -50,7 +50,7 @@ RS の支出先の CSV（5-1〜5-4）を、個人名の可能性がある名前�
 
 - **作り方:** `node packages/pipeline/src/migrate/package-rs-spend.ts data/download/rs datasets/terms.json <出力ディレクトリ> <タグ> [版（既定 2025,2026）]`（第 1 引数は、`2025/`・`2026/` を持つ親のディレクトリ。約 20 秒）。`terms.json` で `rssystem.go.jp` と `houjin-bangou.nta.go.jp` が、どちらも本文を読んだ（`page-read`）PDL1.0 でなければ止まる。出力は `manifest.json`・`rs-spend-v0.tar.gz`・`release.json`・`kept-names-without-corp-number.txt`（確認用。tar.gz には入れない）。
 - **置くもの:** 版（2025 年度版・2026 年度版）ごとに 4 ファイルと `manifest.json`（計 9 ファイル、15.7 MB（tar.gz）。tar.gz の中は `2025/`・`2026/`）。サイトの配布物から、見出しとセルの NFKC・前後の空白の除去と、伏せ字をして作る（元号は変えない。伏せる名前は版ごとに別々に決める）。`manifest.json` は `datasets/rs-spend-v0/manifest.json` に置く。
-- **公開:** Releases（タグ `dataset-rs-spend-v0-r3`、2026-12-02。前は `dataset-rs-spend-v0`・`-r2`）に置いた。`release.json` は `datasets/rs-spend-v0/`。tar.gz の SHA-256 は、リリースに置いたものを正とする。中身を出し直すときは、タグを変える。
+- **公開:** Releases に置いた。タグの履歴: `dataset-rs-spend-v0`・`-r2`・`-r3`（2026-12-02。この 3 つは、伏せ残しがあったので 2026-12-22 にリリースを消した。タグは残る）→ `-r4`（2026-12-22。伏せ字を、個人の氏名だけにした）→ `-r5`（2026-12-22。規則で見つからない氏名 13 セルを伏せた）。`release.json` は `datasets/rs-spend-v0/`。tar.gz の SHA-256 は、リリースに置いたものを正とする。中身を出し直すときは、タグを変える。
 - **GitHub Actions で作る（ふつうはこちら）:** 下の「Actions でデータセットを作る」（`dataset` に `rs-spend-v0`）。名前を伏せるところまでは作業環境で行い、Actions は、伏せたあとの tar.gz を確かめてリリースする（`scripts/datasets/README.md` の「RS の支出先のブランチ」）。
 
 ## 昔の行政事業レビューのデータ（`gyoukaku-v0`）
@@ -62,7 +62,7 @@ RS の支出先の CSV（5-1〜5-4）を、個人名の可能性がある名前�
 - **照合:** 作った tar.gz を展開し、`verify.ts` で manifest と全件一致することを確かめた（2026-12-19）。
 - **GitHub Actions で作る（ふつうはこちら）:** 下の「Actions でデータセットを作る」（`dataset` に `gyoukaku-v0`）。
 - **CI:** `pages.yml` が、タグから tar.gz をダウンロードし、SHA-256 を `release.json` と照合し、`data/dataset/gyoukaku-v0/` に展開して、`verify.ts` で manifest と全件照合してから、`npm run build:data` に渡す。
-- **タグの履歴:** `dataset-gyoukaku-v0`（2026-12-19）→ `dataset-gyoukaku-v0-r2`（2026-12-19。1-2 に前の版の番号の 2 列を足した。ほかの表は変わらない） → `dataset-gyoukaku-v0-r3`（2026-12-19。2014 年度版の、金額の欄に別の単位で書いたとみられる 21 か所を、補正一覧 `datasets/gyoukaku-v0/corrections.csv` で直した。全版の 2-1 に `旧DB:補正` の列を足した。1-2・2-2・支出先の表は変わらない）。
+- **タグの履歴:** `dataset-gyoukaku-v0`（2026-12-19）→ `dataset-gyoukaku-v0-r2`（2026-12-19。1-2 に前の版の番号の 2 列を足した。ほかの表は変わらない） → `dataset-gyoukaku-v0-r3`（2026-12-19。2014 年度版の、金額の欄に別の単位で書いたとみられる 21 か所を、補正一覧 `datasets/gyoukaku-v0/corrections.csv` で直した。全版の 2-1 に `旧DB:補正` の列を足した。1-2・2-2・支出先の表は変わらない）→ `dataset-gyoukaku-v0-r4`（2026-12-22。支出先の伏せ字を、個人の氏名だけにした）→ `dataset-gyoukaku-v0-r5`（2026-12-22。規則で見つからない氏名 71 セルを伏せた。ほかは変わらない）。最初の 3 つのリリースは、伏せ残しがあったので 2026-12-22 に消した（タグは残る）。
 - **中身を出し直すときは、タグを変える**。**順序:** Releases に置いてから、`release.json` をコミットした変更を `main` に入れる（置く前に入れると、`main` に入るたびに動く CI がダウンロードに失敗する）。
 - **出典:** 「出典：行政改革・効率化推進事務局ホームページ（https://www.gyoukaku.go.jp/index.html）の「行政事業レビューシートの主要事項のデータベース」を加工して作成」。利用条件は `https://www.gyoukaku.go.jp/riyoukiyaku/riyoukiyaku.html`（PDL1.0 に準拠）。
 
