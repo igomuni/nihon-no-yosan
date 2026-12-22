@@ -38,7 +38,8 @@
      "namePartMaskedRows": 17,
      "addrMasked": 196,
      "freeCellsChanged": 36,
-     "freeReplacements": 36
+     "freeReplacements": 36,
+     "placeCells": 5
     },
     "5-2": {
      "rows": 23381,
@@ -46,7 +47,8 @@
      "namePartMaskedRows": 0,
      "addrMasked": 0,
      "freeCellsChanged": 14,
-     "freeReplacements": 14
+     "freeReplacements": 14,
+     "placeCells": 0
     },
     "5-3": {
      "rows": 33581,
@@ -54,7 +56,8 @@
      "namePartMaskedRows": 1,
      "addrMasked": 0,
      "freeCellsChanged": 10,
-     "freeReplacements": 12
+     "freeReplacements": 12,
+     "placeCells": 3
     },
     "5-4": {
      "rows": 9716,
@@ -62,7 +65,8 @@
      "namePartMaskedRows": 0,
      "addrMasked": 1,
      "freeCellsChanged": 0,
-     "freeReplacements": 0
+     "freeReplacements": 0,
+     "placeCells": 0
     }
    }
   },
@@ -82,7 +86,8 @@
      "namePartMaskedRows": 12,
      "addrMasked": 111,
      "freeCellsChanged": 46,
-     "freeReplacements": 46
+     "freeReplacements": 46,
+     "placeCells": 2
     },
     "5-2": {
      "rows": 24499,
@@ -90,7 +95,8 @@
      "namePartMaskedRows": 0,
      "addrMasked": 0,
      "freeCellsChanged": 13,
-     "freeReplacements": 13
+     "freeReplacements": 13,
+     "placeCells": 0
     },
     "5-3": {
      "rows": 34671,
@@ -98,7 +104,8 @@
      "namePartMaskedRows": 0,
      "addrMasked": 0,
      "freeCellsChanged": 11,
-     "freeReplacements": 16
+     "freeReplacements": 16,
+     "placeCells": 3
     },
     "5-4": {
      "rows": 9831,
@@ -106,15 +113,16 @@
      "namePartMaskedRows": 0,
      "addrMasked": 7,
      "freeCellsChanged": 0,
-     "freeReplacements": 0
+     "freeReplacements": 0,
+     "placeCells": 0
     }
    }
   }
  },
  "files": {
   "2025/5-1_RS_2025_支出先_支出情報.csv": {
-   "sha256": "07e839e0f228d36578805a908afcca9665dc7acba6b5a40ce3f8e098e7461be6",
-   "bytes": 49719882,
+   "sha256": "53d62192960585910dc08c991defc7432bc4937d20edbebbd8d9878eb08d9915",
+   "bytes": 49720044,
    "rows": 100128
   },
   "2025/5-2_RS_2025_支出先_支出ブロックのつながり.csv": {
@@ -123,8 +131,8 @@
    "rows": 23381
   },
   "2025/5-3_RS_2025_支出先_費目・使途.csv": {
-   "sha256": "4ab33b4ad765b934651780396b87e211b1bbcac4c977bbb4335099fdaa91e814",
-   "bytes": 12597772,
+   "sha256": "74af769afc7b79841b1169b6e0cf8ab38d652c96ef949cf1eda9936c694ca82a",
+   "bytes": 12598032,
    "rows": 33581
   },
   "2025/5-4_RS_2025_支出先_国庫債務負担行為等による契約.csv": {
@@ -133,8 +141,8 @@
    "rows": 9716
   },
   "2026/5-1_RS_2026_支出先_支出情報.csv": {
-   "sha256": "6956f39e34990ddb58b8f6be592f26a5be69a6f50de0c94cd64ed756d77e1fb1",
-   "bytes": 51372668,
+   "sha256": "463ddc742054040b5731d5fc66c99e22c8212c45f0ed4bcd56263d6fd8779364",
+   "bytes": 51372731,
    "rows": 102475
   },
   "2026/5-2_RS_2026_支出先_支出ブロックのつながり.csv": {
@@ -143,8 +151,8 @@
    "rows": 24499
   },
   "2026/5-3_RS_2026_支出先_費目・使途.csv": {
-   "sha256": "7ee42089495fc73689c22442df1c61d12a82e86763c9531e686bbab888f1e22a",
-   "bytes": 13084239,
+   "sha256": "1e7a67a1cf5c3f65dbf428fdde35e425978d482e5f06d4f861593b9a1375e67b",
+   "bytes": 13084478,
    "rows": 34671
   },
   "2026/5-4_RS_2026_支出先_国庫債務負担行為等による契約.csv": {
