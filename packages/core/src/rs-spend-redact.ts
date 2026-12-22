@@ -1,13 +1,13 @@
 /**
  * RS の支出先の CSV（5-1・5-2・5-3・5-4）で、個人名の可能性がある名前を伏せる。仕様: docs/guides/rs-spend.md
  *
- * 規則: 法人番号が空、または 9 だけの行の支出先名は、次のどれかに当たるものだけ残し、ほかは置き換える。
- *   (1) 集計を示す語を含む  (2) 府省庁・都道府県の名前と完全に一致する  (3) 外国の組織を示す英語の語を含む
- *   (4) 組織・集計を示す語で終わる  (5) 同じ名前が、法人番号のある行にも出てくる
- * 置き換えた名前は、ほかの自由記述の列にも出てくれば、その部分を置き換える（3 字以上で、出現が 20 回未満のものだけ）。
- * 法人番号がない行の所在地は、置き換える。
+ * - 法人番号が空、または 9 だけの行の支出先名は、出してよいと言えるもの（団体・自治体・公開元が匿名にした名前・集計や費目。`payee-name.ts`）だけ残し、ほかは置き換える。
+ * - 組織名のうしろに人の名前が付くもの（「〇〇協会 会長 姓名」）は、人の名前の部分だけ置き換える（法人番号のある行も）。
+ * - 自由記述の列は、伏せた名前のうち、人の名前の形をしたものか、6 字以上のものだけを探して置き換える（3 字以上で、出現が 20 回未満のもの）。
+ * - 法人番号がない行の所在地は、置き換える。
  */
 import type { Rec } from './csv.ts';
+import { judgePayeeName, isSearchablePerson, payeeCore, type PayeeJudgement, type PayeeNameLists } from './payee-name.ts';
 
 /** 置き換えた箇所に入れる文字 */
 export const REDACT_MARK = '非表示（個人名の可能性あり）';
@@ -51,16 +51,6 @@ export function assertSpendColumns(key: SpendKey, header: readonly string[]): vo
   if (missing.length > 0) throw new Error(`${key} に、名前を伏せる列が無い（列の名前が変わった可能性）: ${missing.join('、')}`);
 }
 
-/** 集計を示す語 */
-const AGGREGATE = /受給者|被保険者|患者|生徒|学生|児童|世帯|国民|職員|従業員|労働者|事業者|利用者|申請者|対象者|その他|まとめ|各種|多数|個人$|個人（|個人\(/;
-/** 組織・集計を示す語で終わる（かっこで終わるものも） */
-const ORG_END = /(等|ほか|など|局|省|庁|機関|借入金|返済|経費|事業所|事務所|支局|支店|営業所|出張所|本部|本社|工場|団体|法人|会社|大学|学校|病院|機構|協会|組合|連合|政府|軍|共同体|連盟|企業体|JV)[)）]?$/;
-/** 外国の組織を示す英語の語（語として単独で出てくるもの。前後が文字・数字・_ のときは当たらない） */
-const FOREIGN_ORG = /(?<![\p{L}\p{N}_])(Inc|Ltd|Corp|Corporation|LLC|Co|Company|University|Bank|Organization|Organisation|Association|Foundation|Institute|Ministry|Agency|Programme|Program|Fund|Council|Union|Nations|Commission|GmbH|Limited)(?![\p{L}\p{N}_])/iu;
-const PREFECTURES = new Set(
-  '北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県'.split(' '),
-);
-
 /** 自由記述の列に 20 回以上出る名前は、「ほか」「旅費」のような一般の語とみなして、自由記述の置き換えに使わない */
 export const GENERIC_FREQUENCY = 20;
 /** 自由記述の置き換えに使う名前の最小の長さ */
@@ -77,94 +67,149 @@ export interface SpendRedactReport {
   maskedDistinctNames: number;
   freeTextNamesExcludedAsGeneric: number;
   freeTextNamesUsed: number;
-  /** 規則 5 で残す名前の数（`knownCorpNames` を渡したときは、それも含む） */
-  corpNamesKeptByRule5: number;
+  /** 組織名のうしろの、人の名前の部分だけを伏せた名前の数 */
+  partMaskedDistinctNames: number;
+  /** 法人番号のある行に出る名前の数（`knownCorpNames` を渡したときは、それも含む）。法人番号のない行に出ても、団体の名前とみなす */
+  corpNames: number;
   /** 渡された `knownCorpNames` の数（渡したときだけ） */
   knownCorpNames?: number;
   keptDistinctNamesWithoutCorpNumber: number;
   keptRowsWithoutCorpNumber: number;
-  stat: Record<string, { rows: number; nameMaskedRows: number; addrMasked: number; freeCellsChanged: number; freeReplacements: number }>;
+  stat: Record<string, { rows: number; nameMaskedRows: number; namePartMaskedRows: number; addrMasked: number; freeCellsChanged: number; freeReplacements: number }>;
 }
 
 export interface SpendRedaction {
   /** 5-1・5-2・5-3・5-4 の行を、伏せた行にする（元の行は変えない） */
   tables: Record<SpendKey, Rec[]>;
   report: SpendRedactReport;
-  /** 法人番号がなく、置き換えずに残した名前と行数（多い順。確認用） */
+  /** 法人番号がなく、置き換えずに残した名前と行数（多い順。確認用。一部だけ伏せたものは、伏せたあとの形） */
   keptNames: [string, number][];
 }
 
 export interface SpendRedactOptions {
+  /** 市区町村の名前と、読んで個人名でないと確かめた名前（`datasets/payee-names/`）。渡し忘れると伏せすぎるので、必ず渡す */
+  lists: PayeeNameLists;
   /**
-   * 法人番号のある行に出る名前（規則 5）に足す、外から分かっている法人の名前。法人番号の列が無い・空の版（行革事務局の 2014・2015 年度版など）で、
+   * 法人番号のある行に出る名前に足す、外から分かっている法人の名前。法人番号の列が無い・空の版（行革事務局の 2014・2015 年度版など）で、
    * ほかの版で法人番号の付いていた名前を残すために使う。RS の支出先のデータセットでは使わない
    */
   knownCorpNames?: ReadonlySet<string>;
 }
 
+/** 自由記述で探すときの形（空白を詰めたもの。「姓 名」と「姓名」を同じに扱う） */
+const freeKey = (s: string): string => s.replace(/\s+/gu, '');
+
 /** 4 つの表を読み、伏せる名前を決めて、伏せた表を返す */
-export function redactSpend(input: Record<SpendKey, readonly Rec[]>, options: SpendRedactOptions = {}): SpendRedaction {
+export function redactSpend(input: Record<SpendKey, readonly Rec[]>, options: SpendRedactOptions): SpendRedaction {
   const trim = (s: string | undefined): string => (s ?? '').trim();
-  const ministries = new Set<string>();
-  for (const k of SPEND_KEYS) for (const r of input[k]) if (r['府省庁']) ministries.add(trim(r['府省庁']));
+  const NAME_KEYS = ['5-1', '5-3', '5-4'] as const;
 
   const corpNames = new Set<string>(options.knownCorpNames ?? []);
-  for (const k of ['5-1', '5-3', '5-4'] as const) {
+  for (const k of NAME_KEYS) {
     const c = NAME_COLS[k]!;
     for (const r of input[k]) {
       const n = trim(r[c.name]);
       if (n && !hasNoCorpNumber(r[c.corp])) corpNames.add(n);
     }
   }
-  const keep = (n: string): boolean =>
-    AGGREGATE.test(n) || ministries.has(n) || PREFECTURES.has(n) || FOREIGN_ORG.test(n) || ORG_END.test(n) || corpNames.has(n);
+  const ministries = new Set<string>();
+  for (const k of SPEND_KEYS) for (const r of input[k]) if (r['府省庁']) ministries.add(trim(r['府省庁']));
+
+  const cache = new Map<string, PayeeJudgement>();
+  const judge = (n: string, hasCorp: boolean): PayeeJudgement => {
+    const key = `${hasCorp ? 1 : 0}${n}`;
+    let j = cache.get(key);
+    if (!j) cache.set(key, (j = judgePayeeName(n, options.lists, corpNames.has(n) || ministries.has(n), hasCorp)));
+    return j;
+  };
+  const maskParts = (n: string, j: PayeeJudgement): string => {
+    let out = '';
+    let at = 0;
+    for (const p of j.persons) {
+      out += n.slice(at, p.index) + REDACT_MARK;
+      at = p.index + p.person.length;
+    }
+    return out + n.slice(at);
+  };
 
   const masked = new Set<string>();
+  const part = new Set<string>();
   const kept = new Map<string, number>();
-  for (const k of ['5-1', '5-3', '5-4'] as const) {
+  /** 自由記述で探す、人の名前 */
+  const persons = new Map<string, string>();
+  const addPerson = (s: string): void => {
+    const key = freeKey(s);
+    if ([...key].length >= FREE_MIN_LENGTH && !(persons.get(key) ?? '').includes(' ')) persons.set(key, s);
+  };
+  for (const k of NAME_KEYS) {
     const c = NAME_COLS[k]!;
     for (const r of input[k]) {
       const n = trim(r[c.name]);
-      if (!n || !hasNoCorpNumber(r[c.corp])) continue;
-      if (keep(n)) kept.set(n, (kept.get(n) ?? 0) + 1);
-      else masked.add(n);
+      if (!n) continue;
+      const noCorp = hasNoCorpNumber(r[c.corp]);
+      const j = judge(n, !noCorp);
+      if (j.action === 'mask') {
+        if (!masked.has(n) && isSearchablePerson(n)) addPerson(payeeCore(n).replace(/(?:氏|様)$/u, ''));
+        masked.add(n);
+        continue;
+      }
+      if (j.action === 'part' && !part.has(n)) {
+        part.add(n);
+        for (const p of j.persons) addPerson(p.person.trim());
+      }
+      if (noCorp) {
+        const shown = maskParts(n, j);
+        kept.set(shown, (kept.get(shown) ?? 0) + 1);
+      }
     }
   }
 
-  // 自由記述の置き換えに使う名前（長い順。出現が多い語は除く）
+  // 自由記述で探す名前（長い順。出現が多い語は除く）。英字の名前は、語の途中では当てない（「AI」が「AIST」に当たらないように）
   const esc = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const cand = [...masked].filter(n => [...n].length >= FREE_MIN_LENGTH).sort((a, b) => [...b].length - [...a].length);
+  const source = (s: string): string => {
+    const body = s.split(/\s+/u).map(esc).join('\\s*');
+    return `${/^[\p{Script=Latin}\p{N}]/u.test(s) ? '(?<![\\p{Script=Latin}\\p{N}])' : ''}${body}${/[\p{Script=Latin}\p{N}]$/u.test(s) ? '(?![\\p{Script=Latin}\\p{N}])' : ''}`;
+  };
+  const pattern = (keys: readonly string[]): RegExp | null => (keys.length > 0 ? new RegExp(keys.map(x => source(persons.get(x)!)).join('|'), 'gu') : null);
+  const cand = [...persons.keys()].sort((a, b) => [...b].length - [...a].length || (a < b ? -1 : 1));
   const freq = new Map<string, number>();
-  if (cand.length > 0) {
-    const pat0 = new RegExp(cand.map(esc).join('|'), 'g');
+  const pat0 = pattern(cand);
+  if (pat0) {
     for (const k of SPEND_KEYS) {
-      for (const r of input[k]) for (const col of FREE_COLS[k]) for (const m of (r[col] ?? '').matchAll(pat0)) freq.set(m[0], (freq.get(m[0]) ?? 0) + 1);
+      for (const r of input[k])
+        for (const col of FREE_COLS[k]) for (const m of (r[col] ?? '').matchAll(pat0)) freq.set(freeKey(m[0]), (freq.get(freeKey(m[0])) ?? 0) + 1);
     }
   }
-  const generic = cand.filter(n => (freq.get(n) ?? 0) >= GENERIC_FREQUENCY);
-  const genericSet = new Set(generic);
-  const names = cand.filter(n => !genericSet.has(n));
-  const pat = names.length > 0 ? new RegExp(names.map(esc).join('|'), 'g') : null;
+  const names = cand.filter(n => (freq.get(n) ?? 0) < GENERIC_FREQUENCY);
+  const pat = pattern(names);
 
   const stat: SpendRedactReport['stat'] = {};
   const tables = {} as Record<SpendKey, Rec[]>;
   for (const k of SPEND_KEYS) {
-    const s = (stat[k] = { rows: 0, nameMaskedRows: 0, addrMasked: 0, freeCellsChanged: 0, freeReplacements: 0 });
+    const s = (stat[k] = { rows: 0, nameMaskedRows: 0, namePartMaskedRows: 0, addrMasked: 0, freeCellsChanged: 0, freeReplacements: 0 });
     const c = NAME_COLS[k];
     tables[k] = input[k].map(src => {
       const row: Rec = { ...src };
       s.rows++;
-      if (c && hasNoCorpNumber(row[c.corp])) {
+      if (c) {
         const n = trim(row[c.name]);
-        if (n && masked.has(n)) {
-          row[c.name] = REDACT_MARK;
-          s.nameMaskedRows++;
-        }
-        for (const a of c.addr)
-          if (trim(row[a])) {
-            row[a] = REDACT_MARK;
-            s.addrMasked++;
+        const noCorp = hasNoCorpNumber(row[c.corp]);
+        if (n) {
+          const j = judge(n, !noCorp);
+          if (j.action === 'mask') {
+            row[c.name] = REDACT_MARK;
+            s.nameMaskedRows++;
+          } else if (j.action === 'part') {
+            row[c.name] = maskParts(n, j);
+            s.namePartMaskedRows++;
           }
+        }
+        if (noCorp)
+          for (const a of c.addr)
+            if (trim(row[a])) {
+              row[a] = REDACT_MARK;
+              s.addrMasked++;
+            }
       }
       for (const col of FREE_COLS[k]) {
         const v = row[col] ?? '';
@@ -187,9 +232,10 @@ export function redactSpend(input: Record<SpendKey, readonly Rec[]>, options: Sp
     report: {
       marker: REDACT_MARK,
       maskedDistinctNames: masked.size,
-      freeTextNamesExcludedAsGeneric: generic.length,
+      partMaskedDistinctNames: part.size,
+      freeTextNamesExcludedAsGeneric: cand.length - names.length,
       freeTextNamesUsed: names.length,
-      corpNamesKeptByRule5: corpNames.size,
+      corpNames: corpNames.size,
       ...(options.knownCorpNames ? { knownCorpNames: options.knownCorpNames.size } : {}),
       keptDistinctNamesWithoutCorpNumber: kept.size,
       keptRowsWithoutCorpNumber: [...kept.values()].reduce((a, b) => a + b, 0),

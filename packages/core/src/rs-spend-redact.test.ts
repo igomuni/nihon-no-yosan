@@ -2,6 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { normalizeRsText } from './csv.ts';
 import { assertSpendColumns, hasNoCorpNumber, redactSpend, REDACT_MARK, type SpendKey } from './rs-spend-redact.ts';
 import type { Rec } from './csv.ts';
+import type { PayeeNameLists } from './payee-name.ts';
+
+// 人の名前は、すべて架空のもの
+const lists: PayeeNameLists = { municipalities: new Set(['高山市', '岐阜県高山市']), reviewed: new Set() };
 
 const empty = (): Record<SpendKey, Rec[]> => ({ '5-1': [], '5-2': [], '5-3': [], '5-4': [] });
 const r51 = (name: string, corp: string, extra: Rec = {}): Rec => ({ 府省庁: '厚生労働省', 支出先名: name, 法人番号: corp, 所在地: '東京都千代田区', 契約概要: '', ...extra });
@@ -21,22 +25,22 @@ describe('redactSpend', () => {
     r51('山田太郎', ''),
     r51('山田太郎', '9999999999999'),
     r51('株式会社甲', '1111111111111'),
-    r51('株式会社甲', ''), // 規則 5: 法人番号のある行にも出る名前は残す
-    r51('受給者（一括）', ''), // 規則 1
-    r51('九州防衛局', ''), // 規則 4
-    r51('東京都', ''), // 規則 2（都道府県）
-    r51('厚生労働省', ''), // 規則 2（府省庁）
-    r51('World Bank', ''), // 規則 3
+    r51('株式会社甲', ''), // 法人番号のある行にも出る名前は残す
+    r51('受給者(一括)', ''), // 集計
+    r51('九州防衛局', ''), // 機関
+    r51('東京都', ''), // 自治体
+    r51('厚生労働省', ''), // 府省庁
+    r51('World Bank', ''), // 外国の組織を示す英語の語
     r51('Incorporated大郎', ''), // 英語の語は単独でないと当たらない → 伏せる
     r51('鈴木花子', '', { 契約概要: '鈴木花子への委託' }),
     r51('法人あり', '2222222222222', { 契約概要: '山田太郎のほか' }),
   ];
   input['5-2'] = [{ 府省庁: '厚生労働省', 支出元の支出先ブロック名: '山田太郎', 支出先の支出先ブロック名: 'A', 資金の流れの補足情報: '', 国自らが支出する間接経費の項目: '' }];
-  const out = redactSpend(input);
+  const out = redactSpend(input, { lists });
   const names = out.tables['5-1'].map(r => r['支出先名']);
 
   it('個人名らしい名前を置き換え、集計・機関・法人番号のある名前は残す', () => {
-    expect(names).toEqual([REDACT_MARK, REDACT_MARK, '株式会社甲', '株式会社甲', '受給者（一括）', '九州防衛局', '東京都', '厚生労働省', 'World Bank', REDACT_MARK, REDACT_MARK, '法人あり']);
+    expect(names).toEqual([REDACT_MARK, REDACT_MARK, '株式会社甲', '株式会社甲', '受給者(一括)', '九州防衛局', '東京都', '厚生労働省', 'World Bank', REDACT_MARK, REDACT_MARK, '法人あり']);
   });
   it('法人番号がない行の所在地は置き換え、ある行は残す', () => {
     const a = out.tables['5-1'].map(r => r['所在地']);
@@ -56,12 +60,30 @@ describe('redactSpend', () => {
     expect(out.report.maskedDistinctNames).toBe(3);
     expect(out.report.stat['5-1']!.nameMaskedRows).toBe(4);
   });
+  it('自治体と、公開元が匿名にした名前は残す', () => {
+    const t = empty();
+    t['5-1'] = ['高山市', '岐阜県高山市', '個人A', '委員B'].map(n => r51(n, ''));
+    expect(redactSpend(t, { lists }).tables['5-1'].map(r => r['支出先名'])).toEqual(['高山市', '岐阜県高山市', '個人A', '委員B']);
+  });
+  it('組織名のうしろの姓名は、その部分だけ伏せる（法人番号のある行も）。自由記述では、空白の有無が違っても伏せる', () => {
+    const t = empty();
+    t['5-1'] = [r51('見本協会 会長 山田 太郎', ''), r51('学校法人見本学園 理事長 鈴木花子', '4444444444444', { 契約概要: '山田太郎による講演' })];
+    const o = redactSpend(t, { lists });
+    expect(o.tables['5-1'].map(r => r['支出先名'])).toEqual([`見本協会 会長 ${REDACT_MARK}`, `学校法人見本学園 理事長 ${REDACT_MARK}`]);
+    expect(o.tables['5-1'][1]!['契約概要']).toBe(`${REDACT_MARK}による講演`);
+    expect(o.report.stat['5-1']).toMatchObject({ nameMaskedRows: 0, namePartMaskedRows: 2, freeReplacements: 1 });
+  });
+  it('自由記述の語を、途中で切らない（団体・匿名の名前や、短い語、英字の語の一部では置き換えない）', () => {
+    const t = empty();
+    t['5-1'] = [r51('会社A', ''), r51('見本刑務所', ''), r51('泉', ''), r51('Taro Mi', ''), r51('株式会社丙', '5555555555555', { 契約概要: '株式会社AIST Solutions、見本刑務所職員宿舎改修、泉水調査、Taro Mihon館' })];
+    expect(redactSpend(t, { lists }).tables['5-1'][4]!['契約概要']).toBe('株式会社AIST Solutions、見本刑務所職員宿舎改修、泉水調査、Taro Mihon館');
+  });
   it('自由記述に 20 回以上出る語は、一般の語として自由記述では置き換えない', () => {
     const many = empty();
-    many['5-1'] = [r51('あいう', ''), ...Array.from({ length: 20 }, () => r51('株式会社乙', '3333333333333', { 契約概要: 'あいうの件' }))];
-    const o = redactSpend(many);
+    many['5-1'] = [r51('見本太郎', ''), ...Array.from({ length: 20 }, () => r51('株式会社乙', '3333333333333', { 契約概要: '見本太郎の件' }))];
+    const o = redactSpend(many, { lists });
     expect(o.tables['5-1'][0]!['支出先名']).toBe(REDACT_MARK);
-    expect(o.tables['5-1'][1]!['契約概要']).toBe('あいうの件');
+    expect(o.tables['5-1'][1]!['契約概要']).toBe('見本太郎の件');
     expect(o.report.freeTextNamesExcludedAsGeneric).toBe(1);
   });
 });
@@ -72,9 +94,9 @@ describe('redactSpend on full-width (September) input', () => {
     raw['5-1'] = [r51('ＡＡＩＣ\u3000Ｐａｒｔｎｅｒｓ\u3000Ａｆｒｉｃａ\u3000Ｌｉｍｉｔｅｄ', ''), r51('山田太郎', '')];
     const norm = empty();
     norm['5-1'] = raw['5-1'].map(r => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, normalizeRsText(v)])));
-    expect(redactSpend(norm).tables['5-1'].map(r => r['支出先名'])).toEqual(['AAIC Partners Africa Limited', REDACT_MARK]);
+    expect(redactSpend(norm, { lists }).tables['5-1'].map(r => r['支出先名'])).toEqual(['AAIC Partners Africa Limited', REDACT_MARK]);
     // 正規化しないと、全角の英字は規則（英語の組織語）に当たらず、伏せすぎになる
-    expect(redactSpend(raw).tables['5-1'][0]!['支出先名']).toBe(REDACT_MARK);
+    expect(redactSpend(raw, { lists }).tables['5-1'][0]!['支出先名']).toBe(REDACT_MARK);
   });
 });
 

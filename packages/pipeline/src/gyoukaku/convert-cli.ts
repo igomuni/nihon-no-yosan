@@ -19,6 +19,7 @@ import { createHash } from 'node:crypto';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { convertGk, GK_COLUMNS, type GkCorrection, type GkCorrectionUnit, GK_TABLE_KEYS, GK_TABLE_NAMES, hasNoCorpNumber, readGkHeaders, readRsCsv, redactSpend, renderCsv, type GkTableKey, type Rec, type SpendRedactReport } from '@nihon-no-yosan/core';
+import { readPayeeNameLists } from '../payee-lists.ts';
 import { GK_SOURCES, readGkSheet } from './sources.ts';
 
 const [mode, rawDir, recordPath, ...rest] = process.argv.slice(2);
@@ -128,6 +129,7 @@ if (mode === 'record') {
   const outDir = rawDir;
   const years = recordPath ? recordPath.split(',').map(Number) : GK_SOURCES.map(s => s.year);
   const read = (year: number, k: GkTableKey): Rec[] => readRsCsv(fs.readFileSync(path.join(outDir, 'work', String(year), tableFile(k, year)), 'utf8'));
+  const lists = readPayeeNameLists();
   const known = new Set<string>();
   for (const year of years) {
     for (const r of read(year, '5-1')) addKnown(known, r['支出先名'], r['法人番号']);
@@ -136,7 +138,7 @@ if (mode === 'record') {
   const summary = readSummary(outDir);
   for (const year of years) {
     const input = { '5-1': read(year, '5-1'), '5-2': [], '5-3': read(year, '5-3'), '5-4': read(year, '5-4') };
-    const red = redactSpend(input, { knownCorpNames: known });
+    const red = redactSpend(input, { lists, knownCorpNames: known });
     const entry = summary[String(year)] as { files: Record<string, FileInfo>; redaction?: SpendRedactReport };
     for (const k of SPEND) entry.files[`${year}/${tableFile(k, year)}`] = writeCsv(path.join(outDir, String(year)), tableFile(k, year), GK_COLUMNS[k], red.tables[k as '5-1']);
     entry.redaction = red.report;
