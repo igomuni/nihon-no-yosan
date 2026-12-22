@@ -17,6 +17,7 @@ on:
           - gyoukaku-v0
           - rs-v0
           - mof-history-v0
+          - rs-spend-v0
         required: true
       tag:
         description: 'リリースのタグ（空なら今のタグの次の -rN）'
@@ -134,7 +135,7 @@ jobs:
           {
             cat "$notes"
             echo
-            echo "GitHub Actions（${GITHUB_WORKFLOW}、run ${GITHUB_RUN_ID}、commit ${GITHUB_SHA}）で、元ファイルから作り直した。"
+            echo "GitHub Actions（${GITHUB_WORKFLOW}、run ${GITHUB_RUN_ID}、commit ${GITHUB_SHA}）で作った。"
           } > "$RUNNER_TEMP/notes.md"
           gh release create "$TAG" "$RUNNER_TEMP/out/$asset" --target "$GITHUB_SHA" --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md" --latest=false
           # 置いたものを取り直して、release.json の SHA-256 と照合する

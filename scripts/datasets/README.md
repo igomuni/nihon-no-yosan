@@ -7,6 +7,7 @@
 | `gyoukaku-v0` | www.gyoukaku.go.jp の Excel 10 個（`datasets/gyoukaku-v0/inputs.json`） | 変換・名前を伏せる処理・manifest・確認の数・`package-gyoukaku.ts`（`docs/guides/gyoukaku.md`） |
 | `rs-v0` | rssystem.go.jp の ZIP（`datasets/rs-v0/inputs.json`。使うのは版ごとに 1-2・2-1・2-2 の 3 本）。Actions からは取れないので、ブランチ `inputs/rs-v0` に置く（下） | `package-rs.ts`（1-2・2-1・2-2 を手を加えずに） |
 | `mof-history-v0` | www.bb.mof.go.jp の CSV の zip 66 本（`inputs.json`）と、予算書【XML版】の目次と XML 7,599 件（`jikou-inputs.json`・`jikou-hosei-inputs.json`。約 190 MB、取るのに約 8 分）。Actions からは取れないので、ブランチ `inputs/mof-history-v0` に置く（下） | `mof-archive-cli.ts`・`mof-jikou-cli.ts`・`mof-jikou-hosei-cli.ts`（突き合わせに基準データ `reference-v0` をリリースから取る）・`package-history.ts`（`docs/guides/mof-history.md`） |
+| `rs-spend-v0` | rssystem.go.jp の ZIP の 5-1〜5-4（`datasets/rs-v0/inputs.json`）。伏せる前の氏名を含むので、ブランチにも置かない。作業環境で名前を伏せたあとの tar.gz を、ブランチ `inputs/rs-spend-v0` に置く（下） | 作業環境で `package-rs-spend.ts`、Actions で `release-rs-spend.ts`（伏せ残しの照合）（`docs/guides/rs-spend.md`） |
 
 ## 決まり（データセットを足すとき）
 
@@ -28,6 +29,19 @@ rssystem.go.jp は、GitHub Actions のサーバーには、ZIP の URL にも�
 ## 予算書・決算書の元ファイルのブランチ（`inputs/mof-history-v0`）
 
 www.bb.mof.go.jp も、GitHub Actions のサーバーには、ある zip に 404 を返す（2026-12-19。日本からは取れる）。そのため、日本から `fetch.ts` で取った元ファイル（`zip/`・`xml/`）を、手を加えずに `mof-history-inputs.tar.gz`（2026-12-19 に 23 MB）にまとめて、ブランチ `inputs/mof-history-v0` に置く。`fetch.sh` が保存先に展開し、`fetch.ts` と各 CLI の build が記録と照合する。元ファイルを足したら（年度を足すなど）、記録（`record`）を main に入れ、tar.gz を作り直してブランチにコミットする。
+
+## RS の支出先のブランチ（`inputs/rs-spend-v0`）
+
+RS の支出先の表（5-1〜5-4）には、伏せる前の氏名が入っている。このリポジトリは公開なので、ZIP も CSV も、ブランチ・リリース・run の Artifacts のどれにも置かない。日本から ZIP を取れる作業環境で名前を伏せ、できた `rs-spend-v0.tar.gz` だけを、ブランチ `inputs/rs-spend-v0`（main と履歴を共有しない）の直下に置く。Actions は、それを次のとおり確かめてからリリースする。
+
+- 元にした CSV の SHA-256 が、`datasets/rs-v0/inputs.json` の記録と同じ。
+- 今の規則（`redactSpend` と `datasets/payee-names/`）をもう一度かけても、1 バイトも変わらない。規則や一覧を直して、伏せる名前が増えたのに作り直していなければ、ここで止まる。伏せる名前が減っただけのときは止まらないので、規則を直したら必ず作り直す。
+
+置き直すのは、サイトが CSV を出し直したときと、規則か一覧を直したとき。手順（作業環境。リポジトリの直下で）:
+
+1. `python3 -I scripts/datasets/rs-v0/fetch.py datasets/rs-v0/inputs.json <保存先> --only 5-1,5-2,5-3,5-4`
+2. `node packages/pipeline/src/migrate/package-rs-spend.ts <保存先> datasets/terms.json <出力ディレクトリ>`
+3. `<出力ディレクトリ>/rs-spend-v0.tar.gz` だけをブランチにコミットして push する（`<保存先>` と `kept-names-without-corp-number.txt` は置かない）。**push した時点で、中身は誰でも見られる。**
 
 ## これから足すもの（予定）
 
