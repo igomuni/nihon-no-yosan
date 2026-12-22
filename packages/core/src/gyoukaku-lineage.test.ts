@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { gkLineage, gkOwnKey, gkSplitMergedNumber, gkPrevKeys, linkGkEditions, linkGkToRs, type GkLineageRow, type GkRsInfo } from './gyoukaku-lineage.ts';
 
 const M = 1_000_000;
-const row = (o: Partial<GkLineageRow> & Pick<GkLineageRow, 'edition' | 'sheetRow'>): GkLineageRow => ({ ministry: '内閣府', name: '研修事業', number: '1', prevText: '', prevParts: '', initial: new Map(), ...o });
+const row = (o: Partial<GkLineageRow> & Pick<GkLineageRow, 'edition' | 'sheetRow'>): GkLineageRow => ({ ministry: '内閣府', name: '研修事業', number: '1', prevText: '', prevParts: '', initial: new Map(), others: new Map(), ...o });
 const ini = (pairs: [number, number | null][]): Map<number, number | null> => new Map(pairs);
-const rs = (id: string, name: string, initial: [number, number][]): GkRsInfo => ({ id, ministry: '内閣府', name, initial: new Map(initial.map(([y, v]) => [y, new Set([v])])) });
+const rs = (id: string, name: string, initial: [number, number][]): GkRsInfo => ({ id, ministry: '内閣府', name, initial: new Map(initial.map(([y, v]) => [y, new Set([v])])), others: new Map() });
 
 describe('gkOwnKey', () => {
   it('版ごとの番号の書き方を、[府省庁, 番号1, 番号2, 番号3] にそろえる（番号3 の 0 は空）', () => {
@@ -106,6 +106,26 @@ describe('linkGkToRs', () => {
       [4, '12', '名前一致のみ（推測）', 'guess'],
       [5, '13', '金額一致+名前一致', 'certain'],
     ]);
+  });
+  it('2021〜2023 年度の当初予算が無い事業は、事業名が同じ 1 件と、補正予算などの額が、比べられるところですべて合えば確か。1 つでも違う・比べる額が無いときは推測のまま', () => {
+    // 額の順: 補正予算・前年度から繰越し・予備費等・歳出予算現額・執行額
+    const old = (sheetRow: number, name: string, hosei: number | null): GkLineageRow => row({ edition: 2023, sheetRow, name, others: new Map([[2021, [hosei, null, null, hosei, null]], [2023, [516_312 * M, null, null, 516_312 * M, null]]]) });
+    const now = (id: string, name: string, hosei: number): GkRsInfo => ({ ...rs(id, name, []), others: new Map([[2021, [hosei, 0, 0, hosei, hosei].map(v => new Set([v]))], [2023, [516_311_515_000, 0, 0, 516_311_515_000, 516_311_515_000].map(v => new Set([v]))]]) });
+    const rows = [
+      old(2, '補助金', 31_681 * M),
+      old(3, '額の違う補助金', 31_681 * M),
+      row({ edition: 2023, sheetRow: 4, name: '額の無い補助金' }),
+      { ...old(5, '当初予算の違う補助金', 31_681 * M), initial: ini([[2022, 9 * M]]) },
+    ];
+    const out = linkGkToRs(rows, [now('715', '補助金', 31_681 * M), now('2', '額の違う補助金', 40_000 * M), now('3', '額の無い補助金', 31_681 * M), now('4', '当初予算の違う補助金', 31_681 * M)]);
+    expect(out.map(l => [l.rsId, l.method, l.strength])).toEqual([
+      ['715', '補正・執行額などの一致+名前一致（当初予算なし）', 'certain'],
+      ['2', '名前一致のみ（推測）', 'guess'],
+      ['3', '名前一致のみ（推測）', 'guess'],
+      ['4', '名前一致のみ（推測）', 'guess'],
+    ]);
+    // 確かなつなぎなので、系列が RS の事業まで延びる
+    expect(gkLineage(rows, [now('715', '補助金', 31_681 * M)]).seriesOf.get('2023|2')).toBe('RS:715');
   });
 });
 
