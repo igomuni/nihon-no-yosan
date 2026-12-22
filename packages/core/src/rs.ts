@@ -166,6 +166,8 @@ export function rsListRows(index: RsIndex, year: number): RsListRow[] {
 export interface RsFilters {
   /** 府省庁（空 = すべて）。`[NONE_SELECTED]` の扱いは画面の部品に合わせ、ここでは名前の一致だけ見る */
   ministries: string[];
+  /** 予算事業 ID（完全一致。空 = すべて）。昔のみの事業は「旧{最後の版}-{府省庁}-{旧事業番号}」。比べ方は `rsIdKey` */
+  id: string;
   bureau: string;
   bureauRegex: boolean;
   name: string;
@@ -175,13 +177,18 @@ export interface RsFilters {
   /** 特別会計の経理の行（`RS_ACCOUNT_NOTE`）: `exclude` = 外す */
   accounts: 'include' | 'exclude';
 }
-export const INITIAL_RS_FILTERS: RsFilters = { ministries: [], bureau: '', bureauRegex: false, name: '', nameRegex: false, link: 'all', accounts: 'include' };
+export const INITIAL_RS_FILTERS: RsFilters = { ministries: [], id: '', bureau: '', bureauRegex: false, name: '', nameRegex: false, link: 'all', accounts: 'include' };
+
+/** 予算事業 ID の比べ方: 前後の空白を除き、全角の英数字・記号を半角に揃える */
+export const rsIdKey = (id: string): string => id.normalize('NFKC').trim();
 
 export function filterRsRows(rows: readonly RsListRow[], f: RsFilters, noneSelected: string): RsListRow[] {
   if (f.ministries.includes(noneSelected)) return [];
   const set = new Set(f.ministries);
+  const id = rsIdKey(f.id);
   return rows.filter(r =>
     (set.size === 0 || set.has(r.ministry))
+    && (id === '' || rsIdKey(r.id) === id)
     && textMatches(r.bureau, f.bureau, f.bureauRegex)
     && textMatches(r.name, f.name, f.nameRegex)
     && (f.link === 'all' || (f.link === 'linked') === (r.kouCount > 0))

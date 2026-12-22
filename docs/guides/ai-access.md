@@ -45,7 +45,7 @@
 | `publisher`・`group`・`acct`・`major`・`use` | 要求所管・予算所管・会計・主要経費別（コード）・使途別（コード）。複数は、同じ名前を繰り返す（`major=35&major=95`）。`__none__` は「なし」 |
 | `org`・`name`・`jikou`・`moku` | 組織／勘定・項名・事項名・目名の検索語。正規表現のときは `org_re=1` のように、`_re=1` を付ける |
 | `pattern`・`links` | 値のある段階（`all_stages`・`partial`・`no_budget`・`request_only`・`settle_only`）、年度をまたぐ対応（`unsettled`） |
-| `ministry`・`bureau`・`name`・`link`（RS のとき） | 府省庁（繰り返し）・局・庁・事業名（`bureau_re=1`・`name_re=1`）・項への結び（`linked`・`unlinked`） |
+| `ministry`・`id`・`bureau`・`name`・`link`（RS のとき） | 府省庁（繰り返し）・予算事業 ID（完全一致）・局・庁・事業名（`bureau_re=1`・`name_re=1`）・項への結び（`linked`・`unlinked`） |
 
 - 書くのは、既定と違う値だけ（`year` を除く）。**URL にクエリがあるときは、それが状態のすべて**で、書かれていない項目は既定になる（ブラウザに保存した前回の状態は使わない）。クエリが無い `#/lifecycle` は、これまでどおり、保存した状態で始める。
 - 知らないパラメーターと、不正な値は、無視して既定にする（落とさない）。
