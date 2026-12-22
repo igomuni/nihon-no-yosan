@@ -34,7 +34,8 @@
       "namePartMaskedRows": 35,
       "addrMasked": 0,
       "freeCellsChanged": 0,
-      "freeReplacements": 0
+      "freeReplacements": 0,
+      "placeCells": 2
      },
      "5-2": {
       "rows": 0,
@@ -42,7 +43,8 @@
       "namePartMaskedRows": 0,
       "addrMasked": 0,
       "freeCellsChanged": 0,
-      "freeReplacements": 0
+      "freeReplacements": 0,
+      "placeCells": 0
      },
      "5-3": {
       "rows": 0,
@@ -50,7 +52,8 @@
       "namePartMaskedRows": 0,
       "addrMasked": 0,
       "freeCellsChanged": 0,
-      "freeReplacements": 0
+      "freeReplacements": 0,
+      "placeCells": 0
      },
      "5-4": {
       "rows": 0,
@@ -58,7 +61,8 @@
       "namePartMaskedRows": 0,
       "addrMasked": 0,
       "freeCellsChanged": 0,
-      "freeReplacements": 0
+      "freeReplacements": 0,
+      "placeCells": 0
      }
     }
    }
@@ -89,7 +93,8 @@
       "namePartMaskedRows": 56,
       "addrMasked": 0,
       "freeCellsChanged": 6,
-      "freeReplacements": 6
+      "freeReplacements": 6,
+      "placeCells": 0
      },
      "5-2": {
       "rows": 0,
@@ -97,7 +102,8 @@
       "namePartMaskedRows": 0,
       "addrMasked": 0,
       "freeCellsChanged": 0,
-      "freeReplacements": 0
+      "freeReplacements": 0,
+      "placeCells": 0
      },
      "5-3": {
       "rows": 36636,
@@ -105,7 +111,8 @@
       "namePartMaskedRows": 0,
       "addrMasked": 0,
       "freeCellsChanged": 1,
-      "freeReplacements": 1
+      "freeReplacements": 1,
+      "placeCells": 0
      },
      "5-4": {
       "rows": 0,
@@ -113,7 +120,8 @@
       "namePartMaskedRows": 0,
       "addrMasked": 0,
       "freeCellsChanged": 0,
-      "freeReplacements": 0
+      "freeReplacements": 0,
+      "placeCells": 0
      }
     }
    }
@@ -144,7 +152,8 @@
       "namePartMaskedRows": 35,
       "addrMasked": 0,
       "freeCellsChanged": 0,
-      "freeReplacements": 0
+      "freeReplacements": 0,
+      "placeCells": 1
      },
      "5-2": {
       "rows": 0,
@@ -152,7 +161,8 @@
       "namePartMaskedRows": 0,
       "addrMasked": 0,
       "freeCellsChanged": 0,
-      "freeReplacements": 0
+      "freeReplacements": 0,
+      "placeCells": 0
      },
      "5-3": {
       "rows": 37102,
@@ -160,7 +170,8 @@
       "namePartMaskedRows": 0,
       "addrMasked": 0,
       "freeCellsChanged": 0,
-      "freeReplacements": 0
+      "freeReplacements": 0,
+      "placeCells": 0
      },
      "5-4": {
       "rows": 2994,
@@ -168,7 +179,8 @@
       "namePartMaskedRows": 0,
       "addrMasked": 0,
       "freeCellsChanged": 0,
-      "freeReplacements": 0
+      "freeReplacements": 0,
+      "placeCells": 0
      }
     }
    }
@@ -199,7 +211,8 @@
       "namePartMaskedRows": 34,
       "addrMasked": 0,
       "freeCellsChanged": 3,
-      "freeReplacements": 3
+      "freeReplacements": 3,
+      "placeCells": 3
      },
      "5-2": {
       "rows": 0,
@@ -207,7 +220,8 @@
       "namePartMaskedRows": 0,
       "addrMasked": 0,
       "freeCellsChanged": 0,
-      "freeReplacements": 0
+      "freeReplacements": 0,
+      "placeCells": 0
      },
      "5-3": {
       "rows": 35920,
@@ -215,7 +229,8 @@
       "namePartMaskedRows": 0,
       "addrMasked": 0,
       "freeCellsChanged": 0,
-      "freeReplacements": 0
+      "freeReplacements": 0,
+      "placeCells": 1
      },
      "5-4": {
       "rows": 2732,
@@ -223,7 +238,8 @@
       "namePartMaskedRows": 0,
       "addrMasked": 0,
       "freeCellsChanged": 0,
-      "freeReplacements": 0
+      "freeReplacements": 0,
+      "placeCells": 0
      }
     }
    }
@@ -254,7 +270,8 @@
       "namePartMaskedRows": 41,
       "addrMasked": 0,
       "freeCellsChanged": 2,
-      "freeReplacements": 2
+      "freeReplacements": 2,
+      "placeCells": 3
      },
      "5-2": {
       "rows": 0,
@@ -262,7 +279,8 @@
       "namePartMaskedRows": 0,
       "addrMasked": 0,
       "freeCellsChanged": 0,
-      "freeReplacements": 0
+      "freeReplacements": 0,
+      "placeCells": 0
      },
      "5-3": {
       "rows": 35470,
@@ -270,7 +288,8 @@
       "namePartMaskedRows": 0,
       "addrMasked": 0,
       "freeCellsChanged": 0,
-      "freeReplacements": 0
+      "freeReplacements": 0,
+      "placeCells": 2
      },
      "5-4": {
       "rows": 2616,
@@ -278,7 +297,8 @@
       "namePartMaskedRows": 0,
       "addrMasked": 0,
       "freeCellsChanged": 0,
-      "freeReplacements": 0
+      "freeReplacements": 0,
+      "placeCells": 0
      }
     }
    }
@@ -309,7 +329,8 @@
       "namePartMaskedRows": 30,
       "addrMasked": 0,
       "freeCellsChanged": 0,
-      "freeReplacements": 0
+      "freeReplacements": 0,
+      "placeCells": 30
      },
      "5-2": {
       "rows": 0,
@@ -317,7 +338,8 @@
       "namePartMaskedRows": 0,
       "addrMasked": 0,
       "freeCellsChanged": 0,
-      "freeReplacements": 0
+      "freeReplacements": 0,
+      "placeCells": 0
      },
      "5-3": {
       "rows": 34306,
@@ -325,7 +347,8 @@
       "namePartMaskedRows": 0,
       "addrMasked": 0,
       "freeCellsChanged": 0,
-      "freeReplacements": 0
+      "freeReplacements": 0,
+      "placeCells": 1
      },
      "5-4": {
       "rows": 2505,
@@ -333,7 +356,8 @@
       "namePartMaskedRows": 0,
       "addrMasked": 0,
       "freeCellsChanged": 0,
-      "freeReplacements": 0
+      "freeReplacements": 0,
+      "placeCells": 0
      }
     }
    }
@@ -364,7 +388,8 @@
       "namePartMaskedRows": 28,
       "addrMasked": 0,
       "freeCellsChanged": 0,
-      "freeReplacements": 0
+      "freeReplacements": 0,
+      "placeCells": 5
      },
      "5-2": {
       "rows": 0,
@@ -372,7 +397,8 @@
       "namePartMaskedRows": 0,
       "addrMasked": 0,
       "freeCellsChanged": 0,
-      "freeReplacements": 0
+      "freeReplacements": 0,
+      "placeCells": 0
      },
      "5-3": {
       "rows": 35237,
@@ -380,7 +406,8 @@
       "namePartMaskedRows": 0,
       "addrMasked": 0,
       "freeCellsChanged": 0,
-      "freeReplacements": 0
+      "freeReplacements": 0,
+      "placeCells": 2
      },
      "5-4": {
       "rows": 2595,
@@ -388,7 +415,8 @@
       "namePartMaskedRows": 0,
       "addrMasked": 0,
       "freeCellsChanged": 0,
-      "freeReplacements": 0
+      "freeReplacements": 0,
+      "placeCells": 0
      }
     }
    }
@@ -419,7 +447,8 @@
       "namePartMaskedRows": 22,
       "addrMasked": 0,
       "freeCellsChanged": 0,
-      "freeReplacements": 0
+      "freeReplacements": 0,
+      "placeCells": 7
      },
      "5-2": {
       "rows": 0,
@@ -427,7 +456,8 @@
       "namePartMaskedRows": 0,
       "addrMasked": 0,
       "freeCellsChanged": 0,
-      "freeReplacements": 0
+      "freeReplacements": 0,
+      "placeCells": 0
      },
      "5-3": {
       "rows": 34737,
@@ -435,7 +465,8 @@
       "namePartMaskedRows": 0,
       "addrMasked": 0,
       "freeCellsChanged": 0,
-      "freeReplacements": 0
+      "freeReplacements": 0,
+      "placeCells": 1
      },
      "5-4": {
       "rows": 2862,
@@ -443,7 +474,8 @@
       "namePartMaskedRows": 0,
       "addrMasked": 0,
       "freeCellsChanged": 0,
-      "freeReplacements": 0
+      "freeReplacements": 0,
+      "placeCells": 0
      }
     }
    }
@@ -474,7 +506,8 @@
       "namePartMaskedRows": 27,
       "addrMasked": 0,
       "freeCellsChanged": 0,
-      "freeReplacements": 0
+      "freeReplacements": 0,
+      "placeCells": 6
      },
      "5-2": {
       "rows": 0,
@@ -482,7 +515,8 @@
       "namePartMaskedRows": 0,
       "addrMasked": 0,
       "freeCellsChanged": 0,
-      "freeReplacements": 0
+      "freeReplacements": 0,
+      "placeCells": 0
      },
      "5-3": {
       "rows": 34403,
@@ -490,7 +524,8 @@
       "namePartMaskedRows": 0,
       "addrMasked": 0,
       "freeCellsChanged": 1,
-      "freeReplacements": 1
+      "freeReplacements": 1,
+      "placeCells": 3
      },
      "5-4": {
       "rows": 2600,
@@ -498,7 +533,8 @@
       "namePartMaskedRows": 0,
       "addrMasked": 0,
       "freeCellsChanged": 0,
-      "freeReplacements": 0
+      "freeReplacements": 0,
+      "placeCells": 0
      }
     }
    }
@@ -529,7 +565,8 @@
       "namePartMaskedRows": 18,
       "addrMasked": 0,
       "freeCellsChanged": 0,
-      "freeReplacements": 0
+      "freeReplacements": 0,
+      "placeCells": 3
      },
      "5-2": {
       "rows": 0,
@@ -537,7 +574,8 @@
       "namePartMaskedRows": 0,
       "addrMasked": 0,
       "freeCellsChanged": 0,
-      "freeReplacements": 0
+      "freeReplacements": 0,
+      "placeCells": 0
      },
      "5-3": {
       "rows": 34864,
@@ -545,7 +583,8 @@
       "namePartMaskedRows": 0,
       "addrMasked": 0,
       "freeCellsChanged": 0,
-      "freeReplacements": 0
+      "freeReplacements": 0,
+      "placeCells": 1
      },
      "5-4": {
       "rows": 2270,
@@ -553,7 +592,8 @@
       "namePartMaskedRows": 0,
       "addrMasked": 0,
       "freeCellsChanged": 0,
-      "freeReplacements": 0
+      "freeReplacements": 0,
+      "placeCells": 0
      }
     }
    }
@@ -576,8 +616,8 @@
    "rows": 0
   },
   "2014/5-1_旧DB_2014_支出先_支出情報.csv": {
-   "sha256": "cedd6ff708b3e6a8803390230dbca677978b7c47b2848b6e64ff9dc684de15aa",
-   "bytes": 17572600,
+   "sha256": "65a21d83bf2901ff7f2b8c1e8cfa2e1119d2ccecc60f06dec6909b01f7ad2b20",
+   "bytes": 17572660,
    "rows": 67497
   },
   "2014/5-3_旧DB_2014_支出先_費目・使途.csv": {
@@ -636,8 +676,8 @@
    "rows": 10889
   },
   "2016/5-1_旧DB_2016_支出先_支出情報.csv": {
-   "sha256": "f3c781f075e8a2db8cd1397727135560577567fbfe729f16b41b3ad8f99624c1",
-   "bytes": 20612782,
+   "sha256": "ed5c728d77e98423e2a70d2b9d8ddbce431c86cddadede9c23cef6b67acfc364",
+   "bytes": 20612812,
    "rows": 76234
   },
   "2016/5-3_旧DB_2016_支出先_費目・使途.csv": {
@@ -666,13 +706,13 @@
    "rows": 11414
   },
   "2017/5-1_旧DB_2017_支出先_支出情報.csv": {
-   "sha256": "6c2956da01e65a927737bc7bae299c65d950b5bfe4268e0fc1e8c2ec51b0c9e5",
-   "bytes": 21177095,
+   "sha256": "79dd1e19bdd45739cf4e5cbdb297b72a392cf63060a5620cf565e8bfe7c20f0a",
+   "bytes": 21177197,
    "rows": 76332
   },
   "2017/5-3_旧DB_2017_支出先_費目・使途.csv": {
-   "sha256": "0f841ed661ec2fd1915dbbd1e92c2bfb33565293db66d99de1e93101e202938a",
-   "bytes": 7060096,
+   "sha256": "bb17611fa296cf5cd2910706b33fb9fb2d271631fdaa2796955532ca4ff9e031",
+   "bytes": 7060125,
    "rows": 35920
   },
   "2017/5-4_旧DB_2017_支出先_国庫債務負担行為等による契約.csv": {
@@ -696,13 +736,13 @@
    "rows": 11654
   },
   "2018/5-1_旧DB_2018_支出先_支出情報.csv": {
-   "sha256": "6fcc2881ec7b10c0816c5bf64db50d225cd40909c43ce91c17fd49788dbfe95f",
-   "bytes": 21839824,
+   "sha256": "4cc9e778f983046f2cb19653b5f28ae6b0691814d2d8fc90b0e6aa391c12c568",
+   "bytes": 21839977,
    "rows": 78348
   },
   "2018/5-3_旧DB_2018_支出先_費目・使途.csv": {
-   "sha256": "6eda19a2d94b3d57a4dae244cc9c99d58a3bb6e375694f16378b163002967079",
-   "bytes": 6992593,
+   "sha256": "a14f2352ed6aec02c357d2e59374dd4b26d0ffd214cccc7af765b6f69a2bff5b",
+   "bytes": 6992652,
    "rows": 35470
   },
   "2018/5-4_旧DB_2018_支出先_国庫債務負担行為等による契約.csv": {
@@ -726,13 +766,13 @@
    "rows": 11933
   },
   "2019/5-1_旧DB_2019_支出先_支出情報.csv": {
-   "sha256": "b8b85a2ef8c03958d0d324ecdcc35b29c10cf7711bd1af046489a3e1358a4f47",
-   "bytes": 22586290,
+   "sha256": "9a63e54e275925e206eb36ae8b870674aa64f733fc88e1710ff05f605c832fef",
+   "bytes": 22587236,
    "rows": 80840
   },
   "2019/5-3_旧DB_2019_支出先_費目・使途.csv": {
-   "sha256": "4f002c66534b1a333124e18c7bc0008d0ea95522e23f3ebefc2707ec39033806",
-   "bytes": 6755187,
+   "sha256": "3ed6f2f00b310f082476f1e4886c99ca093db94f5ed36087af643c966524d2ea",
+   "bytes": 6755261,
    "rows": 34306
   },
   "2019/5-4_旧DB_2019_支出先_国庫債務負担行為等による契約.csv": {
@@ -756,13 +796,13 @@
    "rows": 12065
   },
   "2020/5-1_旧DB_2020_支出先_支出情報.csv": {
-   "sha256": "463ed814d9b9d0283553e7de2bb4b5ed4cc45da509bd948b27a0cd5149795526",
-   "bytes": 23153948,
+   "sha256": "df20f99fc0f88e934a15b3c0e834dde87cd6f899d16050a6a34ad4095081c664",
+   "bytes": 23154108,
    "rows": 82498
   },
   "2020/5-3_旧DB_2020_支出先_費目・使途.csv": {
-   "sha256": "9ccba43bdb53d334a2229c4f05ce8998f6b15790400f750e5fbffd9db395efc4",
-   "bytes": 7005259,
+   "sha256": "da8ff86448d5814551410c68e3328a304352c842a9cb86ffe494965d5feccc34",
+   "bytes": 7005319,
    "rows": 35237
   },
   "2020/5-4_旧DB_2020_支出先_国庫債務負担行為等による契約.csv": {
@@ -786,13 +826,13 @@
    "rows": 11494
   },
   "2021/5-1_旧DB_2021_支出先_支出情報.csv": {
-   "sha256": "b2e54791ff8680cdf8b69643f582cc5a7ee980d146a3d0f0314809857c36358d",
-   "bytes": 23289432,
+   "sha256": "10b2e467d1e6ce9f389f27ff2381f980a11a9df3db245cf5bffa0e4f94d361b7",
+   "bytes": 23289640,
    "rows": 80428
   },
   "2021/5-3_旧DB_2021_支出先_費目・使途.csv": {
-   "sha256": "c0289f2c6595e5d790990d7ec0e52a82d08e3cde72a9ab1d49d1e7d2418cfb6d",
-   "bytes": 7039778,
+   "sha256": "943a34abfd80c031e524ea8c6d232334bf673d724d2467e9fe45a516a6d9cfe0",
+   "bytes": 7039811,
    "rows": 34737
   },
   "2021/5-4_旧DB_2021_支出先_国庫債務負担行為等による契約.csv": {
@@ -816,13 +856,13 @@
    "rows": 11380
   },
   "2022/5-1_旧DB_2022_支出先_支出情報.csv": {
-   "sha256": "0af8c34afb9be393549d680222a0ab47c2bff31fa087c8dec41438ec88cfc09a",
-   "bytes": 23286169,
+   "sha256": "5899ac9235acc6d252cfa5e531ccbf68cdb04478b413d101e4b16b63b4f78d66",
+   "bytes": 23286343,
    "rows": 79922
   },
   "2022/5-3_旧DB_2022_支出先_費目・使途.csv": {
-   "sha256": "64d676febdae09c46b0fd2aafee4acbee6ebdd6024a374a2ccc23ad5b2715cff",
-   "bytes": 6945101,
+   "sha256": "903e951798014f68f96db6b90f90b2ab8506647e705b1798911abd2fe2b7baca",
+   "bytes": 6945194,
    "rows": 34403
   },
   "2022/5-4_旧DB_2022_支出先_国庫債務負担行為等による契約.csv": {
@@ -846,13 +886,13 @@
    "rows": 12501
   },
   "2023/5-1_旧DB_2023_支出先_支出情報.csv": {
-   "sha256": "b1b9420a791992ee13d66427f958b453bbc33a6634aad422b961542e652df61b",
-   "bytes": 23480229,
+   "sha256": "77401f4da372bf51da07dd9bf2affa7f765112c8ada362d6c712b8c064b99132",
+   "bytes": 23480317,
    "rows": 80863
   },
   "2023/5-3_旧DB_2023_支出先_費目・使途.csv": {
-   "sha256": "c34dc1142662872890fb536b9f2fd61e23d1d5c2f2a9ea08e691af3a46a882b8",
-   "bytes": 7101796,
+   "sha256": "3adb14867c72d5cd21839864654a4d0166395a93299f972417867d564ea1b3d5",
+   "bytes": 7101823,
    "rows": 34864
   },
   "2023/5-4_旧DB_2023_支出先_国庫債務負担行為等による契約.csv": {
