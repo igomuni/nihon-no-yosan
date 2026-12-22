@@ -13,6 +13,7 @@ import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
 import { assertSpendColumns, normalizeRsText, parseCsv, redactSpend, SPEND_KEYS, type Rec, type SpendKey, type SpendRedactReport } from '@nihon-no-yosan/core';
+import { readPayeeNameLists } from '../payee-lists.ts';
 
 const [csvRoot, termsPath, outDir, tag = 'dataset-rs-spend-v0', editionsArg = '2025,2026'] = process.argv.slice(2);
 if (!csvRoot || !termsPath || !outDir) throw new Error('usage: package-rs-spend.ts <rsCsvRoot> <terms.json> <outDir> [tag] [editions]');
@@ -38,6 +39,7 @@ const staging = fs.mkdtempSync(path.join(os.tmpdir(), 'rs-spend-v0-'));
 const files: Record<string, { sha256: string; bytes: number; rows: number }> = {};
 const redaction: Record<string, SpendRedactReport> = {};
 const keptLines: string[] = [];
+const lists = readPayeeNameLists();
 // 版（年度版）ごとに、別々に、伏せる名前を決めて伏せる（版をまたいで名前を集めない）
 for (const ed of editions) {
   const csvDir = path.join(csvRoot, ed);
@@ -54,7 +56,7 @@ for (const ed of editions) {
     assertSpendColumns(k, header[k]);
     input[k] = body.filter(r => r.length > 1 || (r[0] ?? '') !== '').map(r => Object.fromEntries(header[k].map((h, i) => [h, normalizeRsText(r[i] ?? '')])));
   }
-  const result = redactSpend(input);
+  const result = redactSpend(input, { lists });
   redaction[ed] = result.report;
   fs.mkdirSync(path.join(staging, ed), { recursive: true });
   for (const k of SPEND_KEYS) {
@@ -83,7 +85,10 @@ const list = [...Object.keys(files), 'manifest.json'].sort();
 const listFile = path.join(staging, '.list');
 fs.writeFileSync(listFile, list.join('\n') + '\n');
 const tarPath = path.resolve(outDir, 'rs-spend-v0.tar.gz');
-execFileSync('tar', ['-czf', tarPath, '--uid', '0', '--gid', '0', '-C', staging, '-T', listFile], { env: { ...process.env, COPYFILE_DISABLE: '1' } });
+// 持ち主を 0 にする指定は、bsdtar（macOS）と GNU tar（Linux・GitHub Actions）で書き方が違う
+const gnuTar = execFileSync('tar', ['--version']).toString().includes('GNU tar');
+const owner = gnuTar ? ['--owner=0', '--group=0', '--numeric-owner'] : ['--uid', '0', '--gid', '0'];
+execFileSync('tar', ['-czf', tarPath, ...owner, '-C', staging, '-T', listFile], { env: { ...process.env, COPYFILE_DISABLE: '1' } });
 fs.rmSync(staging, { recursive: true, force: true });
 const tarBytes = fs.readFileSync(tarPath);
 fs.writeFileSync(
