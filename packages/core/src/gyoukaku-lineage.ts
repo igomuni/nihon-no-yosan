@@ -6,6 +6,7 @@
  *    番号が無い・合わないときは、同じ府省の前の版の中で、当初予算が 2 年以上すべて合う行が 1 つ、または事業名が同じ行が 1 つのものを探す（事業名だけは推測）。
  *    後ろの版につながらない前の版の行は、別の府省の行（所管が移った事業）と、当初予算が 2 年以上合い、事業名が合うか 1,000 億円以上のときだけ結ぶ。
  * 2. 2023 年度版の事業 → RS の予算事業 ID: RS の 2021〜2023 年度は行革事務局の DB から移した値なので、府省（RS は政策所管府省庁）＋当初予算＋事業名で照らし合わせる。
+ *    2021〜2023 年度の当初予算が無い事業（補正予算だけの事業など）は、事業名が同じ 1 件と、当初予算のほかの額（補正予算・繰越し・予備費等・歳出予算現額・執行額）で確かめる。
  * 金額は、百万円の丸めの差（1 百万円未満）を同じとみなす。
  *
  * 系列（同じ事業として年度の線をつなぐ範囲）は、確かなつなぎだけで、前後が 1 対 1 のときだけ延ばす（統合・分割で切る）。
@@ -28,6 +29,8 @@ export interface GkLineageRow {
   prevParts: string;
   /** 予算年度 → 当初予算（円。2-1 に行が無い年度は持たない。行はあるが空なら null） */
   initial: ReadonlyMap<number, number | null>;
+  /** 予算年度 → 当初予算のほかの額（円。`OTHER_AMOUNT_COLS` の順。空は null） */
+  others: ReadonlyMap<number, readonly (number | null)[]>;
 }
 
 /** RS の事業（2-1 から） */
@@ -38,7 +41,15 @@ export interface GkRsInfo {
   name: string;
   /** 予算年度（2021〜2023）→ 当初予算（版ごとに値が違えば複数） */
   initial: ReadonlyMap<number, ReadonlySet<number>>;
+  /** 予算年度（2021〜2023）→ 当初予算のほかの額（`OTHER_AMOUNT_COLS` の順。版ごとに値が違えば複数） */
+  others: ReadonlyMap<number, readonly ReadonlySet<number>[]>;
 }
+
+/** 2-1 の、当初予算のほかの額の列（RS へのつなぎで、当初予算の無い事業を確かめるのに使う） */
+const OTHER_AMOUNT_COLS = [
+  '補正予算(一般会計・特別会計合計)', '前年度から繰越し(一般会計・特別会計合計)', '予備費等(一般会計・特別会計合計)',
+  '計(一般会計・特別会計歳出予算現額合計)', '執行額(一般会計・特別会計合計)',
+] as const;
 
 /** つなぎの強さ: certain = 確か、guess = 事業名だけ（推測）、related = 番号だけ（名前も金額も違う。前身・関連の事業の可能性） */
 export type GkLinkStrength = 'certain' | 'guess' | 'related';
@@ -200,7 +211,9 @@ function amountAgree(a: GkLineageRow, b: GkLineageRow): [number, number] {
 }
 
 const oldStrength = (method: string): GkLinkStrength => (method.startsWith('明示（') || method.startsWith('金額一致') ? 'certain' : method.startsWith('名前一致') ? 'guess' : 'related');
-const rsStrength = (method: string): GkLinkStrength | null => (method === '金額一致+名前一致' || method === '金額一部一致+名前一致' || method.startsWith('金額一致（名前違い）') ? 'certain' : method.startsWith('名前一致のみ') ? 'guess' : null);
+/** 当初予算が無い事業の、事業名と、当初予算のほかの額でのつなぎ方の名前 */
+const OTHER_AMOUNTS_MATCH = '補正・執行額などの一致+名前一致（当初予算なし）';
+const rsStrength = (method: string): GkLinkStrength | null => (method === '金額一致+名前一致' || method === '金額一部一致+名前一致' || method.startsWith('金額一致（名前違い）') || method === OTHER_AMOUNTS_MATCH ? 'certain' : method.startsWith('名前一致のみ') ? 'guess' : null);
 
 /** 版 e の行を、版 e−1 の行につなぐ */
 export function linkGkEditions(rows: readonly GkLineageRow[]): { links: GkOldLink[]; stats: Record<number, Record<string, number>> } {
@@ -307,6 +320,21 @@ export function linkGkEditions(rows: readonly GkLineageRow[]): { links: GkOldLin
   return { links, stats };
 }
 
+/** 当初予算のほかの額が、両方に 0 でない値のある年度・列で 1 つ以上あり、すべて合うか（執行額など、後から入る値は片方が空のことがあるので、片方だけの値は比べない） */
+function otherAmountsAgree(r: GkLineageRow, x: GkRsInfo): boolean {
+  let compared = 0;
+  for (const y of [2021, 2022, 2023]) {
+    const b = x.others.get(y);
+    for (const [i, v] of (r.others.get(y) ?? []).entries()) {
+      const ws = [...(b?.[i] ?? [])].filter(w => w !== 0);
+      if (!v || ws.length === 0) continue;
+      if (!ws.some(w => approx(v, w))) return false;
+      compared++;
+    }
+  }
+  return compared > 0;
+}
+
 /** 2023 年度版の行を、RS の予算事業 ID に結ぶ */
 export function linkGkToRs(rows2023: readonly GkLineageRow[], rs: readonly GkRsInfo[]): GkRsLink[] {
   const byMinistry = new Map<string, GkRsInfo[]>();
@@ -344,7 +372,10 @@ export function linkGkToRs(rows2023: readonly GkLineageRow[], rs: readonly GkRsI
       if (nameHits.length === 1) return out(nameHits[0]!, '名前一致のみ（推測）');
       return out(null, full ? '金額一致1年のみ（名前違い）' : '金額一部一致のみ（名前違い）');
     }
-    if (nameHits.length === 1) return out(nameHits[0]!, '名前一致のみ（推測）');
+    if (nameHits.length === 1) {
+      const x = pool.find(p => p.id === nameHits[0])!;
+      return out(x.id, ycount === 0 && otherAmountsAgree(r, x) ? OTHER_AMOUNTS_MATCH : '名前一致のみ（推測）');
+    }
     if (nameHits.length > 1) return out(null, '名前一致が複数');
     return out(null, ycount === 0 ? '手がかりなし（2021〜2023 年度の当初予算なし）' : '手がかりなし');
   });
@@ -413,12 +444,14 @@ const yenOrNull = (s: string | undefined, where: string): number | null => {
 /** `gyoukaku-v0` の 1 つの版の 1-2・2-1 の行から、つなぎの入力を作る（2-1 は `旧DB:シート行` で 1-2 に結ぶ） */
 export function gkLineageRowsOf(edition: number, overview: readonly Record<string, string>[], summary: readonly Record<string, string>[]): GkLineageRow[] {
   const initial = new Map<number, Map<number, number | null>>();
+  const others = new Map<number, Map<number, (number | null)[]>>();
   for (const r of summary) {
     const sr = Number(r['旧DB:シート行']);
     const y = Number(r['予算年度']);
     const m = initial.get(sr) ?? initial.set(sr, new Map()).get(sr)!;
     if (m.has(y)) throw new Error(`2-1 に同じ事業・年度の行が 2 つある: ${edition} ${sr} ${y}`);
     m.set(y, yenOrNull(r['当初予算(一般会計・特別会計合計)'], `${edition} ${sr} ${y}`));
+    (others.get(sr) ?? others.set(sr, new Map()).get(sr)!).set(y, OTHER_AMOUNT_COLS.map(c => yenOrNull(r[c], `${edition} ${sr} ${y} ${c}`)));
   }
   return overview.map(r => {
     const sr = Number(r['旧DB:シート行']);
@@ -426,34 +459,40 @@ export function gkLineageRowsOf(edition: number, overview: readonly Record<strin
     return {
       edition, sheetRow: sr, ministry: r['府省庁'] ?? '', name: r['事業名'] ?? '', number: r['旧事業番号'] ?? '',
       prevText: r['旧DB:関連する過去の事業番号(前年度)'] ?? '', prevParts: r['旧DB:関連する過去の事業番号(前年度・欄)'] ?? '',
-      initial: initial.get(sr) ?? new Map(),
+      initial: initial.get(sr) ?? new Map(), others: others.get(sr) ?? new Map(),
     };
   });
 }
 
-/** RS の 2-1 の行（古い版から新しい版の順）から、2021〜2023 年度の当初予算を持つ事業の情報を作る。府省・事業名は新しい版のもの */
+/** RS の 2-1 の行（古い版から新しい版の順）から、2021〜2023 年度の額を持つ事業の情報を作る。府省・事業名は新しい版のもの */
 export function gkRsInfoOf(summaries: readonly (readonly Record<string, string>[])[]): GkRsInfo[] {
-  const info = new Map<string, { ministry: string; name: string; initial: Map<number, Set<number>> }>();
+  const info = new Map<string, { ministry: string; name: string; initial: Map<number, Set<number>>; others: Map<number, Set<number>[]> }>();
+  const cols = ['当初予算(一般会計・特別会計合計)', ...OTHER_AMOUNT_COLS];
   for (const summary of summaries) {
-    const first = new Map<string, number | null>();
+    const first = new Map<string, (number | null)[]>();
     for (const r of summary) {
       const id = r['予算事業ID'] ?? '', y = r['予算年度'] ?? '';
       if (id === '' || y === '') continue;
-      const e = info.get(id) ?? info.set(id, { ministry: '', name: '', initial: new Map() }).get(id)!;
+      const e = info.get(id) ?? info.set(id, { ministry: '', name: '', initial: new Map(), others: new Map() }).get(id)!;
       e.ministry = (r['政策所管府省庁'] ?? '') || (r['府省庁'] ?? '');
       e.name = r['事業名'] ?? '';
       const k = `${id}|${y}`;
-      const t = (r['当初予算(一般会計・特別会計合計)'] ?? '').replace(/[\s,]/gu, '');
-      const v = t === '' ? null : Number(t);
-      if (v !== null && !Number.isFinite(v)) throw new Error(`RS の当初予算が読めない: ${id} ${y}`);
-      if (first.get(k) == null) first.set(k, v);
+      const vals = first.get(k) ?? first.set(k, cols.map(() => null)).get(k)!;
+      cols.forEach((c, i) => {
+        const t = (r[c] ?? '').replace(/[\s,]/gu, '');
+        const v = t === '' ? null : Number(t);
+        if (v !== null && !Number.isFinite(v)) throw new Error(`RS の額が読めない: ${id} ${y} ${c}`);
+        vals[i] ??= v;
+      });
     }
-    for (const [k, v] of first) {
+    for (const [k, [initial, ...others]] of first) {
       const [id, y] = k.split('|') as [string, string];
       const year = Number(y);
-      if (v === null || year < 2021 || year > 2023) continue;
-      const m = info.get(id)!.initial;
-      (m.get(year) ?? m.set(year, new Set()).get(year)!).add(v);
+      if (year < 2021 || year > 2023) continue;
+      const e = info.get(id)!;
+      if (initial != null) (e.initial.get(year) ?? e.initial.set(year, new Set()).get(year)!).add(initial);
+      const sets = e.others.get(year) ?? e.others.set(year, others.map(() => new Set<number>())).get(year)!;
+      others.forEach((v, i) => { if (v !== null) sets[i]!.add(v); });
     }
   }
   return [...info].map(([id, e]) => ({ id, ...e }));
