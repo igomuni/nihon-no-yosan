@@ -56,6 +56,7 @@ export function encodeLifecycleUrl(s: LifecycleUrlState): string {
   if (s.view === 'rs') {
     const f = s.rsFilters;
     for (const m of f.ministries) p.append('ministry', m);
+    if (f.id !== '') p.set('id', f.id);
     if (f.bureau !== '') p.set('bureau', f.bureau);
     if (f.bureauRegex) p.set('bureau_re', '1');
     if (f.name !== '') p.set('name', f.name);
@@ -87,6 +88,7 @@ export function decodeLifecycleUrl(hash: string): LifecycleUrlState | null {
   const rsFilters: RsFilters = { ...INITIAL_RS_FILTERS };
   if (view === 'rs') {
     rsFilters.ministries = p.getAll('ministry');
+    rsFilters.id = p.get('id') ?? '';
     rsFilters.bureau = p.get('bureau') ?? '';
     rsFilters.bureauRegex = flag('bureau_re');
     rsFilters.name = p.get('name') ?? '';

@@ -35,7 +35,7 @@ describe('decodeLifecycleUrl', () => {
       filters: { ...INITIAL_LIFECYCLE_FILTERS, publishers: ['財務省'], accts: ['一般会計', '__none__'], org: '^本', orgRegex: true, majors: ['20'], pattern: 'partial', links: 'unsettled' },
     });
     expect(decodeLifecycleUrl(`#/lifecycle?${encodeLifecycleUrl(s)}`)).toEqual(s);
-    const rs = state({ view: 'rs', year: 2025, selected: '123', rsFilters: { ...INITIAL_RS_FILTERS, ministries: ['総務省', '文部科学省'], bureau: '局', bureauRegex: true, name: '研究', link: 'unlinked', accounts: 'exclude' } });
+    const rs = state({ view: 'rs', year: 2025, selected: '123', rsFilters: { ...INITIAL_RS_FILTERS, ministries: ['総務省', '文部科学省'], id: '123', bureau: '局', bureauRegex: true, name: '研究', link: 'unlinked', accounts: 'exclude' } });
     expect(decodeLifecycleUrl(`#/lifecycle?${encodeLifecycleUrl(rs)}`)).toEqual(rs);
   });
 

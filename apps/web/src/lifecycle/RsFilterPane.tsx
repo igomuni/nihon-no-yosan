@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { INITIAL_RS_FILTERS, MAX_REGEX_PATTERN_LENGTH, RS_ACCOUNT_NOTE, type RsFilters, type RsListRow } from '@nihon-no-yosan/core';
 import { MultiSelectCombo, NONE_SELECTED } from '../components/MultiSelectCombo.tsx';
+import { Icon } from '../components/Icon.tsx';
 import { RegexTextFilter } from '../components/RegexTextFilter.tsx';
 
 const section = 'flex flex-col gap-1.5 border-b border-neutral-200 px-3 py-2.5 dark:border-neutral-800';
@@ -9,7 +10,7 @@ const row = 'flex cursor-pointer items-center gap-1.5 text-xs text-neutral-800 d
 const count = 'ml-auto tabular-nums text-neutral-400';
 
 /**
- * 左のフィルタ（中ペインが「RS」のとき）。府省庁・局・庁・事業名と、予算書の項に結べるかどうか。特別会計の経理の行がデータにあれば、どの年度でも、それを外すかどうか。
+ * 左のフィルタ（中ペインが「RS」のとき）。府省庁・予算事業 ID・局・庁・事業名と、予算書の項に結べるかどうか。特別会計の経理の行がデータにあれば、どの年度でも、それを外すかどうか。
  * `ministries` は全年度の事業の府省庁（年度を切り替えても選択肢が変わらない）、`rows` は選んだ年度の事業（件数はこれで数える）。
  */
 export function RsFilterPane({ ministries, rows, filters, onChange, hasAccounts }: { ministries: readonly string[]; rows: readonly RsListRow[]; filters: RsFilters; onChange: (f: RsFilters) => void; /** データのどこかの年度に、特別会計の経理の行がある（あれば、どの年度でも切り替えを出す） */ hasAccounts: boolean }) {
@@ -47,6 +48,24 @@ export function RsFilterPane({ ministries, rows, filters, onChange, hasAccounts 
           />
         </div>
         <div className={`${section} text-xs`}>
+          <div className="space-y-1">
+            <span className="text-neutral-500">予算事業 ID</span>
+            <div className="flex items-center gap-1">
+              <input
+                type="text"
+                value={filters.id}
+                onChange={e => set({ id: e.target.value })}
+                placeholder="完全一致"
+                aria-label="予算事業 ID"
+                className="w-full min-w-0 flex-1 rounded border border-neutral-300 bg-white px-2 py-1 text-xs outline-none dark:border-neutral-700 dark:bg-neutral-900"
+              />
+              {filters.id && (
+                <button type="button" onClick={() => set({ id: '' })} aria-label="予算事業 IDを消す" className="shrink-0 px-0.5 text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200">
+                  <Icon name="close" size={14} />
+                </button>
+              )}
+            </div>
+          </div>
           <RegexTextFilter label="局・庁" value={filters.bureau} onChange={bureau => set({ bureau })} useRegex={filters.bureauRegex} onToggleRegex={bureauRegex => set({ bureauRegex })} maxRegexLength={MAX_REGEX_PATTERN_LENGTH} />
           <RegexTextFilter label="事業名" value={filters.name} onChange={name => set({ name })} useRegex={filters.nameRegex} onToggleRegex={nameRegex => set({ nameRegex })} maxRegexLength={MAX_REGEX_PATTERN_LENGTH} />
         </div>

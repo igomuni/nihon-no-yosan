@@ -59,6 +59,7 @@ import {
   RS_SPENT_UNFILLED_NOTE,
   RS_TEXT_SORT_KEYS,
   filterRsRows,
+  rsIdKey,
   rsIndex,
   rsListRows,
   sortRsRows,
@@ -311,6 +312,15 @@ export function LifecyclePage() {
   // RS の事業の一覧（選んだ年度の事業。項に結べない事業も含める）
   const rsYearRows = useMemo<RsListRow[]>(() => (rs && activeYear !== null ? rsListRows(rs, activeYear) : []), [rs, activeYear]);
   const rsList = useMemo(() => sortRsRows(filterRsRows(rsYearRows, rsFilters, NONE_SELECTED), rsSortKey, rsSortDir), [rsYearRows, rsFilters, rsSortKey, rsSortDir]);
+  // 予算事業 ID で探した事業が、選んだ年度に無いときの説明（一覧が空の理由が、ID の間違いか年度の違いかを区別する）
+  const rsIdNote = useMemo(() => {
+    const id = rsIdKey(rsFilters.id);
+    if (!rs || activeYear === null || id === '') return null;
+    const idx = rs.data.jigyo.findIndex(j => rsIdKey(j[0]) === id);
+    if (idx < 0) return `予算事業 ID ${id} の事業は、データにありません。`;
+    const has = (rs.amountsOf.get(idx) ?? []).map(a => a[1]);
+    return has.includes(activeYear) ? null : `予算事業 ID ${id}（${rs.data.jigyo[idx]![1]}）は、FY${activeYear} の行がありません。行のある予算年度: ${has.map(y => `FY${y}`).join('、') || 'なし'}。`;
+  }, [rs, rsFilters.id, activeYear]);
   const rsMinistries = useMemo(() => (rs ? rs.data.jigyo.map(j => j[2]) : []), [rs]);
   const onRsSort = (k: RsSortKey) => {
     if (k === rsSortKey) setRsSortDir(d => (d === 1 ? -1 : 1));
@@ -417,7 +427,7 @@ export function LifecyclePage() {
           </div>
           <div className="min-h-0 flex-1 overflow-hidden">
             {view === 'rs'
-              ? <RsListPane items={rsList} loading={rsState === 'loading'} failed={rsState === 'error'} sortKey={rsSortKey} sortDir={rsSortDir} onSort={onRsSort} selectedId={agg ? null : selectedRs} onSelect={r => { setAggView(null); setSelectedRs(r.id); }} summarySelected={agg} onSelectSummary={() => { setSelectedRs(null); setAggView(view); }} widths={rsColumnWidths} onWidthsChange={setRsColumnWidths} spentNote={rs && rs.spentUnfilled.has(activeYear) ? RS_SPENT_UNFILLED_NOTE : null} yearNote={rs && !rs.data.years.includes(activeYear) ? `FY${activeYear} の RS のデータは無い（RS の予算年度は ${rs.data.years[0]}〜${rs.data.years[rs.data.years.length - 1]}）。` : null} />
+              ? <RsListPane items={rsList} loading={rsState === 'loading'} failed={rsState === 'error'} sortKey={rsSortKey} sortDir={rsSortDir} onSort={onRsSort} selectedId={agg ? null : selectedRs} onSelect={r => { setAggView(null); setSelectedRs(r.id); }} summarySelected={agg} onSelectSummary={() => { setSelectedRs(null); setAggView(view); }} widths={rsColumnWidths} onWidthsChange={setRsColumnWidths} spentNote={rs && rs.spentUnfilled.has(activeYear) ? RS_SPENT_UNFILLED_NOTE : null} yearNote={rs && !rs.data.years.includes(activeYear) ? `FY${activeYear} の RS のデータは無い（RS の予算年度は ${rs.data.years[0]}〜${rs.data.years[rs.data.years.length - 1]}）。` : rsIdNote} />
               : view === 'moku'
               ? <LifecycleMokuListPane items={mokuList} codes={codeTables} loading={mokuState === 'loading'} failed={mokuState === 'error'} sortKey={mokuSortKey} sortDir={mokuSortDir} onSort={onMokuSort} selectedNode={agg ? null : selectedMokuNode} onSelect={r => { setAggView(null); setSelectedMoku(mokuSelectionKey(moku!, r.node)); }} summarySelected={agg} onSelectSummary={() => { setSelectedMoku(null); setAggView(view); }} widths={mokuColumnWidths} onWidthsChange={setMokuColumnWidths} suppNote={mokuWhy} />
               : view === 'jikou'

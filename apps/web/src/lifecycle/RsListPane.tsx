@@ -49,7 +49,7 @@ export function RsListPane({ items, loading, failed, sortKey, sortDir, onSort, s
   /** 集計行を選んでいるか。選ぶと、右ペインに一覧全体の年度推移 */
   summarySelected: boolean;
   onSelectSummary: () => void;
-  /** 選んだ年度に RS のデータが無いときの説明（あるときは null） */
+  /** 選んだ年度に RS のデータが無い、または探した予算事業 ID の事業が無いときの説明（一覧が空のときに出す。無ければ null） */
   yearNote: string | null;
   /** 選んだ年度の執行額が、値のある全事業で 0 のときの説明（そうでなければ null） */
   spentNote: string | null;

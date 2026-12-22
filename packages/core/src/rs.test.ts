@@ -45,6 +45,15 @@ describe('filterRsRows', () => {
     expect(filterRsRows(rows, { ...INITIAL_RS_FILTERS, link: 'unlinked' }, NONE).map(r => r.id)).toEqual(['2']);
   });
 
+  it('filters by the whole 予算事業 ID, not by a part of it (full-width digits and spaces around it are accepted)', () => {
+    const y2024 = rsListRows(index, 2024); // 事業 1 と 10
+    const ids = (id: string) => filterRsRows(y2024, { ...INITIAL_RS_FILTERS, id }, NONE).map(r => r.id);
+    expect(ids('1')).toEqual(['1']); // 10 は含めない
+    expect(ids(' １０ ')).toEqual(['10']);
+    expect(ids('2')).toEqual([]); // 2024 年度に無い事業
+    expect(ids(' ')).toEqual(['1', '10']);
+  });
+
   it('returns nothing when no 府省庁 is selected', () => {
     expect(filterRsRows(rows, { ...INITIAL_RS_FILTERS, ministries: [NONE] }, NONE)).toEqual([]);
   });
