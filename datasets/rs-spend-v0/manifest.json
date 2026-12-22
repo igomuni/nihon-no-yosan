@@ -9,127 +9,147 @@
   "terms": [
    "https://rssystem.go.jp/terms",
    "https://www.houjin-bangou.nta.go.jp/riyokiyaku/"
-  ]
+  ],
+  "inputs": {
+   "2025/5-1_RS_2025_支出先_支出情報.csv": "6db1e0d7093db9719c736aceae636f83ec6fbf836692f4e558ea017321109377",
+   "2025/5-2_RS_2025_支出先_支出ブロックのつながり.csv": "b184d13ede06e7216fe15d4fa6c1c7b2cd09cdec5111b5d49284e4bea5486046",
+   "2025/5-3_RS_2025_支出先_費目・使途.csv": "0c1562f2043ea5948dc524bbcb6839b95bba61f379d105097e4415fef7f38cec",
+   "2025/5-4_RS_2025_支出先_国庫債務負担行為等による契約.csv": "c43a74df1a7c1f272766efc569500701b4a1a22f84cd4915b6f1b1b3a3dea22c",
+   "2026/5-1_RS_2026_支出先_支出情報.csv": "74e3879aedc7f653a0bec07030627d9e730909bf9091ac101ca66c86e3b55f4f",
+   "2026/5-2_RS_2026_支出先_支出ブロックのつながり.csv": "6c192932f7a24235ac18177af5d4b1f8a0dcb57d079cdf2643fc30cb0f742d42",
+   "2026/5-3_RS_2026_支出先_費目・使途.csv": "db7356686e5a9fb15973b0d8c15eff7d0f9655ef23d843b17326692aab4b48b7",
+   "2026/5-4_RS_2026_支出先_国庫債務負担行為等による契約.csv": "bb67a2ed9ab4ce48345dc766ef8fea2c9d9927eaf432db65d9a532e87f9d8109"
+  }
  },
  "redaction": {
   "2025": {
    "marker": "非表示（個人名の可能性あり）",
-   "maskedDistinctNames": 4405,
-   "freeTextNamesExcludedAsGeneric": 126,
-   "freeTextNamesUsed": 4223,
-   "corpNamesKeptByRule5": 20430,
-   "keptDistinctNamesWithoutCorpNumber": 2193,
-   "keptRowsWithoutCorpNumber": 10000,
+   "maskedDistinctNames": 75,
+   "partMaskedDistinctNames": 17,
+   "freeTextNamesExcludedAsGeneric": 0,
+   "freeTextNamesUsed": 83,
+   "corpNames": 20430,
+   "keptDistinctNamesWithoutCorpNumber": 6519,
+   "keptRowsWithoutCorpNumber": 21894,
    "stat": {
     "5-1": {
      "rows": 100128,
-     "nameMaskedRows": 10474,
+     "nameMaskedRows": 84,
+     "namePartMaskedRows": 17,
      "addrMasked": 196,
-     "freeCellsChanged": 3440,
-     "freeReplacements": 3453
+     "freeCellsChanged": 36,
+     "freeReplacements": 36
     },
     "5-2": {
      "rows": 23381,
      "nameMaskedRows": 0,
+     "namePartMaskedRows": 0,
      "addrMasked": 0,
-     "freeCellsChanged": 1060,
-     "freeReplacements": 1062
+     "freeCellsChanged": 14,
+     "freeReplacements": 14
     },
     "5-3": {
      "rows": 33581,
-     "nameMaskedRows": 1459,
+     "nameMaskedRows": 14,
+     "namePartMaskedRows": 1,
      "addrMasked": 0,
-     "freeCellsChanged": 196,
-     "freeReplacements": 199
+     "freeCellsChanged": 10,
+     "freeReplacements": 12
     },
     "5-4": {
      "rows": 9716,
-     "nameMaskedRows": 59,
+     "nameMaskedRows": 0,
+     "namePartMaskedRows": 0,
      "addrMasked": 1,
-     "freeCellsChanged": 6,
-     "freeReplacements": 6
+     "freeCellsChanged": 0,
+     "freeReplacements": 0
     }
    }
   },
   "2026": {
    "marker": "非表示（個人名の可能性あり）",
-   "maskedDistinctNames": 4614,
-   "freeTextNamesExcludedAsGeneric": 131,
-   "freeTextNamesUsed": 4416,
-   "corpNamesKeptByRule5": 20885,
-   "keptDistinctNamesWithoutCorpNumber": 2229,
-   "keptRowsWithoutCorpNumber": 9680,
+   "maskedDistinctNames": 84,
+   "partMaskedDistinctNames": 10,
+   "freeTextNamesExcludedAsGeneric": 0,
+   "freeTextNamesUsed": 88,
+   "corpNames": 20885,
+   "keptDistinctNamesWithoutCorpNumber": 6759,
+   "keptRowsWithoutCorpNumber": 21862,
    "stat": {
     "5-1": {
      "rows": 102475,
-     "nameMaskedRows": 10887,
+     "nameMaskedRows": 91,
+     "namePartMaskedRows": 12,
      "addrMasked": 111,
-     "freeCellsChanged": 4090,
-     "freeReplacements": 4108
+     "freeCellsChanged": 46,
+     "freeReplacements": 46
     },
     "5-2": {
      "rows": 24499,
      "nameMaskedRows": 0,
+     "namePartMaskedRows": 0,
      "addrMasked": 0,
-     "freeCellsChanged": 1178,
-     "freeReplacements": 1180
+     "freeCellsChanged": 13,
+     "freeReplacements": 13
     },
     "5-3": {
      "rows": 34671,
-     "nameMaskedRows": 1359,
+     "nameMaskedRows": 13,
+     "namePartMaskedRows": 0,
      "addrMasked": 0,
-     "freeCellsChanged": 243,
-     "freeReplacements": 260
+     "freeCellsChanged": 11,
+     "freeReplacements": 16
     },
     "5-4": {
      "rows": 9831,
-     "nameMaskedRows": 40,
+     "nameMaskedRows": 0,
+     "namePartMaskedRows": 0,
      "addrMasked": 7,
-     "freeCellsChanged": 11,
-     "freeReplacements": 11
+     "freeCellsChanged": 0,
+     "freeReplacements": 0
     }
    }
   }
  },
  "files": {
   "2025/5-1_RS_2025_支出先_支出情報.csv": {
-   "sha256": "8201f3a192656a30f13ef0351a252f740e637410bec32e6caeddec9829c88420",
-   "bytes": 49953710,
+   "sha256": "07e839e0f228d36578805a908afcca9665dc7acba6b5a40ce3f8e098e7461be6",
+   "bytes": 49719882,
    "rows": 100128
   },
   "2025/5-2_RS_2025_支出先_支出ブロックのつながり.csv": {
-   "sha256": "0c6373dd15acbc3145c38e04ed1b4203c7fdfcef7f4ff3859ab212ead096c230",
-   "bytes": 5774776,
+   "sha256": "89590dc7314caf9f49c3fd2b11b92e07680e3af1bb658f4c69fc512c5cbdb642",
+   "bytes": 5766791,
    "rows": 23381
   },
   "2025/5-3_RS_2025_支出先_費目・使途.csv": {
-   "sha256": "3d487e46400bd8a63a372b2179c0d6825950752af8bea9fa76da04ad641715a6",
-   "bytes": 12611913,
+   "sha256": "4ab33b4ad765b934651780396b87e211b1bbcac4c977bbb4335099fdaa91e814",
+   "bytes": 12597772,
    "rows": 33581
   },
   "2025/5-4_RS_2025_支出先_国庫債務負担行為等による契約.csv": {
-   "sha256": "e3a2311e220f42be6cdf40fecc129dbfd8bf4454bd622bf11fc4e744c86d9996",
-   "bytes": 2867120,
+   "sha256": "feddffd368c284e1ad819900b9a77d70ad58288c161b478c1c3c7fba7c5e7ffd",
+   "bytes": 2865816,
    "rows": 9716
   },
   "2026/5-1_RS_2026_支出先_支出情報.csv": {
-   "sha256": "b627fb5618b4ed0bf1845740e8eddbdee3e2b6df3b7234b77cbc006ad5869205",
-   "bytes": 51634495,
+   "sha256": "6956f39e34990ddb58b8f6be592f26a5be69a6f50de0c94cd64ed756d77e1fb1",
+   "bytes": 51372668,
    "rows": 102475
   },
   "2026/5-2_RS_2026_支出先_支出ブロックのつながり.csv": {
-   "sha256": "6cef2862971c1b83d3d405cf08977cfef859ae2f0147a7eac416caf979188f0d",
-   "bytes": 5893196,
+   "sha256": "28aed61f72c0fc0ffa9552581a52387786567e9ef941a336c5aca6894d98f760",
+   "bytes": 5879535,
    "rows": 24499
   },
   "2026/5-3_RS_2026_支出先_費目・使途.csv": {
-   "sha256": "b5aed32d214862f366fe88f2f77e6d63c76fea8c87de2cb62eb92e08568c5797",
-   "bytes": 13097244,
+   "sha256": "7ee42089495fc73689c22442df1c61d12a82e86763c9531e686bbab888f1e22a",
+   "bytes": 13084239,
    "rows": 34671
   },
   "2026/5-4_RS_2026_支出先_国庫債務負担行為等による契約.csv": {
-   "sha256": "ef764a78fe121772ec2a9c5927c826571fe6fdd6f066b5df6ed394dbabf9822a",
-   "bytes": 2965279,
+   "sha256": "bfbe97c9301d678e5d3ac6fee82ff3e5f5cd2266c2500de902c0bcf08f8a7d9b",
+   "bytes": 2964423,
    "rows": 9831
   }
  }
