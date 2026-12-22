@@ -5,10 +5,11 @@
  * - 組織名のうしろに人の名前が付くもの（「〇〇協会 会長 姓名」）は、人の名前の部分だけ置き換える（法人番号のある行も）。
  * - 自由記述の列は、伏せた名前のうち、人の名前の形をしたものか、6 字以上のものだけを探して置き換える（3 字以上で、出現が 20 回未満のもの）。
  * - 法人番号がない行の所在地は、置き換える。
+ * - 規則では見つからない名前は、読んで見つけた場所の一覧（`datasets/payee-names/masked-places.csv`。名前は持たず、伏せたあとの文を持つ）に当たるセルを、伏せたあとの文にする。
  * - 伏せたあとの表をもう一度通しても、変わらない（伏せ残しが無いかの照合に使う。`migrate/release-rs-spend.ts`）。
  */
 import type { Rec } from './csv.ts';
-import { judgePayeeName, isSearchablePerson, payeeCore, type PayeeJudgement, type PayeeNameLists } from './payee-name.ts';
+import { judgePayeeName, isSearchablePerson, payeeCore, type MaskedPlace, type PayeeJudgement, type PayeeNameLists } from './payee-name.ts';
 
 /** 置き換えた箇所に入れる文字 */
 export const REDACT_MARK = '非表示（個人名の可能性あり）';
@@ -63,6 +64,28 @@ export function hasNoCorpNumber(corp: string | undefined): boolean {
   return t === '' || /^9+$/.test(t);
 }
 
+/** 伏せる名前として認める形（漢字・かなの 1〜6 字か「姓 名」、カタカナの読み、英字の名前）。場所の一覧が、関係のないセルに当たらないようにする */
+const PLACE_PERSON = String.raw`(?:[ァ-ヴー]{2,12}|[\p{Script=Han}々ヶぁ-んァ-ヴー]{1,6}(?:\s+[\p{Script=Han}々ヶぁ-んァ-ヴー]{1,4})?|[A-Za-z.'-]+(?: [A-Za-z.'-]+){0,3})`;
+/** 組織名のすぐうしろに続いて終わるとき（「株式会社〇〇姓 名」）と、自由記述のセルの全部が名前のときの形。「株式会社〇〇東京支店」「人件費等」に当たらないように、空白のあるものだけ */
+const PLACE_PERSON_SPACED = String.raw`[\p{Script=Han}々ヶ]{1,4}\s+[\p{Script=Han}々ヶぁ-んァ-ヴー]{1,4}`;
+
+/** 場所の一覧から、セルの値を伏せたあとの文にする関数を作る（当たらなければ、そのまま）。伏せたあとの文を渡しても、変わらない */
+export function placeMasker(places: readonly MaskedPlace[]): (column: MaskedPlace['column'], corp: string | undefined, value: string) => string {
+  const esc = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const compiled = places.map(p => {
+    const parts = p.masked.split(REDACT_MARK);
+    if (parts.length < 2) throw new Error(`伏せる所の無い文が、場所の一覧にある: ${p.masked}`);
+    // 前後の文が短いと、別のセルにも当たるので、法人番号で絞る
+    if (parts.join('').length < 6 && !p.corp) throw new Error(`前後の文が短いので、法人番号が要る: ${p.masked}`);
+    const glued = parts.length === 2 && parts[1] === '' && (parts[0] === '' ? p.column === '自由記述' : /[\p{L}ー]$/u.test(parts[0]!));
+    return { ...p, head: parts[0]!, re: new RegExp(`^${parts.map(esc).join(`(?:${esc(REDACT_MARK)}|${glued ? PLACE_PERSON_SPACED : PLACE_PERSON})`)}$`, 'u') };
+  });
+  return (column, corp, value) => {
+    for (const p of compiled) if (p.column === column && value.startsWith(p.head) && (!p.corp || p.corp === (corp ?? '').trim()) && p.re.test(value)) return p.masked;
+    return value;
+  };
+}
+
 export interface SpendRedactReport {
   marker: string;
   maskedDistinctNames: number;
@@ -76,7 +99,8 @@ export interface SpendRedactReport {
   knownCorpNames?: number;
   keptDistinctNamesWithoutCorpNumber: number;
   keptRowsWithoutCorpNumber: number;
-  stat: Record<string, { rows: number; nameMaskedRows: number; namePartMaskedRows: number; addrMasked: number; freeCellsChanged: number; freeReplacements: number }>;
+  /** 場所の一覧（`maskedPlaces`）に当たって伏せたセルの数は placeCells */
+  stat: Record<string, { rows: number; nameMaskedRows: number; namePartMaskedRows: number; addrMasked: number; freeCellsChanged: number; freeReplacements: number; placeCells: number }>;
 }
 
 export interface SpendRedaction {
@@ -185,10 +209,11 @@ export function redactSpend(input: Record<SpendKey, readonly Rec[]>, options: Sp
   const names = cand.filter(n => (freq.get(n) ?? 0) < GENERIC_FREQUENCY);
   const pat = pattern(names);
 
+  const atPlace = placeMasker(options.lists.maskedPlaces);
   const stat: SpendRedactReport['stat'] = {};
   const tables = {} as Record<SpendKey, Rec[]>;
   for (const k of SPEND_KEYS) {
-    const s = (stat[k] = { rows: 0, nameMaskedRows: 0, namePartMaskedRows: 0, addrMasked: 0, freeCellsChanged: 0, freeReplacements: 0 });
+    const s = (stat[k] = { rows: 0, nameMaskedRows: 0, namePartMaskedRows: 0, addrMasked: 0, freeCellsChanged: 0, freeReplacements: 0, placeCells: 0 });
     const c = NAME_COLS[k];
     tables[k] = input[k].map(src => {
       const row: Rec = { ...src };
@@ -224,6 +249,20 @@ export function redactSpend(input: Record<SpendKey, readonly Rec[]>, options: Sp
           s.freeReplacements += n;
         }
       }
+      // 規則で伏せたあとに、場所の一覧に当てる
+      const corp = c ? row[c.corp] : '';
+      const place = (column: MaskedPlace['column'], col: string): void => {
+        const v = row[col] ?? '';
+        const nv = v ? atPlace(column, corp, v) : v;
+        if (nv === v) return;
+        row[col] = nv;
+        s.placeCells++;
+      };
+      if (c) {
+        place('支出先名', c.name);
+        for (const a of c.addr) place('所在地', a);
+      }
+      for (const col of FREE_COLS[k]) place('自由記述', col);
       return row;
     });
   }

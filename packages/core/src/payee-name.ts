@@ -11,8 +11,18 @@ export interface PayeeNameLists {
   municipalities: ReadonlySet<string>;
   /** 規則では決まらないが、読んで、個人名でないと確かめた名前 */
   reviewed: ReadonlySet<string>;
+  /** 規則では見つからない人の名前のある場所（読んで見つけたもの） */
+  maskedPlaces: readonly MaskedPlace[];
 }
-export const EMPTY_PAYEE_LISTS: PayeeNameLists = { municipalities: new Set(), reviewed: new Set() };
+/** 人の名前のある場所。名前は持たず、伏せたあとの文だけを持つ */
+export interface MaskedPlace {
+  column: '支出先名' | '自由記述' | '所在地';
+  /** この法人番号の行だけに当てる。空なら、どの行にも */
+  corp: string;
+  /** 伏せたあとの、セルの全部の文（伏せた所に `REDACT_MARK`） */
+  masked: string;
+}
+export const EMPTY_PAYEE_LISTS: PayeeNameLists = { municipalities: new Set(), reviewed: new Set(), maskedPlaces: [] };
 
 const PREFECTURES = new Set(
   '北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県'.split(' '),
