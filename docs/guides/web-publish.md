@@ -51,6 +51,7 @@ RS の支出先の CSV（5-1〜5-4）を、個人名の可能性がある名前�
 - **作り方:** `node packages/pipeline/src/migrate/package-rs-spend.ts data/download/rs datasets/terms.json <出力ディレクトリ> <タグ> [版（既定 2025,2026）]`（第 1 引数は、`2025/`・`2026/` を持つ親のディレクトリ。約 20 秒）。`terms.json` で `rssystem.go.jp` と `houjin-bangou.nta.go.jp` が、どちらも本文を読んだ（`page-read`）PDL1.0 でなければ止まる。出力は `manifest.json`・`rs-spend-v0.tar.gz`・`release.json`・`kept-names-without-corp-number.txt`（確認用。tar.gz には入れない）。
 - **置くもの:** 版（2025 年度版・2026 年度版）ごとに 4 ファイルと `manifest.json`（計 9 ファイル、15.7 MB（tar.gz）。tar.gz の中は `2025/`・`2026/`）。サイトの配布物から、見出しとセルの NFKC・前後の空白の除去と、伏せ字をして作る（元号は変えない。伏せる名前は版ごとに別々に決める）。`manifest.json` は `datasets/rs-spend-v0/manifest.json` に置く。
 - **公開:** Releases（タグ `dataset-rs-spend-v0-r3`、2026-12-02。前は `dataset-rs-spend-v0`・`-r2`）に置いた。`release.json` は `datasets/rs-spend-v0/`。tar.gz の SHA-256 は、リリースに置いたものを正とする。中身を出し直すときは、タグを変える。
+- **GitHub Actions で作る（ふつうはこちら）:** 下の「Actions でデータセットを作る」（`dataset` に `rs-spend-v0`）。名前を伏せるところまでは作業環境で行い、Actions は、伏せたあとの tar.gz を確かめてリリースする（`scripts/datasets/README.md` の「RS の支出先のブランチ」）。
 
 ## 昔の行政事業レビューのデータ（`gyoukaku-v0`）
 
@@ -77,9 +78,9 @@ RS の支出先の CSV（5-1〜5-4）を、個人名の可能性がある名前�
 
 ## Actions でデータセットを作る（`dataset-release`）
 
-`.github/workflows/dataset-release.yml`。Actions のタブから手で動かす（Run workflow）。今は `gyoukaku-v0`・`rs-v0`・`mof-history-v0`。データセットごとの作り方は `scripts/datasets/<名前>/`（決まりは `scripts/datasets/README.md`）。
+`.github/workflows/dataset-release.yml`。Actions のタブから手で動かす（Run workflow）。今は `gyoukaku-v0`・`rs-v0`・`mof-history-v0`・`rs-spend-v0`。データセットごとの作り方は `scripts/datasets/<名前>/`（決まりは `scripts/datasets/README.md`）。
 
-1. **元ファイルを取る**（`fetch.sh`）: サイトからブラウザの User-Agent で取り、`datasets/<名前>/inputs.json` と SHA-256・バイト数を照合する。違えば止まる（`refresh_inputs` を入れると、`inputs.json` を書き直して進める）。サイトに届かないときは、リリース `dataset-<名前>-inputs` があれば、そこから取る（`gyoukaku-v0`）。`rs-v0` は、サイトが Actions のサーバーに ZIP を返さないので、ブランチ `inputs/rs-v0` の ZIP を使う。`mof-history-v0` も、サイトが Actions のサーバーに 404 を返すので、ブランチ `inputs/mof-history-v0` の元ファイルを使う（どちらも `scripts/datasets/README.md`）。
+1. **元ファイルを取る**（`fetch.sh`）: サイトからブラウザの User-Agent で取り、`datasets/<名前>/inputs.json` と SHA-256・バイト数を照合する。違えば止まる（`refresh_inputs` を入れると、`inputs.json` を書き直して進める）。サイトに届かないときは、リリース `dataset-<名前>-inputs` があれば、そこから取る（`gyoukaku-v0`）。`rs-v0` は、サイトが Actions のサーバーに ZIP を返さないので、ブランチ `inputs/rs-v0` の ZIP を使う。`mof-history-v0` も、サイトが Actions のサーバーに 404 を返すので、ブランチ `inputs/mof-history-v0` の元ファイルを使う（どちらも `scripts/datasets/README.md`）。`rs-spend-v0` は、伏せる前の氏名を公開の場所に置かないよう、作業環境で名前を伏せたあとの tar.gz をブランチ `inputs/rs-spend-v0` から取り、伏せ残しが無いか確かめる。
 2. **作る**（`build.sh`）: tar.gz・`release.json`・`manifest.json`。`datasets/<名前>/manifest.json` を書き直す。
 3. **照合**: tar.gz を展開して、`verify.ts` で manifest と全件照合する。
 4. **変わったか**: 作り直した manifest の SHA-256 が、今の `release.json` の `manifestSha256` と同じなら、ここで終わる（リリースも PR も作らない。`force` で作る）。

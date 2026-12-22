@@ -56,6 +56,12 @@ describe('redactSpend', () => {
   it('元の行は変えない', () => {
     expect(input['5-1'][0]!['支出先名']).toBe('山田太郎');
   });
+  it('伏せたあとの表をもう一度通しても、変わらない', () => {
+    const t = empty();
+    t['5-1'] = [r51('山田太郎', ''), r51('見本協会 会長 鈴木花子', ''), r51('会社A', ''), r51('株式会社乙', '3333333333333', { 契約概要: '山田太郎への委託' })];
+    const once = redactSpend(t, { lists }).tables;
+    expect(redactSpend(once, { lists }).tables).toEqual(once);
+  });
   it('件数を数える', () => {
     expect(out.report.maskedDistinctNames).toBe(3);
     expect(out.report.stat['5-1']!.nameMaskedRows).toBe(4);

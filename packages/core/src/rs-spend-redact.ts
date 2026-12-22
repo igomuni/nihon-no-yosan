@@ -5,6 +5,7 @@
  * - 組織名のうしろに人の名前が付くもの（「〇〇協会 会長 姓名」）は、人の名前の部分だけ置き換える（法人番号のある行も）。
  * - 自由記述の列は、伏せた名前のうち、人の名前の形をしたものか、6 字以上のものだけを探して置き換える（3 字以上で、出現が 20 回未満のもの）。
  * - 法人番号がない行の所在地は、置き換える。
+ * - 伏せたあとの表をもう一度通しても、変わらない（伏せ残しが無いかの照合に使う。`migrate/release-rs-spend.ts`）。
  */
 import type { Rec } from './csv.ts';
 import { judgePayeeName, isSearchablePerson, payeeCore, type PayeeJudgement, type PayeeNameLists } from './payee-name.ts';
@@ -117,6 +118,7 @@ export function redactSpend(input: Record<SpendKey, readonly Rec[]>, options: Sp
 
   const cache = new Map<string, PayeeJudgement>();
   const judge = (n: string, hasCorp: boolean): PayeeJudgement => {
+    if (n.includes(REDACT_MARK)) return { action: 'keep', persons: [] };
     const key = `${hasCorp ? 1 : 0}${n}`;
     let j = cache.get(key);
     if (!j) cache.set(key, (j = judgePayeeName(n, options.lists, corpNames.has(n) || ministries.has(n), hasCorp)));
