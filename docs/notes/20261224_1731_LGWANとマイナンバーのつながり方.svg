@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 885" width="1240" height="885" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" fill="#1f2933"><rect width="1240" height="885" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+<style>.h{font-size:19px;font-weight:700}.s{font-size:15px}.l{stroke-width:3;fill:none;marker-start:url(#a);marker-end:url(#a)}.n{font-size:16px;font-weight:700;fill:#fff;text-anchor:middle}.m{text-anchor:middle}</style>
+<text x="30" y="42" font-size="25" font-weight="700">役所・LGWAN・マイナンバーの情報連携のつながり</text>
+<text x="30" y="70" class="s" fill="#52606d">赤い線がマイナンバー関連の通信。上の段がサーバー、真ん中が回線、下の段が役所の中。</text>
+<text x="30" y="108" class="s" font-weight="700" fill="#52606d">サーバー（クラウド）</text>
+<g stroke-width="2"><rect x="30" y="120" width="270" height="150" rx="10" fill="#e6f0fb" stroke="#2b6cb0"/><rect x="345" y="120" width="250" height="150" rx="10" fill="#fdf3dc" stroke="#b7791f"/><rect x="640" y="120" width="270" height="150" rx="10" fill="#e6f0fb" stroke="#2b6cb0"/><rect x="975" y="120" width="235" height="150" rx="10" fill="#f1f3f5" stroke="#7b8794"/></g>
+<g class="m"><text x="165" y="152" class="h">標準化した業務システム</text><text x="165" y="178" class="s">住民記録・税・福祉など</text><text x="165" y="216" class="s" font-weight="700">ガバメントクラウド</text><text x="165" y="240" class="s">自治体の約8割がAWSを採用</text>
+<text x="470" y="152" class="h">中間サーバー</text><text x="470" y="178" class="s">照会に答えるための副本を置く</text><text x="470" y="216" class="s" font-weight="700">民間のクラウド事業者の環境</text><text x="470" y="240" class="s">運営はJ-LIS。事業者名は未確認</text>
+<text x="775" y="152" class="h">情報提供ネットワーク</text><text x="775" y="175" class="h">システム</text><text x="775" y="200" class="s">役所どうしの照会を仲介</text><text x="775" y="228" class="s" font-weight="700">ガバメントクラウド（第三期）</text><text x="775" y="252" class="s">運営は国。どのクラウドかは未確認</text>
+<text x="1092" y="172" class="h">国の役所や</text><text x="1092" y="198" class="h">ほかの自治体</text><text x="1092" y="230" class="s">照会する相手</text></g>
+<rect x="200" y="400" width="1010" height="96" rx="10" fill="#e3f4ea" stroke="#2f855a" stroke-width="2"/>
+<text x="760" y="455" class="h m">LGWAN（総合行政ネットワーク）</text><text x="760" y="481" class="s m">役所専用の閉じたネットワーク。インターネットとは別。運営はJ-LIS</text>
+<rect x="30" y="600" width="1180" height="230" rx="12" fill="#fff" stroke="#52606d" stroke-width="2"/><text x="660" y="632" class="h">市区町村の役所の中（三層の対策）</text>
+<g stroke-width="2"><rect x="50" y="650" width="370" height="155" rx="8" fill="#fde8e8" stroke="#c53030"/><rect x="455" y="650" width="350" height="155" rx="8" fill="#e3f4ea" stroke="#2f855a"/><rect x="840" y="650" width="350" height="155" rx="8" fill="#f1f3f5" stroke="#7b8794"/></g>
+<g class="m"><text x="235" y="684" class="h">マイナンバー利用事務系</text><text x="235" y="714" class="s">住民記録・税・福祉の端末</text><text x="235" y="746" class="s">ほかの網とは原則つながない</text><text x="235" y="770" class="s">公的なシステムとだけ、相手を限って通信</text>
+<text x="630" y="684" class="h">LGWAN接続系</text><text x="630" y="714" class="s">職員のふだんの事務、庁内メール</text><text x="630" y="746" class="s">LGWAN上の共同サービスを使う</text>
+<text x="1015" y="684" class="h">インターネット接続系</text><text x="1015" y="714" class="s">ウェブ閲覧、外部とのメール</text><text x="1015" y="746" class="s">都道府県単位の</text><text x="1015" y="770" class="s">セキュリティクラウドを通って外へ</text></g>
+<g stroke="#c53030"><path class="l" d="M100 274V646"/><path class="l" d="M330 646V500"/><path class="l" d="M430 396V274"/><path class="l" d="M530 274V396"/><path class="l" d="M700 396V274"/><path class="l" d="M914 195H971"/></g>
+<path class="l" d="M630 646V500" stroke="#2f855a"/><path class="l" d="M1092 274V396" stroke="#2f855a"/>
+<path d="M330 498V440H430V398" stroke="#c53030" stroke-width="3" stroke-dasharray="7 5" fill="none"/><path d="M530 398V420H700V398" stroke="#c53030" stroke-width="3" stroke-dasharray="7 5" fill="none"/>
+<g fill="#c53030"><circle cx="100" cy="340" r="14"/><circle cx="330" cy="550" r="14"/><circle cx="700" cy="335" r="14"/><circle cx="942" cy="168" r="14"/></g>
+<text x="100" y="346" class="n">1</text><text x="330" y="556" class="n">2</text><text x="700" y="341" class="n">3</text><text x="722" y="341" class="s">照会と回答のやり取り</text><text x="942" y="174" class="n">4</text>
+<text x="122" y="336" class="s">専用線など閉じた回線か、</text><text x="122" y="358" class="s">LGWANのクラウド接続</text><text x="122" y="380" class="s">サービスを使う</text>
+<text x="352" y="556" class="s">中間サーバーへ副本を登録し、照会する</text>
+<text x="645" y="552" class="s">メール、共同サービス</text><text x="1080" y="340" class="s" text-anchor="end">国の網（GSS）とも接続</text>
+<text x="30" y="862" class="s" fill="#52606d">公開資料から描いた概念図（2026-12-24）。住基ネットなど一部は省略。1の経路は、クラウド側の業務システムと役所を結ぶ回線を示す。</text>
+</svg>
