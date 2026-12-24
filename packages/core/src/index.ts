@@ -18,6 +18,15 @@ export type {
 } from './budget-request-trend.ts';
 export { amount, normalizeRsText, parseCsv, readCsv, readRsCsv, type Rec } from './csv.ts';
 export {
+  isLocalGovCode,
+  mergeLocalGovs,
+  readSupportList,
+  splitLocalGovName,
+  STANDARD_SYSTEMS,
+  type LocalGov,
+  type SupportListRow,
+} from './local-gov-standardization.ts';
+export {
   mofAmountJikou,
   mofAmountKou,
   mofAmountMoku,

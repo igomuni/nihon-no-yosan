@@ -1,0 +1,31 @@
+{
+ "schema": "nihon-no-yosan/local-gov-standardization-inputs/v0",
+ "note": "デジタル庁「特定移行支援システム一覧」の Excel。ページ https://www.digital.go.jp/policies/local_governments のリンクから取得した。published は国が公表した団体数とシステム数",
+ "downloadedOn": "2026-12-25",
+ "inputs": [
+  {
+   "asOf": "2025-01-31",
+   "file": "20250404_policies_local_governments_doc_2.xlsx",
+   "sheet": "結果一覧",
+   "url": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/c58162cb-92e5-4a43-9ad5-095b7c45100c/b17d771a/20250404_policies_local_governments_doc_2.xlsx",
+   "sha256": "822238f0b53dcaf914d92927e181c8db07b3c2eb7ce99c92fcc79198e50fccfe",
+   "bytes": 73978,
+   "published": {
+    "municipalities": 554,
+    "systems": 2989
+   }
+  },
+  {
+   "asOf": "2026-03-31",
+   "file": "20260630_policies_local_governments_doc_2.xlsx",
+   "sheet": "結果一覧",
+   "url": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/c58162cb-92e5-4a43-9ad5-095b7c45100c/16aba408/20260630_policies_local_governments_doc_2.xlsx",
+   "sha256": "3fb852dbec6836439b87f44b53cc4f55e062b984b2b837722e012796d186c411",
+   "bytes": 115449,
+   "published": {
+    "municipalities": 1015,
+    "systems": 10013
+   }
+  }
+ ]
+}
