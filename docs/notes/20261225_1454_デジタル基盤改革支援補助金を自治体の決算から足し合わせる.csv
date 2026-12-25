@@ -6,244 +6,446 @@
 111007,さいたま市,2024,2326729000,円単位,https://www.city.saitama.lg.jp/006/007/011/002/p124022_d/fil/gyouseihoukokusyo.pdf#page=25,一致
 131091,品川区,2024,1260289000,決算,前の調査の表（docs/notes の「調査の型」の 費用.csv）,一致
 131121,世田谷区,2024,982777000,千円単位,https://www.city.setagaya.lg.jp/documents/27803/3.pdf#page=30,RSに名前なし（「その他」）
-131113,大田区,2024,970252000,円単位。読んだ資料に特別会計はそろっていない,令和6年度歳入歳出決算概要説明書 https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/kessan/r06_kessan.files/22.pdf,
+131113,大田区,2024,970252000,円単位。読んだ資料に特別会計はそろっていない,令和6年度歳入歳出決算概要説明書 https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/kessan/r06_kessan.files/22.pdf,RSに名前なし（「その他」）
 141500,相模原市,2024,898682000,円単位。一般会計,https://www.city.sagamihara.kanagawa.jp/_res/projects/default_project/_page_/001/003/979/r06/ippan_kaikei.pdf#page=28,RSに名前なし（「その他」）
 122041,船橋市,2024,821335000,円単位。4つの会計を足した,https://www.city.funabashi.lg.jp/shisei/zaisei/002/p140636_d/fil/kessansho06.pdf#page=43,RSに名前なし（「その他」）
-282103,加古川市,2024,582135000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度各会計歳入歳出決算事項別明細書資料 https://www.city.kakogawa.lg.jp/material/files/group/9/R6-sasshi4.pdf,
-131083,江東区,2024,559103000,円単位。読んだ資料に特別会計はそろっていない,決算実績報告書（一般会計） https://www.city.koto.lg.jp/011102/kuse/yosanzaise/kessan/5672/documents/r6kessanjisseki-ippankaikei.pdf,
-131105,目黒区,2024,515151000,円単位。読んだ資料に特別会計はそろっていない,令和6年度（2024年度）主要な施策の成果等報告書（全頁） https://www.city.meguro.tokyo.jp/documents/2236/r6syuyousesaku.pdf,
-131202,練馬区,2024,493766000,円単位。読んだ資料に特別会計はそろっていない,一般会計 https://www.city.nerima.tokyo.jp/kusei/zaisei/kessan/r6/06kessannsetumei.files/02_06ippan.pdf,
-131059,文京区,2024,488778000,円単位。2か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度主要施策の成果ー予算執行の実績報告ー https://www.city.bunkyo.lg.jp/documents/5590/r6_syuyousesaku.pdf,
-272051,吹田市,2024,472774000,千円単位。読んだ資料に特別会計はそろっていない,表紙、目次、決算の概要、歳入・歳出決算の概要、総括 https://www.city.suita.osaka.jp/_res/projects/default_project/_page_/001/040/442/R6nenndo_syuyounasesaku_hyousi.pdf,
-272078,高槻市,2024,457730000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,歳入歳出決算附属書類及び運用基金に関する調書 https://www.city.takatsuki.osaka.jp/uploaded/attachment/59659.pdf,
-131164,豊島区,2024,452550000,円単位。7か所を足した。読んだ資料に特別会計はそろっていない,各会計決算参考書(令和6年度) https://www.city.toshima.lg.jp/documents/57121/sannkousho_6.pdf,
-142051,藤沢市,2024,444709000,円単位。4か所を足した。読んだ資料に特別会計はそろっていない,令和6年度藤沢市決算書及び附属書類 https://www.city.fujisawa.kanagawa.jp/documents/39285/r6kessansyo.pdf,
-132098,町田市,2024,442058000,円単位。読んだ資料に特別会計はそろっていない,令和6年度（2024年度）決算書 https://www.city.machida.tokyo.jp/shisei/gyouzaisei/cost/kesan/kessansho.files/2024_kessansyo.pdf,
-131156,杉並区,2024,435067000,円単位。読んだ資料に特別会計はそろっていない,5-1歳入決算一覧 https://www.city.suginami.tokyo.jp/documents/22201/r6keieihoukoku-sainyuu.pdf,
+272272,東大阪市,2024,691000000,概数。翌年度の資料にある前年度の額。読んだ資料に特別会計はそろっていない,決算の状況 https://www.city.higashiosaka.lg.jp/cmsfiles/contents/0000000/531/R7_kessannojoukyou.pdf,RSに名前なし（「その他」）
+282103,加古川市,2024,582135000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度各会計歳入歳出決算事項別明細書資料 https://www.city.kakogawa.lg.jp/material/files/group/9/R6-sasshi4.pdf,RSに名前なし（「その他」）
+131083,江東区,2024,559103000,円単位。読んだ資料に特別会計はそろっていない,決算実績報告書（一般会計） https://www.city.koto.lg.jp/011102/kuse/yosanzaise/kessan/5672/documents/r6kessanjisseki-ippankaikei.pdf,RSに名前なし（「その他」）
+131105,目黒区,2024,515151000,円単位。読んだ資料に特別会計はそろっていない,令和6年度（2024年度）主要な施策の成果等報告書（全頁） https://www.city.meguro.tokyo.jp/documents/2236/r6syuyousesaku.pdf,RSに名前なし（「その他」）
+131202,練馬区,2024,493766000,円単位。読んだ資料に特別会計はそろっていない,一般会計 https://www.city.nerima.tokyo.jp/kusei/zaisei/kessan/r6/06kessannsetumei.files/02_06ippan.pdf,RSに名前なし（「その他」）
+131059,文京区,2024,488778000,円単位。2か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度主要施策の成果ー予算執行の実績報告ー https://www.city.bunkyo.lg.jp/documents/5590/r6_syuyousesaku.pdf,RSに名前なし（「その他」）
+272051,吹田市,2024,472774000,千円単位。読んだ資料に特別会計はそろっていない,表紙、目次、決算の概要、歳入・歳出決算の概要、総括 https://www.city.suita.osaka.jp/_res/projects/default_project/_page_/001/040/442/R6nenndo_syuyounasesaku_hyousi.pdf,RSに名前なし（「その他」）
+272078,高槻市,2024,457730000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,歳入歳出決算附属書類及び運用基金に関する調書 https://www.city.takatsuki.osaka.jp/uploaded/attachment/59659.pdf,RSに名前なし（「その他」）
+131164,豊島区,2024,452550000,円単位。7か所を足した。読んだ資料に特別会計はそろっていない,各会計決算参考書(令和6年度) https://www.city.toshima.lg.jp/documents/57121/sannkousho_6.pdf,RSに名前なし（「その他」）
+142051,藤沢市,2024,444709000,円単位。4か所を足した。読んだ資料に特別会計はそろっていない,令和6年度藤沢市決算書及び附属書類 https://www.city.fujisawa.kanagawa.jp/documents/39285/r6kessansyo.pdf,RSに名前なし（「その他」）
+132098,町田市,2024,442058000,円単位。読んだ資料に特別会計はそろっていない,令和6年度（2024年度）決算書 https://www.city.machida.tokyo.jp/shisei/gyouzaisei/cost/kesan/kessansho.files/2024_kessansyo.pdf,RSに名前なし（「その他」）
+131156,杉並区,2024,435067000,円単位。読んだ資料に特別会計はそろっていない,5-1歳入決算一覧 https://www.city.suginami.tokyo.jp/documents/22201/r6keieihoukoku-sainyuu.pdf,RSに名前なし（「その他」）
 272108,枚方市,2024,431780000,千円単位。一般会計の1か所だけ確認,https://www.city.hirakata.osaka.jp/cmsfiles/contents/0000052/52610/kessanngaiyousetsumeisyo(R6).pdf#page=52,RSに名前なし（「その他」）
-132225,東久留米市,2024,423412000,円単位。読んだ資料に特別会計はそろっていない,R6一般会計歳入事項別明細書 https://www.city.higashikurume.lg.jp/_res/projects/default_project/_page_/001/027/620/r6ippannsainyuujikoubetu.pdf,
-112194,上尾市,2024,393000000,円単位。読んだ資料に特別会計はそろっていない,一般会計歳入歳出事項別明細書（歳入） https://www.city.ageo.lg.jp/uploaded/attachment/112172.pdf,
-331007,岡山市,2024,393000000,概数。読んだ資料に特別会計はそろっていない,令和６年度決算（案）の概要 https://www.city.okayama.jp/shisei/cmsfiles/contents/0000074/74977/R6kessannogaiyou.pdf,
-272124,八尾市,2024,365984000,円単位。11か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度八尾市一般会計・特別会計歳入歳出決算書 https://www.city.yao.osaka.jp/_res/projects/default_project/_page_/001/009/746/r6kaikei.pdf,
-132071,昭島市,2024,322329000,円単位。読んだ資料に特別会計はそろっていない,令和6年度決算書（一般会計） https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/009/130/r6kessan2.pdf,
-022012,青森市,2024,315924000,円単位。読んだ資料に特別会計はそろっていない,令和6年度青森市一般会計・特別会計歳入歳出決算付属書1（一般会計） https://www.city.aomori.aomori.jp/_res/projects/default_project/_page_/001/007/411/r6huzokusyo1.pdf,
-072010,福島市,2024,310068000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度各会計歳入歳出決算書 https://www.city.fukushima.fukushima.jp/material/files/group/70/R6kessansyo.pdf,
-112020,熊谷市,2024,303410000,円単位。読んだ資料に特別会計はそろっていない,令和6年度熊谷市一般会計歳入歳出決算事項別明細書（歳入） https://www.city.kumagaya.lg.jp/_res/projects/default_project/_page_/001/007/426/r6-sainyu.pdf,
-242012,津市,2024,291720000,円単位。2か所を足した。読んだ資料に特別会計はそろっていない,令和6年度津市歳入歳出決算附属書 https://www.info.city.tsu.mie.jp/_res/projects/default_project/_page_/001/005/578/6huzoku.pdf,
-222101,富士市,2024,284889000,円単位。読んだ資料に特別会計はそろっていない,令和6年度決算書（一般会計：歳入決算事項別明細書16～22款） https://www.city.fuji.shizuoka.jp/documents/15276/04r6.pdf,
-222071,富士宮市,2024,267205000,円単位。読んだ資料に特別会計はそろっていない,一般会計事項別明細書 https://www.city.fujinomiya.lg.jp/documents/7368/09ippankaikeimeisai_compressed.pdf,
-271403,堺市,2024,254486040,円単位。3か所を足した。円の端数が残るので、ほかの会計にもある見込み。読んだ資料に特別会計（国保・介護・後期）もある,決算附属書 https://www.city.sakai.lg.jp/shisei/zaisei/yosan_kessan_shushj/kessan/R6kessanngaiyou.files/05_R6kessannfuzokusyo.pdf,
-132209,東大和市,2024,253769000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度 東大和市一般会計特別会計歳入歳出決算書 https://www.city.higashiyamato.lg.jp/_res/projects/default_project/_page_/001/004/364/r6ippan.pdf,
-272221,羽曳野市,2024,251692000,円単位。読んだ資料に特別会計はそろっていない,一般会計歳入歳出決算書 https://www.city.habikino.lg.jp/material/files/group/49/06_ippan.pdf,
-062014,山形市,2024,236295000,円単位。読んだ資料に特別会計はそろっていない,令和6年度歳入歳出決算事項別明細書 https://www.city.yamagata-yamagata.lg.jp/_res/projects/default_project/_page_/001/016/930/kessanzikoubetu-2024.pdf,
-142115,秦野市,2024,234300000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,各会計決算書及び決算附属資料 https://www.city.hadano.kanagawa.jp/material/files/group/4/kessan2024.pdf,
-152021,長岡市,2024,220349000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度決算の状況 https://www.city.nagaoka.niigata.jp/shisei/cate03/zaisei/file/r06kessan-01.pdf,
-142131,大和市,2024,219786000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度 決算書及び附属書類 https://www.city.yamato.lg.jp/material/files/group/8/R6_kessansyo.pdf,
-242055,桑名市,2024,192533000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度 一般会計・特別会計歳入歳出決算書 https://www.city.kuwana.lg.jp/documents/1658/r6kessansho.pdf,
-222135,掛川市,2024,188170000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度決算書 https://www.city.kakegawa.shizuoka.jp/fs/6/2/0/8/7/5/_/__6_______________.pdf,
-122220,我孫子市,2024,187640000,千円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度一般会計及び特別会計に関する決算説明資料 https://www.city.abiko.chiba.jp/shisei/zaisei/kessan/R6kessan.files/R6kessannsetumeishiryou.pdf,
-112119,本庄市,2024,174407000,円単位。読んだ資料に特別会計はそろっていない,令和6年度 一般会計・特別会計 https://www.city.honjo.lg.jp/material/files/group/4/R6kessansyo.pdf,
-062111,東根市,2024,167600000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度東根市歳入歳出決算書 https://www.city.higashine.yamagata.jp/files/original/202510061016042738a252473.pdf,
-122173,柏市,2024,166299000,円単位。読んだ資料に特別会計はそろっていない,令和6年度柏市歳入歳出決算書 https://www.city.kashiwa.lg.jp/documents/3534/6kessannsyo.pdf,
-212024,大垣市,2024,166033000,千円単位。読んだ資料に特別会計はそろっていない,令和6年度歳入歳出決算実績報告書 https://www.city.ogaki.lg.jp/cmsfiles/contents/0000050/50308/R06_kessan.pdf,
-122165,習志野市,2024,159093000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度習志野市歳入歳出事項別明細書 https://www.city.narashino.lg.jp/material/files/group/17/R6_kessanjikoubetsumeisaisyo.pdf,
-183229,永平寺町,2024,154238000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度 一般会計・特別会計 決算書 https://www.town.eiheiji.lg.jp/200/300/303/p011799_d/fil/R6kessan.pdf,
-132250,稲城市,2024,146356000,円単位。読んだ資料に特別会計はそろっていない,令和6年度一般会計決算書 https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/154/r6_kessan_ippannkaikei.pdf,
-222241,菊川市,2024,145002000,千円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度菊川市各種会計歳入歳出決算及び基金運用状況の審査意見について https://www.city.kikugawa.shizuoka.jp/kansa/documents/r6kakusyukaikeikessantoushinsaikesyo.pdf,
-262099,長岡京市,2024,139666000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度歳入歳出決算書 https://www.city.nagaokakyo.lg.jp/cmsfiles/contents/0000015/15316/R6kessan.pdf,
-122254,君津市,2024,136163000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度君津市各会計歳入歳出決算書 https://www.city.kimitsu.lg.jp/uploaded/attachment/55879.pdf,
-012076,帯広市,2024,134999000,円単位。読んだ資料に特別会計はそろっていない,令和6年度 決算書（全体） https://www.city.obihiro.hokkaido.jp/_res/projects/default_project/_page_/001/003/561/r6_01_kessansyo_all.pdf,
-462152,薩摩川内市,2024,134953000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度各会計決算書 https://www.city.satsumasendai.lg.jp/material/files/group/6/01_R6_kakukaikei_kessannsyo.pdf,
-282065,芦屋市,2024,133560000,円単位。読んだ資料に特別会計はそろっていない,令和6年度歳入歳出決算事項別明細書 https://www.city.ashiya.lg.jp/zaisei/documents/r6jikoubetumeisaisyo.pdf,
-342149,安芸高田市,2024,125176000,千円単位。読んだ資料に特別会計はそろっていない,資料：令和6年度 安芸高田市決算概要 https://www.akitakata.jp/akitakata-media/filer_public/c1/de/c1de8482-a990-485c-9192-8e044edabd9f/01_rei-wa-6nendo-kessan-futsuu-kaikei-zaisei-joukyou.pdf,
-462250,姶良市,2024,124953000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度の決算書 https://www.city.aira.lg.jp/zaisei/gyosei/yosan/kohyo/kessansho/documents/r6kessan.pdf,
-332097,高梁市,2024,123105000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,一般会計・特別会計決算書（令和6年度） https://www.city.takahashi.lg.jp/uploaded/life/69771_240073_misc.pdf,
-262129,京丹後市,2024,121948000,千円単位。読んだ資料に特別会計はそろっていない,決算附属資料（特別会計）-01国民健康保険事業 https://www.city.kyotango.lg.jp/material/files/group/8/R6_51kessanhuzoku_kokuminkenkouhoken.pdf,
+132225,東久留米市,2024,423412000,円単位。読んだ資料に特別会計はそろっていない,R6一般会計歳入事項別明細書 https://www.city.higashikurume.lg.jp/_res/projects/default_project/_page_/001/027/620/r6ippannsainyuujikoubetu.pdf,RSに名前なし（「その他」）
+112194,上尾市,2024,393000000,円単位。読んだ資料に特別会計はそろっていない,一般会計歳入歳出事項別明細書（歳入） https://www.city.ageo.lg.jp/uploaded/attachment/112172.pdf,RSに名前なし（「その他」）
+331007,岡山市,2024,393000000,概数。読んだ資料に特別会計はそろっていない,令和６年度決算（案）の概要 https://www.city.okayama.jp/shisei/cmsfiles/contents/0000074/74977/R6kessannogaiyou.pdf,RSに名前なし（「その他」）
+272124,八尾市,2024,365984000,円単位。11か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度八尾市一般会計・特別会計歳入歳出決算書 https://www.city.yao.osaka.jp/_res/projects/default_project/_page_/001/009/746/r6kaikei.pdf,RSに名前なし（「その他」）
+132071,昭島市,2024,322329000,円単位。読んだ資料に特別会計はそろっていない,令和6年度決算書（一般会計） https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/009/130/r6kessan2.pdf,RSに名前なし（「その他」）
+022012,青森市,2024,315924000,円単位。読んだ資料に特別会計はそろっていない,令和6年度青森市一般会計・特別会計歳入歳出決算付属書1（一般会計） https://www.city.aomori.aomori.jp/_res/projects/default_project/_page_/001/007/411/r6huzokusyo1.pdf,RSに名前なし（「その他」）
+072010,福島市,2024,310068000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度各会計歳入歳出決算書 https://www.city.fukushima.fukushima.jp/material/files/group/70/R6kessansyo.pdf,RSに名前なし（「その他」）
+112020,熊谷市,2024,303410000,円単位。読んだ資料に特別会計はそろっていない,令和6年度熊谷市一般会計歳入歳出決算事項別明細書（歳入） https://www.city.kumagaya.lg.jp/_res/projects/default_project/_page_/001/007/426/r6-sainyu.pdf,RSに名前なし（「その他」）
+172014,金沢市,2024,298522000,円単位。8か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,事項別明細書 https://www4.city.kanazawa.lg.jp/material/files/group/82/04_zikoubetu06.pdf,RSに名前なし（「その他」）
+242012,津市,2024,291720000,円単位。2か所を足した。読んだ資料に特別会計はそろっていない,令和6年度津市歳入歳出決算附属書 https://www.info.city.tsu.mie.jp/_res/projects/default_project/_page_/001/005/578/6huzoku.pdf,RSに名前なし（「その他」）
+222101,富士市,2024,284889000,円単位。読んだ資料に特別会計はそろっていない,令和6年度決算書（一般会計：歳入決算事項別明細書16～22款） https://www.city.fuji.shizuoka.jp/documents/15276/04r6.pdf,RSに名前なし（「その他」）
+222071,富士宮市,2024,267205000,円単位。読んだ資料に特別会計はそろっていない,一般会計事項別明細書 https://www.city.fujinomiya.lg.jp/documents/7368/09ippankaikeimeisai_compressed.pdf,RSに名前なし（「その他」）
+271403,堺市,2024,254486040,円単位。3か所を足した。円の端数が残るので、ほかの会計にもある見込み。読んだ資料に特別会計（国保・介護・後期）もある,決算附属書 https://www.city.sakai.lg.jp/shisei/zaisei/yosan_kessan_shushj/kessan/R6kessanngaiyou.files/05_R6kessannfuzokusyo.pdf,RSに名前なし（「その他」）
+132209,東大和市,2024,253769000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度 東大和市一般会計特別会計歳入歳出決算書 https://www.city.higashiyamato.lg.jp/_res/projects/default_project/_page_/001/004/364/r6ippan.pdf,RSに名前なし（「その他」）
+272221,羽曳野市,2024,251692000,円単位。読んだ資料に特別会計はそろっていない,一般会計歳入歳出決算書 https://www.city.habikino.lg.jp/material/files/group/49/06_ippan.pdf,RSに名前なし（「その他」）
+062014,山形市,2024,236295000,円単位。読んだ資料に特別会計はそろっていない,令和6年度歳入歳出決算事項別明細書 https://www.city.yamagata-yamagata.lg.jp/_res/projects/default_project/_page_/001/016/930/kessanzikoubetu-2024.pdf,RSに名前なし（「その他」）
+142115,秦野市,2024,234300000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,各会計決算書及び決算附属資料 https://www.city.hadano.kanagawa.jp/material/files/group/4/kessan2024.pdf,RSに名前なし（「その他」）
+152021,長岡市,2024,220349000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度決算の状況 https://www.city.nagaoka.niigata.jp/shisei/cate03/zaisei/file/r06kessan-01.pdf,RSに名前なし（「その他」）
+142131,大和市,2024,219786000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度 決算書及び附属書類 https://www.city.yamato.lg.jp/material/files/group/8/R6_kessansyo.pdf,RSに名前なし（「その他」）
+242055,桑名市,2024,192533000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度 一般会計・特別会計歳入歳出決算書 https://www.city.kuwana.lg.jp/documents/1658/r6kessansho.pdf,RSに名前なし（「その他」）
+222135,掛川市,2024,188170000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度決算書 https://www.city.kakegawa.shizuoka.jp/fs/6/2/0/8/7/5/_/__6_______________.pdf,RSに名前なし（「その他」）
+122220,我孫子市,2024,187640000,千円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度一般会計及び特別会計に関する決算説明資料 https://www.city.abiko.chiba.jp/shisei/zaisei/kessan/R6kessan.files/R6kessannsetumeishiryou.pdf,RSに名前なし（「その他」）
+112119,本庄市,2024,174407000,円単位。読んだ資料に特別会計はそろっていない,令和6年度 一般会計・特別会計 https://www.city.honjo.lg.jp/material/files/group/4/R6kessansyo.pdf,RSに名前なし（「その他」）
+062111,東根市,2024,167600000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度東根市歳入歳出決算書 https://www.city.higashine.yamagata.jp/files/original/202510061016042738a252473.pdf,RSに名前なし（「その他」）
+122173,柏市,2024,166299000,円単位。読んだ資料に特別会計はそろっていない,令和6年度柏市歳入歳出決算書 https://www.city.kashiwa.lg.jp/documents/3534/6kessannsyo.pdf,RSに名前なし（「その他」）
+212024,大垣市,2024,166033000,千円単位。読んだ資料に特別会計はそろっていない,令和6年度歳入歳出決算実績報告書 https://www.city.ogaki.lg.jp/cmsfiles/contents/0000050/50308/R06_kessan.pdf,RSに名前なし（「その他」）
+122165,習志野市,2024,159093000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度習志野市歳入歳出事項別明細書 https://www.city.narashino.lg.jp/material/files/group/17/R6_kessanjikoubetsumeisaisyo.pdf,RSに名前なし（「その他」）
+183229,永平寺町,2024,154238000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度 一般会計・特別会計 決算書 https://www.town.eiheiji.lg.jp/200/300/303/p011799_d/fil/R6kessan.pdf,RSに名前なし（「その他」）
+132250,稲城市,2024,146356000,円単位。読んだ資料に特別会計はそろっていない,令和6年度一般会計決算書 https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/154/r6_kessan_ippannkaikei.pdf,RSに名前なし（「その他」）
+222241,菊川市,2024,145002000,千円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度菊川市各種会計歳入歳出決算及び基金運用状況の審査意見について https://www.city.kikugawa.shizuoka.jp/kansa/documents/r6kakusyukaikeikessantoushinsaikesyo.pdf,RSに名前なし（「その他」）
+262099,長岡京市,2024,139666000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度歳入歳出決算書 https://www.city.nagaokakyo.lg.jp/cmsfiles/contents/0000015/15316/R6kessan.pdf,RSに名前なし（「その他」）
+122254,君津市,2024,136163000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度君津市各会計歳入歳出決算書 https://www.city.kimitsu.lg.jp/uploaded/attachment/55879.pdf,RSに名前なし（「その他」）
+012076,帯広市,2024,134999000,円単位。読んだ資料に特別会計はそろっていない,令和6年度 決算書（全体） https://www.city.obihiro.hokkaido.jp/_res/projects/default_project/_page_/001/003/561/r6_01_kessansyo_all.pdf,RSに名前なし（「その他」）
+462152,薩摩川内市,2024,134953000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度各会計決算書 https://www.city.satsumasendai.lg.jp/material/files/group/6/01_R6_kakukaikei_kessannsyo.pdf,RSに名前なし（「その他」）
+282065,芦屋市,2024,133560000,円単位。読んだ資料に特別会計はそろっていない,令和6年度歳入歳出決算事項別明細書 https://www.city.ashiya.lg.jp/zaisei/documents/r6jikoubetumeisaisyo.pdf,RSに名前なし（「その他」）
+342149,安芸高田市,2024,125176000,千円単位。読んだ資料に特別会計はそろっていない,資料：令和6年度 安芸高田市決算概要 https://www.akitakata.jp/akitakata-media/filer_public/c1/de/c1de8482-a990-485c-9192-8e044edabd9f/01_rei-wa-6nendo-kessan-futsuu-kaikei-zaisei-joukyou.pdf,RSに名前なし（「その他」）
+462250,姶良市,2024,124953000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度の決算書 https://www.city.aira.lg.jp/zaisei/gyosei/yosan/kohyo/kessansho/documents/r6kessan.pdf,RSに名前なし（「その他」）
+332097,高梁市,2024,123105000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,一般会計・特別会計決算書（令和6年度） https://www.city.takahashi.lg.jp/uploaded/life/69771_240073_misc.pdf,RSに名前なし（「その他」）
+262129,京丹後市,2024,121948000,千円単位。読んだ資料に特別会計はそろっていない,決算附属資料（特別会計）-01国民健康保険事業 https://www.city.kyotango.lg.jp/material/files/group/8/R6_51kessanhuzoku_kokuminkenkouhoken.pdf,RSに名前なし（「その他」）
 262013,福知山市,2024,120781000,千円単位。評価シートの行を足した,https://www.city.fukuchiyama.lg.jp/soshiki/9/79012.html,RSに名前なし（「その他」）
-152129,村上市,2024,118679000,円単位。読んだ資料に特別会計はそろっていない,一般会計_決算書 https://www.city.murakami.lg.jp/uploaded/attachment/72343.pdf,
-172014,金沢市,2024,118450100,円単位。5か所を足した。円の端数が残るので、ほかの会計にもある見込み。読んだ資料に特別会計（国保・介護・後期）もある,事項別明細書 https://www4.city.kanazawa.lg.jp/material/files/group/82/04_zikoubetu06.pdf,
-182095,越前市,2024,115666000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度越前市決算書 https://www.city.echizen.lg.jp/office/100/010/kessan_d/fil/R6kessan.pdf,
-212148,可児市,2024,115056000,円単位。読んだ資料に特別会計はそろっていない,各会計の決算状況 https://www.city.kani.lg.jp/secure/29106/R6jissekihokokusyo.pdf,
-322067,安来市,2024,112679000,千円単位。読んだ資料に特別会計（国保・介護・後期）もある,一般会計及び特別会計の決算の概要 https://www.city.yasugi.shimane.jp/shisei/zaisei/kessan/R6/R6.data/R6kessangaiyou.pdf,
-402052,飯塚市,2024,110440000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度飯塚市歳入歳出決算書 https://www.city.iizuka.lg.jp/uploaded/attachment/2645.pdf,
-122114,成田市,2024,107547000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度 一般会計歳入歳出決算 事項別明細書 https://www.city.narita.chiba.jp/content/000204106.pdf,
-242161,伊賀市,2024,106095000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度伊賀市一般会計・特別会計歳入歳出決算書 https://www.city.iga.lg.jp/cmsfiles/contents/0000014/14412/R6.pdf,
-432156,天草市,2024,104722000,円単位。読んだ資料に特別会計はそろっていない,令和６年度 成果報告書 https://www.city.amakusa.kumamoto.jp/kiji00314013/3_14013_74640_up_duzayo2g.pdf,
-212059,関市,2024,104682000,千円単位。4か所を足した。読んだ資料に特別会計はそろっていない,主要な施策の成果等説明書 https://www.city.seki.lg.jp/cmsfiles/contents/0000022/22447/R6shuyoushisaku.pdf,
-262021,舞鶴市,2024,103901000,円単位。読んだ資料に特別会計はそろっていない,【分割版】令和6年度 事業実績報告書（表紙～衛生費） https://www.city.maizuru.kyoto.jp/shisei/cmsfiles/contents/0000014/14211/R6jigyoujisseki_zenhan.pdf,
-122157,旭市,2024,99518000,円単位。読んだ資料に特別会計はそろっていない,一般会計決算 https://www.city.asahi.lg.jp/uploaded/attachment/31469.pdf,
-342131,廿日市市,2024,96579000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度各歳入歳出決算書 https://www.city.hatsukaichi.hiroshima.jp/uploaded/attachment/86554.pdf,
-212067,中津川市,2024,95851000,円単位。読んだ資料に特別会計はそろっていない,令和6年度決算 https://www.city.nakatsugawa.lg.jp/material/files/group/11/20251007_zaisei_kessan01.pdf,
-082031,土浦市,2024,95810000,円単位。読んだ資料に特別会計はそろっていない,令和6年度土浦市歳入歳出決算書 https://www.city.tsuchiura.lg.jp/data/doc/1760424029_doc_38_0.pdf,
-122181,勝浦市,2024,95129000,円単位。読んだ資料に特別会計はそろっていない,令和6年度勝浦市決算書 https://www.city.katsuura.lg.jp/uploaded/attachment/6559.pdf,
-122131,東金市,2024,93892000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度 (ファイル名：06-kessansyo.pdf サイズ：1.05MB) https://www.city.togane.chiba.jp/cmsfiles/contents/0000002/2907/06-kessansyo.pdf,
-122271,浦安市,2024,93694000,円単位。読んだ資料に特別会計はそろっていない,令和6年度決算書 https://www.city.urayasu.lg.jp/_res/projects/default_project/_page_/001/009/149/r6kessannsyo2.pdf,
-282171,川西市,2024,93283000,円単位。読んだ資料に特別会計はそろっていない,一般会計決算書 https://www.city.kawanishi.hyogo.jp/_res/projects/default_project/_page_/001/003/687/r06ippankaikei.pdf,
-382108,伊予市,2024,91671000,円単位。2か所を足した。読んだ資料に特別会計はそろっていない,（歳入) https://www.city.iyo.lg.jp/zaimu/documents/2sainyuu.pdf,
-122319,印西市,2024,91368000,円単位。読んだ資料に特別会計はそろっていない,令和6年度決算書 (ファイル名：r06_kessannsyo.pdf サイズ：4.30MB) https://www.city.inzai.lg.jp/cmsfiles/contents/0000020/20567/r06_kessannsyo.pdf,
-402168,小郡市,2024,86370000,円単位。読んだ資料に特別会計はそろっていない,令和6年度歳入歳出決算書 https://www.city.ogori.fukuoka.jp/download_file/view/41849/2063,
-272302,交野市,2024,85890000,円単位。読んだ資料に特別会計はそろっていない,令和６年度歳入・歳出決算書 https://www.city.katano.osaka.jp/docs/2025092400024/file_contents/file_2025102821365_1.pdf,
-112241,戸田市,2024,84661000,円単位。読んだ資料に特別会計はそろっていない,一般会計決算書 https://www.city.toda.saitama.jp/uploaded/attachment/74869.pdf,
-052078,湯沢市,2024,84357000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度決算書（一般会計・特別会計） https://www.city-yuzawa.jp/uploaded/attachment/35180.pdf,
-112381,蓮田市,2024,83870000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,一般会計歳入決算事項別明細書 https://www.city.hasuda.saitama.jp/kaike/shise/zaise/yosansho/documents/r6ippan-nyu-meisaisyo.pdf,
+152129,村上市,2024,118679000,円単位。読んだ資料に特別会計はそろっていない,一般会計_決算書 https://www.city.murakami.lg.jp/uploaded/attachment/72343.pdf,RSに名前なし（「その他」）
+212148,可児市,2024,116376000,円単位。2か所を足した。読んだ資料に特別会計はそろっていない,各会計の決算状況 https://www.city.kani.lg.jp/secure/29106/R6jissekihokokusyo.pdf,RSに名前なし（「その他」）
+182095,越前市,2024,115666000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度越前市決算書 https://www.city.echizen.lg.jp/office/100/010/kessan_d/fil/R6kessan.pdf,RSに名前なし（「その他」）
+122114,成田市,2024,114191000,円単位。2か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度 一般会計歳入歳出決算 事項別明細書 https://www.city.narita.chiba.jp/content/000204106.pdf,RSに名前なし（「その他」）
+122246,鎌ケ谷市,2024,113038000,円単位。6か所を足した。読んだ資料に特別会計はそろっていない,歳入事項別明細書 https://www.city.kamagaya.chiba.jp/sesakumidashi/sesaku_zaisei/kessan/R6kessansho.files/6kessan7.pdf,RSに名前なし（「その他」）
+322067,安来市,2024,112679000,千円単位。読んだ資料に特別会計（国保・介護・後期）もある,一般会計及び特別会計の決算の概要 https://www.city.yasugi.shimane.jp/shisei/zaisei/kessan/R6/R6.data/R6kessangaiyou.pdf,RSに名前なし（「その他」）
+402052,飯塚市,2024,110440000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度飯塚市歳入歳出決算書 https://www.city.iizuka.lg.jp/uploaded/attachment/2645.pdf,RSに名前なし（「その他」）
+242161,伊賀市,2024,106095000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度伊賀市一般会計・特別会計歳入歳出決算書 https://www.city.iga.lg.jp/cmsfiles/contents/0000014/14412/R6.pdf,RSに名前なし（「その他」）
+432156,天草市,2024,104722000,円単位。読んだ資料に特別会計はそろっていない,令和６年度 成果報告書 https://www.city.amakusa.kumamoto.jp/kiji00314013/3_14013_74640_up_duzayo2g.pdf,RSに名前なし（「その他」）
+212059,関市,2024,104682000,千円単位。4か所を足した。読んだ資料に特別会計はそろっていない,主要な施策の成果等説明書 https://www.city.seki.lg.jp/cmsfiles/contents/0000022/22447/R6shuyoushisaku.pdf,RSに名前なし（「その他」）
+262021,舞鶴市,2024,103901000,円単位。読んだ資料に特別会計はそろっていない,【分割版】令和6年度 事業実績報告書（表紙～衛生費） https://www.city.maizuru.kyoto.jp/shisei/cmsfiles/contents/0000014/14211/R6jigyoujisseki_zenhan.pdf,RSに名前なし（「その他」）
+122157,旭市,2024,99518000,円単位。読んだ資料に特別会計はそろっていない,一般会計決算 https://www.city.asahi.lg.jp/uploaded/attachment/31469.pdf,RSに名前なし（「その他」）
+342131,廿日市市,2024,96579000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度各歳入歳出決算書 https://www.city.hatsukaichi.hiroshima.jp/uploaded/attachment/86554.pdf,RSに名前なし（「その他」）
+212067,中津川市,2024,95851000,円単位。読んだ資料に特別会計はそろっていない,令和6年度決算 https://www.city.nakatsugawa.lg.jp/material/files/group/11/20251007_zaisei_kessan01.pdf,RSに名前なし（「その他」）
+082031,土浦市,2024,95810000,円単位。読んだ資料に特別会計はそろっていない,令和6年度土浦市歳入歳出決算書 https://www.city.tsuchiura.lg.jp/data/doc/1760424029_doc_38_0.pdf,RSに名前なし（「その他」）
+122181,勝浦市,2024,95129000,円単位。読んだ資料に特別会計はそろっていない,令和6年度勝浦市決算書 https://www.city.katsuura.lg.jp/uploaded/attachment/6559.pdf,RSに名前なし（「その他」）
+122131,東金市,2024,93892000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度 (ファイル名：06-kessansyo.pdf サイズ：1.05MB) https://www.city.togane.chiba.jp/cmsfiles/contents/0000002/2907/06-kessansyo.pdf,RSに名前なし（「その他」）
+122271,浦安市,2024,93694000,円単位。読んだ資料に特別会計はそろっていない,令和6年度決算書 https://www.city.urayasu.lg.jp/_res/projects/default_project/_page_/001/009/149/r6kessannsyo2.pdf,RSに名前なし（「その他」）
+282171,川西市,2024,93283000,円単位。読んだ資料に特別会計はそろっていない,一般会計決算書 https://www.city.kawanishi.hyogo.jp/_res/projects/default_project/_page_/001/003/687/r06ippankaikei.pdf,RSに名前なし（「その他」）
+382108,伊予市,2024,91671000,円単位。2か所を足した。読んだ資料に特別会計はそろっていない,（歳入) https://www.city.iyo.lg.jp/zaimu/documents/2sainyuu.pdf,RSに名前なし（「その他」）
+122319,印西市,2024,91368000,円単位。読んだ資料に特別会計はそろっていない,令和6年度決算書 (ファイル名：r06_kessannsyo.pdf サイズ：4.30MB) https://www.city.inzai.lg.jp/cmsfiles/contents/0000020/20567/r06_kessannsyo.pdf,RSに名前なし（「その他」）
+402168,小郡市,2024,86370000,円単位。読んだ資料に特別会計はそろっていない,令和6年度歳入歳出決算書 https://www.city.ogori.fukuoka.jp/download_file/view/41849/2063,RSに名前なし（「その他」）
+272302,交野市,2024,85890000,円単位。読んだ資料に特別会計はそろっていない,令和６年度歳入・歳出決算書 https://www.city.katano.osaka.jp/docs/2025092400024/file_contents/file_2025102821365_1.pdf,RSに名前なし（「その他」）
+112241,戸田市,2024,84661000,円単位。読んだ資料に特別会計はそろっていない,一般会計決算書 https://www.city.toda.saitama.jp/uploaded/attachment/74869.pdf,RSに名前なし（「その他」）
+052078,湯沢市,2024,84357000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度決算書（一般会計・特別会計） https://www.city-yuzawa.jp/uploaded/attachment/35180.pdf,RSに名前なし（「その他」）
+112381,蓮田市,2024,83870000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,一般会計歳入決算事項別明細書 https://www.city.hasuda.saitama.jp/kaike/shise/zaise/yosansho/documents/r6ippan-nyu-meisaisyo.pdf,RSに名前なし（「その他」）
 112330,北本市,2024,83790000,円単位。翌年度に受け入れ,https://www.city.kitamoto.lg.jp/material/files/group/13/R7gyouseihoukokusyo.pdf#page=75,RSに名前なし（「その他」）
-362042,阿南市,2024,82339360,円単位。2か所を足した。円の端数が残るので、ほかの会計にもある見込み。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度 阿南市歳入歳出決算附属書類 https://www.city.anan.tokushima.jp/docs/2024122700035/file_contents/R6_2.pdf,
-284645,太子町,2024,81385000,円単位。2か所を足した。読んだ資料に特別会計はそろっていない,一般会計決算書 https://www.town.hyogo-taishi.lg.jp/material/files/group/4/ippankessansyo6.pdf,
-413461,みやき町,2024,80763000,円単位。読んだ資料に特別会計はそろっていない,令和6年度一般会計歳入歳出決算書 https://www.town.miyaki.lg.jp/var/rev0/0026/3992/125929145831.pdf,
-122262,富津市,2024,79731000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,一般会計 https://www.city.futtsu.lg.jp/cmsfiles/contents/0000000/188/r6ippan.pdf,
-262081,向日市,2024,79487000,円単位。読んだ資料に特別会計はそろっていない,歳入 https://www.city.muko.kyoto.jp/uploaded/attachment/19359.pdf,
-272311,大阪狭山市,2024,77654000,円単位。読んだ資料に特別会計はそろっていない,一般会計 https://www.city.osakasayama.osaka.jp/material/files/group/44/01R6ippan.pdf,
-122211,八千代市,2024,74404000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,歳入歳出決算書及び事項別明細書 https://www.city.yachiyo.lg.jp/uploaded/attachment/39598.pdf,
-273619,熊取町,2024,72672000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度熊取町一般会計歳入歳出決算書 https://www.town.kumatori.lg.jp/material/files/group/4/R06kessansyo.pdf,
-102091,藤岡市,2024,70280000,円単位。読んだ資料に特別会計はそろっていない,令和6年度 一般会計決算書 https://www.city.fujioka.gunma.jp/material/files/group/36/R6ippann.pdf,
-264652,与謝野町,2024,68580000,千円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度決算参考資料 https://www.town.yosano.lg.jp/assets/r6kessan_sankosiryo.pdf,
-402117,筑後市,2024,68119000,千円単位。読んだ資料に特別会計はそろっていない,令和6年度主要施策の成果等実績報告書 https://www.city.chikugo.lg.jp/var/rev0/0053/5508/125103192056.pdf,
-032034,大船渡市,2024,67363000,円単位。読んだ資料に特別会計はそろっていない,令和6年度大船渡市歳入歳出決算書 https://www.city.ofunato.iwate.jp/uploads/contents/archive_0000005375_00/令和６年度決算書.pdf,
-152081,小千谷市,2024,67057000,円単位。読んだ資料に特別会計はそろっていない,令和6年度歳入歳出決算書 全273ページ https://www.city.ojiya.niigata.jp/uploaded/attachment/39367.pdf,
-282251,朝来市,2024,66434000,円単位。読んだ資料に特別会計はそろっていない,一般会計決算書 https://www.city.asago.hyogo.jp/uploaded/attachment/16475.pdf,
-082121,常陸太田市,2024,65885000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度常陸太田市歳入歳出決算書 https://www.city.hitachiota.ibaraki.jp/data/doc/1758878488_doc_92_0.pdf,
-012319,恵庭市,2024,65142000,千円単位。読んだ資料に特別会計はそろっていない,令和6年度恵庭市決算の概要 https://www.city.eniwa.hokkaido.jp/material/files/group/7/r6kessannnogaiyou.pdf,
-392111,香南市,2024,64517000,円単位。読んだ資料に特別会計はそろっていない,令和6年度一般会計決算書 https://www.city.kochi-konan.lg.jp/material/files/group/4/12591-1.pdf,
-392120,香美市,2024,63264000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度歳入歳出決算書 https://www.city.kami.lg.jp/uploaded/attachment/48907.pdf,
-212199,郡上市,2024,63102000,円単位。読んだ資料に特別会計はそろっていない,令和6年度郡上市一般会計・特別会計歳入歳出決算及び基金運用状況審査意見書 https://www.city.gujo.gifu.jp/admin/docs/b76075e2bc16e1b56fb4931f0bed4d574e8b8099.pdf,
-082295,稲敷市,2024,60790000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度稲敷市歳入歳出決算書 https://www.city.inashiki.lg.jp/data/doc/1759130054_doc_144_0.pdf,
-442119,宇佐市,2024,60319000,千円単位。読んだ資料に特別会計はそろっていない,令和6年度決算の概要 https://www.city.usa.oita.jp/material/files/group/9/R6kessan.pdf,
-212083,瑞浪市,2024,58939000,円単位。2か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,決算書 https://www.city.mizunami.lg.jp/_res/projects/default_project/_page_/001/011/433/r06kessansyo.pdf,
-213616,垂井町,2024,58625000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,R６決算資料 https://www.town.tarui.lg.jp/uploaded/attachment/12526.pdf,
-336068,鏡野町,2024,57578000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度歳入歳出決算 https://www.town.kagamino.lg.jp/uploaded/attachment/15364.pdf,
-112178,鴻巣市,2024,57145000,円単位。読んだ資料に特別会計はそろっていない,令和6年度 鴻巣市一般会計・特別会計歳入歳出決算書・事項別明細書 https://www.city.kounosu.saitama.jp/uploaded/attachment/23626.pdf,
-462241,伊佐市,2024,56766000,円単位。読んだ資料に特別会計はそろっていない,令和６年度一般会計歳入歳出決算書 https://www.city.isa.kagoshima.jp/wp-content/uploads/2025/11/3e1ec9841dcc2ab149f543a438980a91.pdf,
-052027,能代市,2024,56722000,千円単位。読んだ資料に特別会計はそろっていない,令和６年度主要な施策の成果を説明する書類 https://www.city.noshiro.lg.jp/up/files/www/city/yosan-kessan/kessan/shisaku-seika/shuyounasesakuR6.pdf,
-112291,和光市,2024,55730000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度埼玉県和光市歳入歳出決算書及び歳入歳出決算事項別明細書 https://www.city.wako.lg.jp/_res/projects/default_project/_page_/001/012/640/r6kessansho.pdf,
-082082,龍ケ崎市,2024,55224000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度龍ケ崎市歳入歳出決算書 https://www.city.ryugasaki.ibaraki.jp/shisei/zaisei/yosankessan/kessan/k-kessansyo/R6kessansyo.files/R6kessansyo.pdf,
-282227,養父市,2024,55023000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度決算書 https://www.city.yabu.hyogo.jp/material/files/group/6/R6_kessansho.pdf,
-212041,多治見市,2024,54769000,千円単位。読んだ資料に特別会計はそろっていない,1．令和6年度 決算概要 https://www.city.tajimi.lg.jp/_res/projects/default_project/_page_/001/008/096/1_r6kessanngaiyou.pdf,
-352152,周南市,2024,54228000,円単位。3か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,決算書 https://www.city.shunan.lg.jp/uploaded/attachment/124760.pdf,
-462047,枕崎市,2024,54117000,円単位。読んだ資料に特別会計はそろっていない,令和6年度決算報告書 https://www.city.makurazaki.lg.jp/uploaded/attachment/20435.pdf,
-023612,藤崎町,2024,53922000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,"令和６年度決算書 https://www.town.fujisaki.lg.jp/index.cfm/9,21578,c,html/21578/20250925-120946.pdf",
-272086,貝塚市,2024,51418000,円単位。読んだ資料に特別会計はそろっていない,歳入 https://www.city.kaizuka.lg.jp/material/files/group/84/R6sainyuukessannjikoubetumeisaisyo.pdf,
-272141,富田林市,2024,51202000,円単位。読んだ資料に特別会計はそろっていない,一般会計歳入歳出決算書 https://www.city.tondabayashi.lg.jp/uploaded/attachment/108748.pdf,
-142085,逗子市,2024,50628000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度歳入歳出決算書及び付属書 https://www.city.zushi.kanagawa.jp/_res/projects/default_project/_page_/001/006/719/kessannsyor6.pdf,
-162108,南砺市,2024,50272000,円単位。読んだ資料に特別会計はそろっていない,【参考】令和6年度歳入歳出決算書 https://www.city.nanto.toyama.jp/material/files/group/7/R6kessansyo.pdf,
-112160,羽生市,2024,49126000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和６年度 羽生市歳入歳出決算書 https://www.city.hanyu.lg.jp/docs/2025090800086/file_contents/file_20259114115413_1.pdf,
-084425,美浦村,2024,49093000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6度美浦村歳入歳出決算書 https://www.vill.miho.lg.jp/data/doc/1758507945_doc_1_0.pdf,
-402079,柳川市,2024,49002000,円単位。読んだ資料に特別会計はそろっていない,令和6年度一般会計等決算書 https://www.city.yanagawa.fukuoka.jp/fs/3/4/6/4/1/_/file20250929095402.pdf,
-272256,高石市,2024,48957000,円単位。読んだ資料に特別会計はそろっていない,令和6年度一般会計・特別会計決算書 https://www.city.takaishi.lg.jp/material/files/group/18/R6kessansho.pdf,
-032077,久慈市,2024,48712000,円単位。読んだ資料に特別会計はそろっていない,令和6年度久慈市一般会計各特別会計歳入歳出決算書 https://www.city.kuji.lg.jp/material/files/group/3/6ippankessan.pdf,
-122025,銚子市,2024,48240000,円単位。読んだ資料に特別会計はそろっていない,令和6年度 一般会計歳入歳出決算書 https://www.city.choshi.chiba.jp/content/000060732.pdf,
-112402,幸手市,2024,47982000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,歳入歳出決算書（一般会計） https://www.city.satte.lg.jp/material/files/group/6/2024kessan-ippan.pdf,
-142182,綾瀬市,2024,47473000,円単位。3か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度決算書及び附属書類 https://www.city.ayase.kanagawa.jp/material/files/group/38/R6kessannsyo.pdf,
-122238,鴨川市,2024,46895000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度鴨川市歳入歳出決算書 https://www.city.kamogawa.lg.jp/uploaded/attachment/20180.pdf,
-082147,高萩市,2024,46569000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度決算書 https://www.city.takahagi.ibaraki.jp/data/doc/1758766831_doc_8_2.pdf,
-214043,池田町,2024,46369000,円単位。読んだ資料に特別会計はそろっていない,決算書 https://www.town.gifu-ikeda.lg.jp/cmsfiles/contents/0000003/3192/R6kessan.pdf,
-302082,紀の川市,2024,44611000,千円単位。読んだ資料に特別会計はそろっていない,決算主要施策の成果報告書 https://www.city.kinokawa.lg.jp/008/files/R6seikahyo.pdf,
-212172,飛騨市,2024,44402000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度歳入歳出決算書（一般会計・特別会計） https://www.city.hida.gifu.jp/uploaded/attachment/31201.pdf,
-292044,天理市,2024,44318000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度 決算に関する説明書 https://www.city.tenri.nara.jp/material/files/group/13/r6kessansetsumei.pdf,
-213837,安八町,2024,42955000,千円単位。読んだ資料に特別会計はそろっていない,令和6年度決算説明書類 https://www.town.anpachi.lg.jp/cmsfiles/contents/0000001/1397/R6kessannsetumei.pdf,
-082074,結城市,2024,42200000,円単位。3か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度結城市歳入歳出決算書 https://www.city.yuki.lg.jp/data/doc/1759368968_doc_82_0.pdf,
-203211,軽井沢町,2024,41320000,円単位。読んだ資料に特別会計はそろっていない,令和6年度一般会計・特別会計決算書 https://www.town.karuizawa.lg.jp/uploaded/attachment/6875.pdf,
-283011,猪名川町,2024,41228000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度 決算書 https://www.town.inagawa.lg.jp/material/files/group/1/kessann.pdf,
-394122,四万十町,2024,40930000,円単位。読んだ資料に特別会計はそろっていない,令和６年度_歳入歳出決算書 https://www.town.shimanto.lg.jp/download/?t=LD&id=10754&fid=63138,
-272060,泉大津市,2024,40433000,円単位。読んだ資料に特別会計はそろっていない,令和6年度決算書（全ページ） https://www.city.izumiotsu.lg.jp/material/files/group/36/R6kessan.pdf,
-122335,富里市,2024,40197000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度歳入歳出決算書並びに決算関係調書 https://www.city.tomisato.lg.jp/cmsfiles/contents/0000016/16705/R6kessansyo.pdf,
-343684,安芸太田町,2024,39983000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度 https://www.akiota.jp/uploaded/attachment/9022.pdf,
-402249,福津市,2024,39261000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度決算書 https://www.city.fukutsu.lg.jp/material/files/group/13/R6kessannsyo.pdf,
-254436,多賀町,2024,38930000,概数。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度決算の概要 https://www.town.taga.lg.jp/material/files/group/3/R6kessann.pdf,
-062073,上山市,2024,38819000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度歳入歳出決算書 https://www.city.kaminoyama.yamagata.jp/uploaded/life/50388_157320_misc.pdf,
-122246,鎌ケ谷市,2024,38307300,円単位。3か所を足した。円の端数が残るので、ほかにもある見込み。読んだ資料に特別会計はそろっていない,歳入事項別明細書 https://www.city.kamagaya.chiba.jp/sesakumidashi/sesaku_zaisei/kessan/R6kessansho.files/6kessan7.pdf,
-162094,小矢部市,2024,38183000,円単位。読んだ資料に特別会計はそろっていない,令和6年度 決算書（一般会計・特別会計） https://www.city.oyabe.toyama.jp/_res/projects/default_project/_page_/001/007/385/r6kessannsyo.pdf,
-012246,千歳市,2024,38049000,円単位。2か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度全文一括 https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/738/__6______.pdf,
-462195,いちき串木野市,2024,37778000,円単位。読んだ資料に特別会計はそろっていない,一般会計歳入：P33～P77 https://www.city.ichikikushikino.lg.jp/zaisei1/shise/yosan/documents/02sainyuu.pdf,
-112127,東松山市,2024,37279000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,一般会計事項別明細書・歳入 https://www.city.higashimatsuyama.lg.jp/uploaded/attachment/16762.pdf,
-132080,調布市,2024,36688000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度実質収支に関する調書・歳入歳出決算事項別明細書・財産に関する調書・定額運用基金の運用状況に関する調書・下水道事業財務諸表及び事業報告書 https://www.city.chofu.lg.jp/documents/15956/r6jikou.pdf,
-042129,登米市,2024,36619000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度決算書 https://www.city.tome.miyagi.jp/kaikei/shisejoho/gyose/yosanzaise/kessan/documents/r6kessannsho.pdf,
-302040,有田市,2024,36520000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度決算書（一般会計） https://www.city.arida.lg.jp/_res/projects/default_project/_page_/001/005/328/r6_ippan.pdf,
-122203,流山市,2024,36263000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,歳入歳出決算書 https://www.city.nagareyama.chiba.jp/_res/projects/default_project/_page_/001/051/124/r6kessansho.pdf,
-242098,尾鷲市,2024,35812000,円単位。読んだ資料に特別会計はそろっていない,令和６年度一般会計・特別会計決算書 https://www.city.owase.lg.jp/cmsfiles/contents/0000023/23239/R6kessan.pdf,
-112216,草加市,2024,33778000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和６年度草加市一般会計特別会計歳入歳出決算書及び決算事項別明細書、実質収支に関する調書、財産に関する調書、継続費清算報告書 https://www.city.soka.saitama.jp/cont/s1204/010/010/030/R6kessannsyo.pdf,
+362042,阿南市,2024,82837000,円単位。3か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度 阿南市歳入歳出決算附属書類 https://www.city.anan.tokushima.jp/docs/2024122700035/file_contents/R6_2.pdf,RSに名前なし（「その他」）
+284645,太子町,2024,81385000,円単位。2か所を足した。読んだ資料に特別会計はそろっていない,一般会計決算書 https://www.town.hyogo-taishi.lg.jp/material/files/group/4/ippankessansyo6.pdf,RSに名前なし（「その他」）
+413461,みやき町,2024,80763000,円単位。読んだ資料に特別会計はそろっていない,令和6年度一般会計歳入歳出決算書 https://www.town.miyaki.lg.jp/var/rev0/0026/3992/125929145831.pdf,RSに名前なし（「その他」）
+122262,富津市,2024,79731000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,一般会計 https://www.city.futtsu.lg.jp/cmsfiles/contents/0000000/188/r6ippan.pdf,RSに名前なし（「その他」）
+262081,向日市,2024,79487000,円単位。読んだ資料に特別会計はそろっていない,歳入 https://www.city.muko.kyoto.jp/uploaded/attachment/19359.pdf,RSに名前なし（「その他」）
+272311,大阪狭山市,2024,77654000,円単位。読んだ資料に特別会計はそろっていない,一般会計 https://www.city.osakasayama.osaka.jp/material/files/group/44/01R6ippan.pdf,RSに名前なし（「その他」）
+122211,八千代市,2024,74404000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,歳入歳出決算書及び事項別明細書 https://www.city.yachiyo.lg.jp/uploaded/attachment/39598.pdf,RSに名前なし（「その他」）
+273619,熊取町,2024,72672000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度熊取町一般会計歳入歳出決算書 https://www.town.kumatori.lg.jp/material/files/group/4/R06kessansyo.pdf,RSに名前なし（「その他」）
+102091,藤岡市,2024,70280000,円単位。読んだ資料に特別会計はそろっていない,令和6年度 一般会計決算書 https://www.city.fujioka.gunma.jp/material/files/group/36/R6ippann.pdf,RSに名前なし（「その他」）
+264652,与謝野町,2024,68580000,千円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度決算参考資料 https://www.town.yosano.lg.jp/assets/r6kessan_sankosiryo.pdf,RSに名前なし（「その他」）
+402117,筑後市,2024,68119000,千円単位。読んだ資料に特別会計はそろっていない,令和6年度主要施策の成果等実績報告書 https://www.city.chikugo.lg.jp/var/rev0/0053/5508/125103192056.pdf,RSに名前なし（「その他」）
+032034,大船渡市,2024,67363000,円単位。読んだ資料に特別会計はそろっていない,令和6年度大船渡市歳入歳出決算書 https://www.city.ofunato.iwate.jp/uploads/contents/archive_0000005375_00/令和６年度決算書.pdf,RSに名前なし（「その他」）
+152081,小千谷市,2024,67057000,円単位。読んだ資料に特別会計はそろっていない,令和6年度歳入歳出決算書 全273ページ https://www.city.ojiya.niigata.jp/uploaded/attachment/39367.pdf,RSに名前なし（「その他」）
+282251,朝来市,2024,66434000,円単位。読んだ資料に特別会計はそろっていない,一般会計決算書 https://www.city.asago.hyogo.jp/uploaded/attachment/16475.pdf,RSに名前なし（「その他」）
+082121,常陸太田市,2024,65885000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度常陸太田市歳入歳出決算書 https://www.city.hitachiota.ibaraki.jp/data/doc/1758878488_doc_92_0.pdf,RSに名前なし（「その他」）
+012319,恵庭市,2024,65142000,千円単位。読んだ資料に特別会計はそろっていない,令和6年度恵庭市決算の概要 https://www.city.eniwa.hokkaido.jp/material/files/group/7/r6kessannnogaiyou.pdf,RSに名前なし（「その他」）
+392111,香南市,2024,64517000,円単位。読んだ資料に特別会計はそろっていない,令和6年度一般会計決算書 https://www.city.kochi-konan.lg.jp/material/files/group/4/12591-1.pdf,RSに名前なし（「その他」）
+392120,香美市,2024,63264000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度歳入歳出決算書 https://www.city.kami.lg.jp/uploaded/attachment/48907.pdf,RSに名前なし（「その他」）
+212199,郡上市,2024,63102000,円単位。読んだ資料に特別会計はそろっていない,令和6年度郡上市一般会計・特別会計歳入歳出決算及び基金運用状況審査意見書 https://www.city.gujo.gifu.jp/admin/docs/b76075e2bc16e1b56fb4931f0bed4d574e8b8099.pdf,RSに名前なし（「その他」）
+082295,稲敷市,2024,60790000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度稲敷市歳入歳出決算書 https://www.city.inashiki.lg.jp/data/doc/1759130054_doc_144_0.pdf,RSに名前なし（「その他」）
+442119,宇佐市,2024,60319000,千円単位。読んだ資料に特別会計はそろっていない,令和6年度決算の概要 https://www.city.usa.oita.jp/material/files/group/9/R6kessan.pdf,RSに名前なし（「その他」）
+212083,瑞浪市,2024,59528000,円単位。3か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,決算書 https://www.city.mizunami.lg.jp/_res/projects/default_project/_page_/001/011/433/r06kessansyo.pdf,RSに名前なし（「その他」）
+213616,垂井町,2024,58625000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,R６決算資料 https://www.town.tarui.lg.jp/uploaded/attachment/12526.pdf,RSに名前なし（「その他」）
+336068,鏡野町,2024,57578000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度歳入歳出決算 https://www.town.kagamino.lg.jp/uploaded/attachment/15364.pdf,RSに名前なし（「その他」）
+112178,鴻巣市,2024,57145000,円単位。読んだ資料に特別会計はそろっていない,令和6年度 鴻巣市一般会計・特別会計歳入歳出決算書・事項別明細書 https://www.city.kounosu.saitama.jp/uploaded/attachment/23626.pdf,RSに名前なし（「その他」）
+462241,伊佐市,2024,56766000,円単位。読んだ資料に特別会計はそろっていない,令和６年度一般会計歳入歳出決算書 https://www.city.isa.kagoshima.jp/wp-content/uploads/2025/11/3e1ec9841dcc2ab149f543a438980a91.pdf,RSに名前なし（「その他」）
+052027,能代市,2024,56722000,千円単位。読んだ資料に特別会計はそろっていない,令和６年度主要な施策の成果を説明する書類 https://www.city.noshiro.lg.jp/up/files/www/city/yosan-kessan/kessan/shisaku-seika/shuyounasesakuR6.pdf,RSに名前なし（「その他」）
+112291,和光市,2024,55730000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度埼玉県和光市歳入歳出決算書及び歳入歳出決算事項別明細書 https://www.city.wako.lg.jp/_res/projects/default_project/_page_/001/012/640/r6kessansho.pdf,RSに名前なし（「その他」）
+082082,龍ケ崎市,2024,55224000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度龍ケ崎市歳入歳出決算書 https://www.city.ryugasaki.ibaraki.jp/shisei/zaisei/yosankessan/kessan/k-kessansyo/R6kessansyo.files/R6kessansyo.pdf,RSに名前なし（「その他」）
+282227,養父市,2024,55023000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度決算書 https://www.city.yabu.hyogo.jp/material/files/group/6/R6_kessansho.pdf,RSに名前なし（「その他」）
+212041,多治見市,2024,54769000,千円単位。読んだ資料に特別会計はそろっていない,1．令和6年度 決算概要 https://www.city.tajimi.lg.jp/_res/projects/default_project/_page_/001/008/096/1_r6kessanngaiyou.pdf,RSに名前なし（「その他」）
+352152,周南市,2024,54228000,円単位。3か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,決算書 https://www.city.shunan.lg.jp/uploaded/attachment/124760.pdf,RSに名前なし（「その他」）
+462047,枕崎市,2024,54117000,円単位。読んだ資料に特別会計はそろっていない,令和6年度決算報告書 https://www.city.makurazaki.lg.jp/uploaded/attachment/20435.pdf,RSに名前なし（「その他」）
+023612,藤崎町,2024,53922000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,"令和６年度決算書 https://www.town.fujisaki.lg.jp/index.cfm/9,21578,c,html/21578/20250925-120946.pdf",RSに名前なし（「その他」）
+272086,貝塚市,2024,51418000,円単位。読んだ資料に特別会計はそろっていない,歳入 https://www.city.kaizuka.lg.jp/material/files/group/84/R6sainyuukessannjikoubetumeisaisyo.pdf,RSに名前なし（「その他」）
+272141,富田林市,2024,51202000,円単位。読んだ資料に特別会計はそろっていない,一般会計歳入歳出決算書 https://www.city.tondabayashi.lg.jp/uploaded/attachment/108748.pdf,RSに名前なし（「その他」）
+142085,逗子市,2024,50628000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度歳入歳出決算書及び付属書 https://www.city.zushi.kanagawa.jp/_res/projects/default_project/_page_/001/006/719/kessannsyor6.pdf,RSに名前なし（「その他」）
+162108,南砺市,2024,50272000,円単位。読んだ資料に特別会計はそろっていない,【参考】令和6年度歳入歳出決算書 https://www.city.nanto.toyama.jp/material/files/group/7/R6kessansyo.pdf,RSに名前なし（「その他」）
+112160,羽生市,2024,49126000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和６年度 羽生市歳入歳出決算書 https://www.city.hanyu.lg.jp/docs/2025090800086/file_contents/file_20259114115413_1.pdf,RSに名前なし（「その他」）
+084425,美浦村,2024,49093000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6度美浦村歳入歳出決算書 https://www.vill.miho.lg.jp/data/doc/1758507945_doc_1_0.pdf,RSに名前なし（「その他」）
+402079,柳川市,2024,49002000,円単位。読んだ資料に特別会計はそろっていない,令和6年度一般会計等決算書 https://www.city.yanagawa.fukuoka.jp/fs/3/4/6/4/1/_/file20250929095402.pdf,RSに名前なし（「その他」）
+272256,高石市,2024,48957000,円単位。読んだ資料に特別会計はそろっていない,令和6年度一般会計・特別会計決算書 https://www.city.takaishi.lg.jp/material/files/group/18/R6kessansho.pdf,RSに名前なし（「その他」）
+032077,久慈市,2024,48712000,円単位。読んだ資料に特別会計はそろっていない,令和6年度久慈市一般会計各特別会計歳入歳出決算書 https://www.city.kuji.lg.jp/material/files/group/3/6ippankessan.pdf,RSに名前なし（「その他」）
+122025,銚子市,2024,48240000,円単位。読んだ資料に特別会計はそろっていない,令和6年度 一般会計歳入歳出決算書 https://www.city.choshi.chiba.jp/content/000060732.pdf,RSに名前なし（「その他」）
+112402,幸手市,2024,47982000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,歳入歳出決算書（一般会計） https://www.city.satte.lg.jp/material/files/group/6/2024kessan-ippan.pdf,RSに名前なし（「その他」）
+142182,綾瀬市,2024,47473000,円単位。3か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度決算書及び附属書類 https://www.city.ayase.kanagawa.jp/material/files/group/38/R6kessannsyo.pdf,RSに名前なし（「その他」）
+122238,鴨川市,2024,46895000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度鴨川市歳入歳出決算書 https://www.city.kamogawa.lg.jp/uploaded/attachment/20180.pdf,RSに名前なし（「その他」）
+082147,高萩市,2024,46569000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度決算書 https://www.city.takahagi.ibaraki.jp/data/doc/1758766831_doc_8_2.pdf,RSに名前なし（「その他」）
+214043,池田町,2024,46369000,円単位。読んだ資料に特別会計はそろっていない,決算書 https://www.town.gifu-ikeda.lg.jp/cmsfiles/contents/0000003/3192/R6kessan.pdf,RSに名前なし（「その他」）
+302082,紀の川市,2024,44611000,千円単位。読んだ資料に特別会計はそろっていない,決算主要施策の成果報告書 https://www.city.kinokawa.lg.jp/008/files/R6seikahyo.pdf,RSに名前なし（「その他」）
+212172,飛騨市,2024,44402000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度歳入歳出決算書（一般会計・特別会計） https://www.city.hida.gifu.jp/uploaded/attachment/31201.pdf,RSに名前なし（「その他」）
+343684,安芸太田町,2024,44383000,円単位。2か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度 https://www.akiota.jp/uploaded/attachment/9022.pdf,RSに名前なし（「その他」）
+292044,天理市,2024,44318000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度 決算に関する説明書 https://www.city.tenri.nara.jp/material/files/group/13/r6kessansetsumei.pdf,RSに名前なし（「その他」）
+213837,安八町,2024,42955000,千円単位。読んだ資料に特別会計はそろっていない,令和6年度決算説明書類 https://www.town.anpachi.lg.jp/cmsfiles/contents/0000001/1397/R6kessannsetumei.pdf,RSに名前なし（「その他」）
+082074,結城市,2024,42200000,円単位。3か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度結城市歳入歳出決算書 https://www.city.yuki.lg.jp/data/doc/1759368968_doc_82_0.pdf,RSに名前なし（「その他」）
+203211,軽井沢町,2024,41320000,円単位。読んだ資料に特別会計はそろっていない,令和6年度一般会計・特別会計決算書 https://www.town.karuizawa.lg.jp/uploaded/attachment/6875.pdf,RSに名前なし（「その他」）
+283011,猪名川町,2024,41228000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度 決算書 https://www.town.inagawa.lg.jp/material/files/group/1/kessann.pdf,RSに名前なし（「その他」）
+394122,四万十町,2024,40930000,円単位。読んだ資料に特別会計はそろっていない,令和６年度_歳入歳出決算書 https://www.town.shimanto.lg.jp/download/?t=LD&id=10754&fid=63138,RSに名前なし（「その他」）
+272060,泉大津市,2024,40433000,円単位。読んだ資料に特別会計はそろっていない,令和6年度決算書（全ページ） https://www.city.izumiotsu.lg.jp/material/files/group/36/R6kessan.pdf,RSに名前なし（「その他」）
+122335,富里市,2024,40197000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度歳入歳出決算書並びに決算関係調書 https://www.city.tomisato.lg.jp/cmsfiles/contents/0000016/16705/R6kessansyo.pdf,RSに名前なし（「その他」）
+402249,福津市,2024,39261000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度決算書 https://www.city.fukutsu.lg.jp/material/files/group/13/R6kessannsyo.pdf,RSに名前なし（「その他」）
+254436,多賀町,2024,38930000,概数。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度決算の概要 https://www.town.taga.lg.jp/material/files/group/3/R6kessann.pdf,RSに名前なし（「その他」）
+062073,上山市,2024,38819000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度歳入歳出決算書 https://www.city.kaminoyama.yamagata.jp/uploaded/life/50388_157320_misc.pdf,RSに名前なし（「その他」）
+162094,小矢部市,2024,38183000,円単位。読んだ資料に特別会計はそろっていない,令和6年度 決算書（一般会計・特別会計） https://www.city.oyabe.toyama.jp/_res/projects/default_project/_page_/001/007/385/r6kessannsyo.pdf,RSに名前なし（「その他」）
+012246,千歳市,2024,38049000,円単位。2か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度全文一括 https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/738/__6______.pdf,RSに名前なし（「その他」）
+042081,角田市,2024,37913000,千円単位。翌年度の資料の額と増減から差し引いた。読んだ資料に特別会計はそろっていない,令和7年度 決算の概要 https://www.city.kakuda.lg.jp/uploaded/attachment/10909.pdf,RSに名前なし（「その他」）
+462195,いちき串木野市,2024,37778000,円単位。読んだ資料に特別会計はそろっていない,一般会計歳入：P33～P77 https://www.city.ichikikushikino.lg.jp/zaisei1/shise/yosan/documents/02sainyuu.pdf,RSに名前なし（「その他」）
+112127,東松山市,2024,37279000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,一般会計事項別明細書・歳入 https://www.city.higashimatsuyama.lg.jp/uploaded/attachment/16762.pdf,RSに名前なし（「その他」）
+132080,調布市,2024,36688000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度実質収支に関する調書・歳入歳出決算事項別明細書・財産に関する調書・定額運用基金の運用状況に関する調書・下水道事業財務諸表及び事業報告書 https://www.city.chofu.lg.jp/documents/15956/r6jikou.pdf,RSに名前なし（「その他」）
+042129,登米市,2024,36619000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度決算書 https://www.city.tome.miyagi.jp/kaikei/shisejoho/gyose/yosanzaise/kessan/documents/r6kessannsho.pdf,RSに名前なし（「その他」）
+302040,有田市,2024,36520000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度決算書（一般会計） https://www.city.arida.lg.jp/_res/projects/default_project/_page_/001/005/328/r6_ippan.pdf,RSに名前なし（「その他」）
+122203,流山市,2024,36263000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,歳入歳出決算書 https://www.city.nagareyama.chiba.jp/_res/projects/default_project/_page_/001/051/124/r6kessansho.pdf,RSに名前なし（「その他」）
+242098,尾鷲市,2024,35812000,円単位。読んだ資料に特別会計はそろっていない,令和６年度一般会計・特別会計決算書 https://www.city.owase.lg.jp/cmsfiles/contents/0000023/23239/R6kessan.pdf,RSに名前なし（「その他」）
+112216,草加市,2024,33778000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和６年度草加市一般会計特別会計歳入歳出決算書及び決算事項別明細書、実質収支に関する調書、財産に関する調書、継続費清算報告書 https://www.city.soka.saitama.jp/cont/s1204/010/010/030/R6kessannsyo.pdf,RSに名前なし（「その他」）
 113816,美里町（埼玉県）,2024,33704000,決算,前の調査の表（docs/notes の「調査の型」の 費用.csv）,RSに名前なし（「その他」）
-152161,糸魚川市,2024,33341000,円単位。読んだ資料に特別会計はそろっていない,一般会計 https://www.city.itoigawa.lg.jp/uploaded/attachment/15122.pdf,
+152161,糸魚川市,2024,33341000,円単位。読んだ資料に特別会計はそろっていない,一般会計 https://www.city.itoigawa.lg.jp/uploaded/attachment/15122.pdf,RSに名前なし（「その他」）
 142158,海老名市,2024,31757000,円単位,https://www.city.ebina.kanagawa.jp/_res/projects/default_project/_page_/001/003/918/06_01.pdf#page=59,RSに名前なし（「その他」）
-152170,妙高市,2024,30019000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度決算書 https://www.city.myoko.niigata.jp/fs/2/7/6/4/3/9/_/%E4%BB%A4%E5%92%8C06%E5%B9%B4%E5%BA%A6%20%E4%B8%80%E8%88%AC%E4%BC%9A%E8%A8%88%E3%83%BB%E7%89%B9%E5%88%A5%E4%BC%9A%E8%A8%88%E6%B1%BA%E7%AE%97%E6%9B%B8%EF%BC%880822%E4%BF%AE%E6%AD%A3%EF%BC%89.pdf,
+152170,妙高市,2024,30019000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度決算書 https://www.city.myoko.niigata.jp/fs/2/7/6/4/3/9/_/%E4%BB%A4%E5%92%8C06%E5%B9%B4%E5%BA%A6%20%E4%B8%80%E8%88%AC%E4%BC%9A%E8%A8%88%E3%83%BB%E7%89%B9%E5%88%A5%E4%BC%9A%E8%A8%88%E6%B1%BA%E7%AE%97%E6%9B%B8%EF%BC%880822%E4%BF%AE%E6%AD%A3%EF%BC%89.pdf,RSに名前なし（「その他」）
 252140,米原市,2024,29640000,円単位。一般会計,https://www.city.maibara.lg.jp/material/files/group/8/ippannkaikei.pdf#page=25,RSに名前なし（「その他」）
-372072,東かがわ市,2024,28051000,千円単位。読んだ資料に特別会計はそろっていない,令和6年度主要施策の成果と決算概要 https://www.higashikagawa.jp/material/files/group/4/R6kessanngaiyou.pdf,
-112151,狭山市,2024,27815000,円単位。読んだ資料に特別会計はそろっていない,一般会計 https://www.city.sayama.saitama.jp/shisei/zaisei/ketusan1/jikoubetumeisaisho/R06.files/R06ippan.pdf,
-013633,厚沢部町,2024,26532000,円単位。読んだ資料に特別会計はそろっていない,歳入 https://www.town.assabu.lg.jp/uploaded/attachment/5704.pdf,
-352128,柳井市,2024,26303000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度決算書 https://www.city-yanai.jp/uploaded/life/72260_147455_misc.pdf,
-222097,島田市,2024,24992000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度一般会計決算書 https://www.city.shimada.shizuoka.jp/fs/9/5/0/4/8/7/_/07ippankaikeikessansyo.pdf,
-243248,東員町,2024,24888000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度 https://www.town.toin.lg.jp/material/files/group/1/R6_kessansho.pdf,
-012173,江別市,2024,23579000,円単位。読んだ資料に特別会計はそろっていない,一般会計（歳入） https://www.city.ebetsu.hokkaido.jp/uploaded/attachment/77520.pdf,
-244431,大台町,2024,23053000,千円単位。読んだ資料に特別会計はそろっていない,令和6年度決算の概要説明書 https://www.odaitown.jp/material/files/group/2/20260331-1.pdf,
-263672,南山城村,2024,22780000,千円単位。読んだ資料に特別会計はそろっていない,令和6年度 決算情報 https://www.vill.minamiyamashiro.lg.jp/cmsfiles/contents/0000002/2691/R6kessanjoukyou.pdf,
-112461,白岡市,2024,22701000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度 決算書 https://www.city.shiraoka.lg.jp/material/files/group/6/r6kessannsyo.pdf,
-064289,庄内町,2024,22342000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度決算書 https://www.town.shonai.lg.jp/gyousei/zaisei/zaiseizyoukyou/kaikei0120230919112825090.files/R6kessannsyo.pdf,
-152111,見附市,2024,19647000,円単位。読んだ資料に特別会計はそろっていない,令和6年度決算書 https://www.city.mitsuke.niigata.jp/uploaded/attachment/21446.pdf,
-222259,伊豆の国市,2024,19272000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,決算書（一般会計） https://www.city.izunokuni.shizuoka.jp/zaimu/shisei/zaisei/documents/r6kessansyo.pdf,
-172090,かほく市,2024,19206000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和06年度かほく市決算書 https://www.city.kahoku.lg.jp/006/614/616/d011612_d/fil/R06kessansyo.pdf,
-393878,仁淀川町,2024,18868000,円単位。読んだ資料に特別会計はそろっていない,令和6年度歳入歳出決算書及び関係書類 https://www.town.niyodogawa.lg.jp/download/?t=LD&id=2035&fid=22087,
-222232,御前崎市,2024,18010000,円単位。読んだ資料に特別会計はそろっていない,一般会計決算書 https://www.city.omaezaki.shizuoka.jp/material/files/group/5/kessanR6.pdf,
-465291,喜界町,2024,17702000,円単位。読んだ資料に特別会計はそろっていない,令和6年度決算書（一般会計） https://www.town.kikai.lg.jp/zaisei/machi/yosan-zaise/documents/ippannkaikei.pdf,
-042137,栗原市,2024,16973000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度栗原市一般会計・特別会計・事業会計決算書 https://www.kuriharacity.jp/w030/040/R6kessansyo.pdf,
-132241,多摩市,2024,14976000,千円単位。読んだ資料に特別会計はそろっていない,歳入決算額一覧表（一般会計） https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/2024sainyuu.pdf,
-082350,つくばみらい市,2024,14940000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,一般会計 https://www.city.tsukubamirai.lg.jp/data/doc/1758069044_doc_45_0.pdf,
-082171,取手市,2024,14542000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,一般会計歳入歳出決算事項別明細書（歳入）19頁から76頁 https://www.city.toride.ibaraki.jp/kaikei/shise/yosan/kessan/sainyusaisyutukessansyo/documents/r6ippan19-76.pdf,
-062049,酒田市,2024,13256000,円単位。読んだ資料に特別会計はそろっていない,令和6年度一般会計決算書 https://www.city.sakata.lg.jp/shisei/zaisei/kessan.files/R06_kessannsyo_ippann.pdf,
-203840,飯島町,2024,12551000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度飯島町会計決算書 https://www.town.iijima.lg.jp/assets/images/content/content_20260814_145038.pdf,
-152251,魚沼市,2024,11906000,円単位。読んだ資料に特別会計はそろっていない,令和6年度 一般会計決算書 https://www.city.uonuma.lg.jp/uploaded/attachment/26692.pdf,
-062057,新庄市,2024,11468000,円単位。読んだ資料に特別会計はそろっていない,令和6年度 歳入歳出決算書 https://www.city.shinjo.yamagata.jp/s014/020/R6Shinjosi_kessansyo.pdf,
-082368,小美玉市,2024,11439000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度 https://www.city.omitama.lg.jp/manage/contents/upload/68d0f41248cf1.pdf,
-242071,鈴鹿市,2024,11393000,円単位。3か所を足した。読んだ資料に特別会計はそろっていない,令和6年度決算書 https://www.city.suzuka.lg.jp/_res/projects/default_project/_page_/001/006/607/kessan_r06.pdf,
-122351,匝瑳市,2024,11352000,円単位。読んだ資料に特別会計はそろっていない,歳入 https://www.city.sosa.lg.jp/data/doc/1757379453_doc_123_0.pdf,
-462101,指宿市,2024,10982000,円単位。読んだ資料に特別会計はそろっていない,令和6年度 一般会計決算書 https://www.city.ibusuki.lg.jp/main/uploads/zaisei/docs/R6%E4%B8%80%E8%88%AC%E4%BC%9A%E8%A8%88%E6%B1%BA%E7%AE%97%E6%9B%B8%EF%BC%88%E7%B5%B1%E5%90%88%EF%BC%89.pdf,
-102059,太田市,2024,10890000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,歳入歳出決算書 https://www.city.ota.gunma.jp/uploaded/attachment/34986.pdf,
-223441,小山町,2024,10650000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度 小山町歳入歳出決算書 https://www.fuji-oyama.jp/uploaded/attachment/1341.pdf,
-132063,府中市,2024,10308000,円単位。読んだ資料に特別会計はそろっていない,令和6年度一般会計歳入歳出決算書及び決算関係調書 https://www.city.fuchu.tokyo.jp/gyosei/zaise/kessan/kessansho/6kessansho.files/fuc25b07gaf03g_account_f_statement.pdf,
-303917,みなべ町,2024,9758000,円単位。読んだ資料に特別会計はそろっていない,令和６年度一般会計決算書 https://www.town.minabe.lg.jp/tyousei/06/02/files/R6_ippankessan.pdf,
-132101,小金井市,2024,8559000,円単位。読んだ資料に特別会計はそろっていない,歳入事項別明細書 https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa6nenkessannsho.files/2505-OCR.pdf,
-202207,安曇野市,2024,7491000,円単位。読んだ資料に特別会計はそろっていない,令和6年度一般会計決算書 https://www.city.azumino.nagano.jp/uploaded/attachment/75713.pdf,
-434043,菊陽町,2024,7372000,円単位。読んだ資料に特別会計はそろっていない,令和6年度一般会計決算書 https://www.town.kikuyo.lg.jp/kiji003984/3_984_20248_up_csxekzot.pdf,
-312037,倉吉市,2024,6423000,千円単位。4か所を足した。読んだ資料に特別会計はそろっていない,令和6年度 https://www.city.kurayoshi.lg.jp/secure/2077/R6kessannjyokyo.pdf,
-075469,双葉町,2024,6012000,円単位。読んだ資料に特別会計はそろっていない,令和6年度 一般会計決算書 https://www.town.fukushima-futaba.lg.jp/secure/16956/r6_ippan_kessansyo.pdf,
-092134,那須塩原市,2024,5566000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度那須塩原市一般会計・特別会計決算書 https://www.city.nasushiobara.tochigi.jp/material/files/group/58/fy2024_financial_statements.pdf,
+372072,東かがわ市,2024,28051000,千円単位。読んだ資料に特別会計はそろっていない,令和6年度主要施策の成果と決算概要 https://www.higashikagawa.jp/material/files/group/4/R6kessanngaiyou.pdf,RSに名前なし（「その他」）
+112151,狭山市,2024,27815000,円単位。読んだ資料に特別会計はそろっていない,一般会計 https://www.city.sayama.saitama.jp/shisei/zaisei/ketusan1/jikoubetumeisaisho/R06.files/R06ippan.pdf,RSに名前なし（「その他」）
+013633,厚沢部町,2024,26532000,円単位。読んだ資料に特別会計はそろっていない,歳入 https://www.town.assabu.lg.jp/uploaded/attachment/5704.pdf,RSに名前なし（「その他」）
+352128,柳井市,2024,26303000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度決算書 https://www.city-yanai.jp/uploaded/life/72260_147455_misc.pdf,RSに名前なし（「その他」）
+222097,島田市,2024,24992000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度一般会計決算書 https://www.city.shimada.shizuoka.jp/fs/9/5/0/4/8/7/_/07ippankaikeikessansyo.pdf,RSに名前なし（「その他」）
+243248,東員町,2024,24888000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度 https://www.town.toin.lg.jp/material/files/group/1/R6_kessansho.pdf,RSに名前なし（「その他」）
+012173,江別市,2024,23579000,円単位。読んだ資料に特別会計はそろっていない,一般会計（歳入） https://www.city.ebetsu.hokkaido.jp/uploaded/attachment/77520.pdf,RSに名前なし（「その他」）
+244431,大台町,2024,23053000,千円単位。読んだ資料に特別会計はそろっていない,令和6年度決算の概要説明書 https://www.odaitown.jp/material/files/group/2/20260331-1.pdf,RSに名前なし（「その他」）
+263672,南山城村,2024,22780000,千円単位。読んだ資料に特別会計はそろっていない,令和6年度 決算情報 https://www.vill.minamiyamashiro.lg.jp/cmsfiles/contents/0000002/2691/R6kessanjoukyou.pdf,RSに名前なし（「その他」）
+112461,白岡市,2024,22701000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度 決算書 https://www.city.shiraoka.lg.jp/material/files/group/6/r6kessannsyo.pdf,RSに名前なし（「その他」）
+064289,庄内町,2024,22342000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度決算書 https://www.town.shonai.lg.jp/gyousei/zaisei/zaiseizyoukyou/kaikei0120230919112825090.files/R6kessannsyo.pdf,RSに名前なし（「その他」）
+152111,見附市,2024,19647000,円単位。読んだ資料に特別会計はそろっていない,令和6年度決算書 https://www.city.mitsuke.niigata.jp/uploaded/attachment/21446.pdf,RSに名前なし（「その他」）
+222259,伊豆の国市,2024,19272000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,決算書（一般会計） https://www.city.izunokuni.shizuoka.jp/zaimu/shisei/zaisei/documents/r6kessansyo.pdf,RSに名前なし（「その他」）
+172090,かほく市,2024,19206000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和06年度かほく市決算書 https://www.city.kahoku.lg.jp/006/614/616/d011612_d/fil/R06kessansyo.pdf,RSに名前なし（「その他」）
+393878,仁淀川町,2024,18868000,円単位。読んだ資料に特別会計はそろっていない,令和6年度歳入歳出決算書及び関係書類 https://www.town.niyodogawa.lg.jp/download/?t=LD&id=2035&fid=22087,RSに名前なし（「その他」）
+222232,御前崎市,2024,18010000,円単位。読んだ資料に特別会計はそろっていない,一般会計決算書 https://www.city.omaezaki.shizuoka.jp/material/files/group/5/kessanR6.pdf,RSに名前なし（「その他」）
+465291,喜界町,2024,17702000,円単位。読んだ資料に特別会計はそろっていない,令和6年度決算書（一般会計） https://www.town.kikai.lg.jp/zaisei/machi/yosan-zaise/documents/ippannkaikei.pdf,RSに名前なし（「その他」）
+042137,栗原市,2024,16973000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度栗原市一般会計・特別会計・事業会計決算書 https://www.kuriharacity.jp/w030/040/R6kessansyo.pdf,RSに名前なし（「その他」）
+132241,多摩市,2024,14976000,千円単位。読んだ資料に特別会計はそろっていない,歳入決算額一覧表（一般会計） https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/004/932/2024sainyuu.pdf,RSに名前なし（「その他」）
+082350,つくばみらい市,2024,14940000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,一般会計 https://www.city.tsukubamirai.lg.jp/data/doc/1758069044_doc_45_0.pdf,RSに名前なし（「その他」）
+082171,取手市,2024,14542000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,一般会計歳入歳出決算事項別明細書（歳入）19頁から76頁 https://www.city.toride.ibaraki.jp/kaikei/shise/yosan/kessan/sainyusaisyutukessansyo/documents/r6ippan19-76.pdf,RSに名前なし（「その他」）
+062049,酒田市,2024,13256000,円単位。読んだ資料に特別会計はそろっていない,令和6年度一般会計決算書 https://www.city.sakata.lg.jp/shisei/zaisei/kessan.files/R06_kessannsyo_ippann.pdf,RSに名前なし（「その他」）
+203840,飯島町,2024,12551000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度飯島町会計決算書 https://www.town.iijima.lg.jp/assets/images/content/content_20260814_145038.pdf,RSに名前なし（「その他」）
+152251,魚沼市,2024,11906000,円単位。読んだ資料に特別会計はそろっていない,令和6年度 一般会計決算書 https://www.city.uonuma.lg.jp/uploaded/attachment/26692.pdf,RSに名前なし（「その他」）
+062057,新庄市,2024,11468000,円単位。読んだ資料に特別会計はそろっていない,令和6年度 歳入歳出決算書 https://www.city.shinjo.yamagata.jp/s014/020/R6Shinjosi_kessansyo.pdf,RSに名前なし（「その他」）
+082368,小美玉市,2024,11439000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度 https://www.city.omitama.lg.jp/manage/contents/upload/68d0f41248cf1.pdf,RSに名前なし（「その他」）
+242071,鈴鹿市,2024,11393000,円単位。3か所を足した。読んだ資料に特別会計はそろっていない,令和6年度決算書 https://www.city.suzuka.lg.jp/_res/projects/default_project/_page_/001/006/607/kessan_r06.pdf,RSに名前なし（「その他」）
+122351,匝瑳市,2024,11352000,円単位。読んだ資料に特別会計はそろっていない,歳入 https://www.city.sosa.lg.jp/data/doc/1757379453_doc_123_0.pdf,RSに名前なし（「その他」）
+462101,指宿市,2024,10982000,円単位。読んだ資料に特別会計はそろっていない,令和6年度 一般会計決算書 https://www.city.ibusuki.lg.jp/main/uploads/zaisei/docs/R6%E4%B8%80%E8%88%AC%E4%BC%9A%E8%A8%88%E6%B1%BA%E7%AE%97%E6%9B%B8%EF%BC%88%E7%B5%B1%E5%90%88%EF%BC%89.pdf,RSに名前なし（「その他」）
+102059,太田市,2024,10890000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,歳入歳出決算書 https://www.city.ota.gunma.jp/uploaded/attachment/34986.pdf,RSに名前なし（「その他」）
+223441,小山町,2024,10650000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度 小山町歳入歳出決算書 https://www.fuji-oyama.jp/uploaded/attachment/1341.pdf,RSに名前なし（「その他」）
+132063,府中市,2024,10308000,円単位。読んだ資料に特別会計はそろっていない,令和6年度一般会計歳入歳出決算書及び決算関係調書 https://www.city.fuchu.tokyo.jp/gyosei/zaise/kessan/kessansho/6kessansho.files/fuc25b07gaf03g_account_f_statement.pdf,RSに名前なし（「その他」）
+303917,みなべ町,2024,9758000,円単位。読んだ資料に特別会計はそろっていない,令和６年度一般会計決算書 https://www.town.minabe.lg.jp/tyousei/06/02/files/R6_ippankessan.pdf,RSに名前なし（「その他」）
+132101,小金井市,2024,8559000,円単位。読んだ資料に特別会計はそろっていない,歳入事項別明細書 https://www.city.koganei.lg.jp/shisei/zaiseiyosan/keltsan202009/kessansho/reiwa6nenkessannsho.files/2505-OCR.pdf,RSに名前なし（「その他」）
+024465,階上町,2024,7674000,千円単位。翌年度の資料にある前年度の額。読んだ資料に特別会計はそろっていない,"令和7年度決算主要施策成果説明書 [ 5923 KB pdfファイル] https://www.town.hashikami.lg.jp/index.cfm/9,718,c,html/718/20260904-163222.pdf",RSに名前なし（「その他」）
+202207,安曇野市,2024,7491000,円単位。読んだ資料に特別会計はそろっていない,令和6年度一般会計決算書 https://www.city.azumino.nagano.jp/uploaded/attachment/75713.pdf,RSに名前なし（「その他」）
+434043,菊陽町,2024,7372000,円単位。読んだ資料に特別会計はそろっていない,令和6年度一般会計決算書 https://www.town.kikuyo.lg.jp/kiji003984/3_984_20248_up_csxekzot.pdf,RSに名前なし（「その他」）
+312037,倉吉市,2024,6423000,千円単位。4か所を足した。読んだ資料に特別会計はそろっていない,令和6年度 https://www.city.kurayoshi.lg.jp/secure/2077/R6kessannjyokyo.pdf,RSに名前なし（「その他」）
+075469,双葉町,2024,6012000,円単位。読んだ資料に特別会計はそろっていない,令和6年度 一般会計決算書 https://www.town.fukushima-futaba.lg.jp/secure/16956/r6_ippan_kessansyo.pdf,RSに名前なし（「その他」）
+092134,那須塩原市,2024,5566000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度那須塩原市一般会計・特別会計決算書 https://www.city.nasushiobara.tochigi.jp/material/files/group/58/fy2024_financial_statements.pdf,RSに名前なし（「その他」）
 113468,川島町,2024,5379000,円単位。一般会計,https://www.town.kawajima.saitama.jp/secure/2124/R6_kessannippann.pdf#page=27,RSに名前なし（「その他」）
-042145,東松島市,2024,5296000,円単位。2か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度各種会計決算書 https://www.city.higashimatsushima.miyagi.jp/shisei/yosan-zaisei-kaikaku/shinozaisei/kessan/zaiseikR6kessan.files/R6kessan.pdf,
-113018,伊奈町,2024,5170000,円単位。2か所を足した。読んだ資料に特別会計はそろっていない,一般会計決算書、財産に関する調書 https://www.town.saitama-ina.lg.jp/cmsfiles/contents/0000009/9430/r6ippan.pdf,
-292052,橿原市,2024,4906000,円単位。読んだ資料に特別会計はそろっていない,令和6年度一般会計特別会計決算書 https://www.city.kashihara.nara.jp/material/files/group/45/20251020-1.pdf,
-282146,宝塚市,2024,4816350,円単位。円の端数が残るので、ほかの会計にもある見込み。読んだ資料に特別会計はそろっていない,06特別会計国民健康保険事業費 https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/061/305/r6kessannjikoubetu6.pdf,
-112275,朝霞市,2024,4451000,円単位。2か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度（2024年度）朝霞市一般会計歳入歳出決算書 https://www.city.asaka.lg.jp/uploaded/attachment/104252.pdf,
-122297,袖ケ浦市,2024,3686000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,一般会計 https://www.city.sodegaura.lg.jp/uploaded/attachment/42750.pdf,
-142166,座間市,2024,3534000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度決算書および附属資料 https://www.city.zama.kanagawa.jp/_res/projects/default_project/_page_/001/012/565/R6kessansho.pdf,
-223425,長泉町,2024,3422000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度長泉町歳入歳出決算書 https://www.town.nagaizumi.lg.jp/material/files/group/15/R6kessannsyo.pdf,
-222208,裾野市,2024,3366000,円単位。読んだ資料に特別会計はそろっていない,令和6年度予算執行実績および主要事務事業調書 https://www.city.susono.shizuoka.jp/material/files/group/14/R6shuyojimu.pdf,
-152269,南魚沼市,2024,3293000,円単位。読んだ資料に特別会計はそろっていない,令和6年度 歳入歳出決算書 https://www.city.minamiuonuma.niigata.jp/fs/2/7/8/4/1/2/_/R6kessan.pdf,
-202151,塩尻市,2024,3272000,円単位。読んだ資料に特別会計はそろっていない,令和6年度決算書 https://www.city.shiojiri.lg.jp/uploaded/attachment/43468.pdf,
-122289,四街道市,2024,3168000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度四街道市歳入歳出決算書 https://www.city.yotsukaido.chiba.jp/shisei/zaisei/kessan/reiwa6/R6kessan.files/2025_19.pdf,
-092061,日光市,2024,2376000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度日光市決算明細書 https://www.city.nikko.lg.jp/material/files/group/6/r6_kessanmeisaisyo.pdf,
-112372,三郷市,2024,2376000,円単位。読んだ資料に特別会計はそろっていない,令和6年度三郷市一般会計・特別会計歳入歳出決算書 https://www.city.misato.lg.jp/material/files/group/10/R6kessansho.pdf,
-122084,野田市,2024,2376000,円単位。読んだ資料に特別会計はそろっていない,02令和6年度事項別明細書_一般会計_歳入 https://www.city.noda.chiba.jp/_res/projects/default_project/_page_/001/049/036/02R6sainyu.pdf.pdf,
-122360,香取市,2024,2376000,円単位。読んだ資料に特別会計はそろっていない,一般会計歳入歳出決算事項別明細書 https://www.city.katori.lg.jp/government/zaisei/kessan.files/R6_07ippanmeisaisyo.pdf,
-292036,大和郡山市,2024,2376000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,一般会計特別会計 決算に関する説明書 https://www.city.yamatokoriyama.lg.jp/material/files/group/6/kessansetumei_r6.pdf,
+042145,東松島市,2024,5296000,円単位。2か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度各種会計決算書 https://www.city.higashimatsushima.miyagi.jp/shisei/yosan-zaisei-kaikaku/shinozaisei/kessan/zaiseikR6kessan.files/R6kessan.pdf,RSに名前なし（「その他」）
+113018,伊奈町,2024,5170000,円単位。2か所を足した。読んだ資料に特別会計はそろっていない,一般会計決算書、財産に関する調書 https://www.town.saitama-ina.lg.jp/cmsfiles/contents/0000009/9430/r6ippan.pdf,RSに名前なし（「その他」）
+292052,橿原市,2024,4906000,円単位。読んだ資料に特別会計はそろっていない,令和6年度一般会計特別会計決算書 https://www.city.kashihara.nara.jp/material/files/group/45/20251020-1.pdf,RSに名前なし（「その他」）
+282146,宝塚市,2024,4816350,円単位。円の端数が残るので、ほかの会計にもある見込み。読んだ資料に特別会計はそろっていない,06特別会計国民健康保険事業費 https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/061/305/r6kessannjikoubetu6.pdf,RSに名前なし（「その他」）
+112275,朝霞市,2024,4451000,円単位。2か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度（2024年度）朝霞市一般会計歳入歳出決算書 https://www.city.asaka.lg.jp/uploaded/attachment/104252.pdf,RSに名前なし（「その他」）
+122297,袖ケ浦市,2024,3686000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,一般会計 https://www.city.sodegaura.lg.jp/uploaded/attachment/42750.pdf,RSに名前なし（「その他」）
+142166,座間市,2024,3534000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度決算書および附属資料 https://www.city.zama.kanagawa.jp/_res/projects/default_project/_page_/001/012/565/R6kessansho.pdf,RSに名前なし（「その他」）
+223425,長泉町,2024,3422000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度長泉町歳入歳出決算書 https://www.town.nagaizumi.lg.jp/material/files/group/15/R6kessannsyo.pdf,RSに名前なし（「その他」）
+222208,裾野市,2024,3366000,円単位。読んだ資料に特別会計はそろっていない,令和6年度予算執行実績および主要事務事業調書 https://www.city.susono.shizuoka.jp/material/files/group/14/R6shuyojimu.pdf,RSに名前なし（「その他」）
+152269,南魚沼市,2024,3293000,円単位。読んだ資料に特別会計はそろっていない,令和6年度 歳入歳出決算書 https://www.city.minamiuonuma.niigata.jp/fs/2/7/8/4/1/2/_/R6kessan.pdf,RSに名前なし（「その他」）
+202151,塩尻市,2024,3272000,円単位。読んだ資料に特別会計はそろっていない,令和6年度決算書 https://www.city.shiojiri.lg.jp/uploaded/attachment/43468.pdf,RSに名前なし（「その他」）
+122289,四街道市,2024,3168000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度四街道市歳入歳出決算書 https://www.city.yotsukaido.chiba.jp/shisei/zaisei/kessan/reiwa6/R6kessan.files/2025_19.pdf,RSに名前なし（「その他」）
+092061,日光市,2024,2376000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度日光市決算明細書 https://www.city.nikko.lg.jp/material/files/group/6/r6_kessanmeisaisyo.pdf,RSに名前なし（「その他」）
+112372,三郷市,2024,2376000,円単位。読んだ資料に特別会計はそろっていない,令和6年度三郷市一般会計・特別会計歳入歳出決算書 https://www.city.misato.lg.jp/material/files/group/10/R6kessansho.pdf,RSに名前なし（「その他」）
+122084,野田市,2024,2376000,円単位。読んだ資料に特別会計はそろっていない,02令和6年度事項別明細書_一般会計_歳入 https://www.city.noda.chiba.jp/_res/projects/default_project/_page_/001/049/036/02R6sainyu.pdf.pdf,RSに名前なし（「その他」）
+122360,香取市,2024,2376000,円単位。読んだ資料に特別会計はそろっていない,一般会計歳入歳出決算事項別明細書 https://www.city.katori.lg.jp/government/zaisei/kessan.files/R6_07ippanmeisaisyo.pdf,RSに名前なし（「その他」）
+292036,大和郡山市,2024,2376000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,一般会計特別会計 決算に関する説明書 https://www.city.yamatokoriyama.lg.jp/material/files/group/6/kessansetumei_r6.pdf,RSに名前なし（「その他」）
 082163,笠間市,2024,2112000,円単位,https://www.city.kasama.lg.jp/data/doc/1758246407_doc_20_0.pdf#page=39,RSに名前なし（「その他」）
-085219,八千代町,2024,2112000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度決算書 https://www.town.ibaraki-yachiyo.lg.jp/data/doc/1762749327_doc_140_0.pdf,
-093645,野木町,2024,2112000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度歳入歳出決算書 https://www.town.nogi.lg.jp/data/doc/1760660929_doc_53_0.pdf,
-102067,沼田市,2024,2112000,円単位。読んだ資料に特別会計はそろっていない,沼田市歳入歳出決算書（一般会計） https://www.city.numata.gunma.jp/_res/projects/default_project/_page_/001/008/550/r6kessannippann.pdf,
-152099,加茂市,2024,2112000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度 https://www.city.kamo.niigata.jp/fs/2/0/0/5/4/3/_/R6%E6%B1%BA%E7%AE%97%E6%9B%B8.pdf,
-154610,湯沢町,2024,1663000,円単位。読んだ資料に特別会計はそろっていない,令和6年度決算書 https://www.town.yuzawa.lg.jp/material/files/group/3/R06kessansyo.pdf,
-092151,那須烏山市,2024,1320000,円単位。読んだ資料に特別会計はそろっていない,一般会計 事項別明細書（歳入） https://www.city.nasukarasuyama.lg.jp/data/doc/1758184135_doc_60_0.pdf,
+085219,八千代町,2024,2112000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度決算書 https://www.town.ibaraki-yachiyo.lg.jp/data/doc/1762749327_doc_140_0.pdf,RSに名前なし（「その他」）
+093645,野木町,2024,2112000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度歳入歳出決算書 https://www.town.nogi.lg.jp/data/doc/1760660929_doc_53_0.pdf,RSに名前なし（「その他」）
+102067,沼田市,2024,2112000,円単位。読んだ資料に特別会計はそろっていない,沼田市歳入歳出決算書（一般会計） https://www.city.numata.gunma.jp/_res/projects/default_project/_page_/001/008/550/r6kessannippann.pdf,RSに名前なし（「その他」）
+152099,加茂市,2024,2112000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和6年度 https://www.city.kamo.niigata.jp/fs/2/0/0/5/4/3/_/R6%E6%B1%BA%E7%AE%97%E6%9B%B8.pdf,RSに名前なし（「その他」）
+154610,湯沢町,2024,1663000,円単位。読んだ資料に特別会計はそろっていない,令和6年度決算書 https://www.town.yuzawa.lg.jp/material/files/group/3/R06kessansyo.pdf,RSに名前なし（「その他」）
+092151,那須烏山市,2024,1320000,円単位。読んだ資料に特別会計はそろっていない,一般会計 事項別明細書（歳入） https://www.city.nasukarasuyama.lg.jp/data/doc/1758184135_doc_60_0.pdf,RSに名前なし（「その他」）
 141003,横浜市,2025,6936973400,円単位。一般会計の6か所を足した,https://www.city.yokohama.lg.jp/city-info/zaisei/jokyo/ketu/R07ketu.files/R7kessan-sainyu.XLSX,比べる版なし（2027年度版を待つ）
 111007,さいたま市,2025,2442046000,円単位,https://www.city.saitama.lg.jp/006/007/011/002/p133311_d/fil/gyouseihoukokusyo.pdf#page=27,比べる版なし（2027年度版を待つ）
+131202,練馬区,2025,1474408000,円単位。読んだ資料に特別会計はそろっていない,一般会計、特別会計 https://www.city.nerima.tokyo.jp/kusei/zaisei/kessan/r7/07kessannsetumei.files/02_07sainyusaisyutukessannsetumeisyo.pdf,比べる版なし（2027年度版を待つ）
 122041,船橋市,2025,1312669000,円単位。4つの会計を足した,https://www.city.funabashi.lg.jp/shisei/zaisei/002/p150677_d/fil/kessansho07.pdf#page=43,比べる版なし（2027年度版を待つ）
 131091,品川区,2025,1205191000,決算,前の調査の表（docs/notes の「調査の型」の 費用.csv）,比べる版なし（2027年度版を待つ）
 131237,江戸川区,2025,1119505000,決算,前の調査の表（docs/notes の「調査の型」の 費用.csv）,比べる版なし（2027年度版を待つ）
+131164,豊島区,2025,1076445000,円単位。9か所を足した。読んだ資料に特別会計はそろっていない,各会計決算参考書(令和7年度) https://www.city.toshima.lg.jp/documents/57121/sannkousho_07.pdf,比べる版なし（2027年度版を待つ）
+172014,金沢市,2025,1009324000,円単位。13か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,事項別明細書 https://www4.city.kanazawa.lg.jp/material/files/group/82/04_jikobetsu07.pdf,比べる版なし（2027年度版を待つ）
 272108,枚方市,2025,1007826000,千円単位。一般会計の1か所だけ確認,https://www.city.hirakata.osaka.jp/cmsfiles/contents/0000054/54258/kessanngaiyousetsumeisyo(R7).pdf#page=52,比べる版なし（2027年度版を待つ）
+272272,東大阪市,2025,954000000,概数。読んだ資料に特別会計はそろっていない,決算の状況 https://www.city.higashiosaka.lg.jp/cmsfiles/contents/0000000/531/R7_kessannojoukyou.pdf,比べる版なし（2027年度版を待つ）
 141500,相模原市,2025,937208000,円単位。一般会計,https://www.city.sagamihara.kanagawa.jp/_res/projects/default_project/_page_/001/003/979/r07/ippan_kaikei.pdf#page=28,比べる版なし（2027年度版を待つ）
+142051,藤沢市,2025,850972000,円単位。7か所を足した。読んだ資料に特別会計はそろっていない,令和7年度藤沢市決算書及び附属書類 https://www.city.fujisawa.kanagawa.jp/documents/12719/r7kessansyo.pdf,比べる版なし（2027年度版を待つ）
+131059,文京区,2025,820738000,円単位。2か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度主要施策の成果ー予算執行の実績報告ー https://www.city.bunkyo.lg.jp/documents/5588/r7_syuyousesaku.pdf,比べる版なし（2027年度版を待つ）
+131024,中央区,2025,817644000,円単位。読んだ資料に特別会計はそろっていない,令和7年度中央区各会計歳入歳出決算書 https://www.city.chuo.lg.jp/documents/18763/r7_kessansho.pdf,比べる版なし（2027年度版を待つ）
+142115,秦野市,2025,713727000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,各会計決算書及び決算附属資料 https://www.city.hadano.kanagawa.jp/material/files/group/4/R7kessannsyo.pdf,比べる版なし（2027年度版を待つ）
+272078,高槻市,2025,712975000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,歳入歳出決算附属書類及び運用基金に関する調書 https://www.city.takatsuki.osaka.jp/uploaded/attachment/72540.pdf,比べる版なし（2027年度版を待つ）
+282146,宝塚市,2025,675772000,円単位。3か所を足した。読んだ資料に特別会計はそろっていない,09特別会計後期高齢者医療事業費 https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/064/316/r7kessannjikoubetu9.pdf,比べる版なし（2027年度版を待つ）
+131156,杉並区,2025,674833000,円単位。読んだ資料に特別会計はそろっていない,5-1歳入決算一覧 https://www.city.suginami.tokyo.jp/documents/27882/r7keieihoukoku-sainyuu.pdf,比べる版なし（2027年度版を待つ）
+062014,山形市,2025,622741000,円単位。読んだ資料に特別会計はそろっていない,令和7年度歳入歳出決算事項別明細書 https://www.city.yamagata-yamagata.lg.jp/_res/projects/default_project/_page_/001/019/401/kessanzikoubetu-2025.pdf,比べる版なし（2027年度版を待つ）
+242055,桑名市,2025,595234000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度 一般会計・特別会計歳入歳出決算書 https://www.city.kuwana.lg.jp/documents/1658/r7kessansho.pdf,比べる版なし（2027年度版を待つ）
+132063,府中市,2025,594513000,円単位。読んだ資料に特別会計はそろっていない,令和7年度一般会計歳入歳出決算書及び決算関係調書 https://www.city.fuchu.tokyo.jp/gyosei/zaise/kessan/kessansho/7kessansho.files/fuc26b07gaf04g_account_f_statement.pdf,比べる版なし（2027年度版を待つ）
+112038,川口市,2025,590420000,円単位。読んだ資料に特別会計はそろっていない,一般会計（歳入） https://www.city.kawaguchi.lg.jp/material/files/group/136/01jikoubetsuR7.pdf,比べる版なし（2027年度版を待つ）
+282103,加古川市,2025,579212000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度各会計歳入歳出決算事項別明細書資料 https://www.city.kakogawa.lg.jp/material/files/group/9/202608240904.pdf,比べる版なし（2027年度版を待つ）
+331007,岡山市,2025,559000000,概数。読んだ資料に特別会計はそろっていない,令和７年度決算（案）の概要 https://www.city.okayama.jp/shisei/cmsfiles/contents/0000085/85112/R7_kessangaiyo.pdf,比べる版なし（2027年度版を待つ）
+122165,習志野市,2025,542608000,円単位。2か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度習志野市歳入歳出事項別明細書 https://www.city.narashino.lg.jp/material/files/group/17/R7_jikoubetumeisaisyo.pdf,比べる版なし（2027年度版を待つ）
+122254,君津市,2025,520315000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度君津市各会計歳入歳出決算書 https://www.city.kimitsu.lg.jp/uploaded/attachment/61952.pdf,比べる版なし（2027年度版を待つ）
+132021,立川市,2025,497460000,円単位。読んだ資料に特別会計はそろっていない,令和7年度立川市歳入歳出決算書等 https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/007/116/r7kessan.pdf,比べる版なし（2027年度版を待つ）
+102059,太田市,2025,485553000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,歳入歳出決算書 https://www.city.ota.gunma.jp/uploaded/attachment/43182.pdf,比べる版なし（2027年度版を待つ）
+272124,八尾市,2025,482516000,円単位。12か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度八尾市一般会計・特別会計歳入歳出決算書 https://www.city.yao.osaka.jp/_res/projects/default_project/_page_/001/009/746/r7kaikei.pdf,比べる版なし（2027年度版を待つ）
+122220,我孫子市,2025,470755000,円単位。読んだ資料に特別会計はそろっていない,令和7年度決算書 https://www.city.abiko.chiba.jp/shisei/zaisei/kessan/R7kessan.files/R7kessannsyo.pdf,比べる版なし（2027年度版を待つ）
+072010,福島市,2025,462213000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度各会計歳入歳出決算書 https://www.city.fukushima.fukushima.jp/material/files/group/70/20260925.pdf,比べる版なし（2027年度版を待つ）
+271403,堺市,2025,444560726,円単位。4か所を足した。円の端数が残るので、ほかの会計にもある見込み。読んだ資料に特別会計（国保・介護・後期）もある,決算附属書 https://www.city.sakai.lg.jp/shisei/zaisei/yosan_kessan_shushj/kessan/R7kessanngaiyou.files/05_R7kessannhuzokusyo.pdf,比べる版なし（2027年度版を待つ）
+131083,江東区,2025,441776000,円単位。読んだ資料に特別会計はそろっていない,決算実績報告書（一般会計） https://www.city.koto.lg.jp/011102/kuse/yosanzaise/kessan/5672/documents/r7kessanjisseki-ippankaikei.pdf,比べる版なし（2027年度版を待つ）
+122271,浦安市,2025,434388000,円単位。読んだ資料に特別会計はそろっていない,令和7年度決算書 https://www.city.urayasu.lg.jp/_res/projects/default_project/_page_/001/009/149/r7kessann.pdf,比べる版なし（2027年度版を待つ）
+132098,町田市,2025,423572000,円単位。読んだ資料に特別会計はそろっていない,令和7年度（2025年度）決算書 https://www.city.machida.tokyo.jp/shisei/gyouzaisei/cost/kesan/kessansho.files/2025_kessansyo.pdf,比べる版なし（2027年度版を待つ）
 032018,盛岡市,2025,414775000,決算,前の調査の表（docs/notes の「調査の型」の 費用.csv）,比べる版なし（2027年度版を待つ）
+222135,掛川市,2025,414051000,円単位。7か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度決算書 https://www.city.kakegawa.shizuoka.jp/fs/6/4/2/2/7/4/_/__7_______________.pdf,比べる版なし（2027年度版を待つ）
+112216,草加市,2025,410110000,円単位。2か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度草加市一般会計特別会計歳入歳出決算書及び決算事項別明細書、実質収支に関する調書、財産に関する調書、継続費清算報告書 https://www.city.soka.saitama.jp/cont/s1204/010/010/030/R7kessannsyo.pdf,比べる版なし（2027年度版を待つ）
+212041,多治見市,2025,408264000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,1．令和7年度 決算書 https://www.city.tajimi.lg.jp/_res/projects/default_project/_page_/001/011/186/1_r7kessansyo.pdf,比べる版なし（2027年度版を待つ）
+112194,上尾市,2025,383267000,円単位。読んだ資料に特別会計はそろっていない,一般会計歳入歳出事項別明細書（歳入） https://www.city.ageo.lg.jp/uploaded/attachment/121772.pdf,比べる版なし（2027年度版を待つ）
+282065,芦屋市,2025,379742000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度歳入歳出決算事項別明細書 https://www.city.ashiya.lg.jp/zaisei/documents/r7jikoubetumeisaisyo.pdf,比べる版なし（2027年度版を待つ）
+182095,越前市,2025,377281000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度越前市決算書 https://www.city.echizen.lg.jp/office/100/010/kessan_d/fil/R7kessan.pdf,比べる版なし（2027年度版を待つ）
+152064,新発田市,2025,373691000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度新発田市一般会計決算書（表紙～歳入） https://www.city.shibata.lg.jp/_res/projects/default_project/_page_/001/032/660/r7hyousi.pdf,比べる版なし（2027年度版を待つ）
+112321,久喜市,2025,372756000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,一般会計 歳入事項別明細書 https://www.city.kuki.lg.jp/_res/projects/default_project/_page_/001/013/638/1-2.ippan.7.pdf,比べる版なし（2027年度版を待つ）
+222241,菊川市,2025,355420000,千円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度菊川市各種会計歳入歳出決算及び基金運用状況の審査意見について https://www.city.kikugawa.shizuoka.jp/kansa/documents/r7kakusyukaikeikessantoushinsaikesyo.pdf,比べる版なし（2027年度版を待つ）
+132071,昭島市,2025,341616000,円単位。読んだ資料に特別会計はそろっていない,令和7年度決算書（一般会計） https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/012/933/r7kessan2_ippan.pdf,比べる版なし（2027年度版を待つ）
+152129,村上市,2025,330485000,円単位。読んだ資料に特別会計はそろっていない,一般会計 決算書 https://www.city.murakami.lg.jp/uploaded/attachment/78540.pdf,比べる版なし（2027年度版を待つ）
+242012,津市,2025,321052000,円単位。2か所を足した。読んだ資料に特別会計はそろっていない,令和7年度津市歳入歳出決算附属書 https://www.info.city.tsu.mie.jp/_res/projects/default_project/_page_/001/005/578/7kessanhuzokusho.pdf,比べる版なし（2027年度版を待つ）
+182079,鯖江市,2025,320022000,円単位。3か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度決算書 https://www.city.sabae.fukui.jp/about_city/yosan_kessan_kansa/20261020.files/R7kessansyo.pdf,比べる版なし（2027年度版を待つ）
+282154,三木市,2025,317852000,円単位。読んだ資料に特別会計はそろっていない,歳入歳出決算事項別明細書（一般会計） https://www.city.miki.lg.jp/uploaded/attachment/59499.pdf,比べる版なし（2027年度版を待つ）
+112178,鴻巣市,2025,316221000,円単位。読んだ資料に特別会計はそろっていない,令和7年度 鴻巣市一般会計・特別会計歳入歳出決算書・事項別明細書 https://www.city.kounosu.saitama.jp/uploaded/attachment/28384.pdf,比べる版なし（2027年度版を待つ）
+132250,稲城市,2025,314150000,円単位。読んだ資料に特別会計はそろっていない,令和7年度一般会計決算書 https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/154/r7_kessan_ippannkaikei.pdf,比べる版なし（2027年度版を待つ）
+272311,大阪狭山市,2025,310818000,円単位。読んだ資料に特別会計はそろっていない,一般会計 https://www.city.osakasayama.osaka.jp/material/files/group/44/01R7ippan.pdf,比べる版なし（2027年度版を待つ）
+112372,三郷市,2025,308028000,円単位。読んだ資料に特別会計はそろっていない,令和7年度三郷市一般会計・特別会計歳入歳出決算書 https://www.city.misato.lg.jp/material/files/group/10/R7kessansho.pdf,比べる版なし（2027年度版を待つ）
+242080,名張市,2025,304350000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度決算書（2） https://www.city.nabari.lg.jp/s056/110/010/130/R7kessansho/R7kessansho2.pdf,比べる版なし（2027年度版を待つ）
+112275,朝霞市,2025,298674000,円単位。読んだ資料に特別会計はそろっていない,令和7年度（2025年度）朝霞市一般会計決算資料 https://www.city.asaka.lg.jp/uploaded/attachment/111966.pdf,比べる版なし（2027年度版を待つ）
 112330,北本市,2025,296501000,円単位,https://www.city.kitamoto.lg.jp/material/files/group/13/R7gyouseihoukokusyo.pdf#page=77,比べる版なし（2027年度版を待つ）
+282171,川西市,2025,293671000,円単位。読んだ資料に特別会計はそろっていない,一般会計決算書 https://www.city.kawanishi.hyogo.jp/_res/projects/default_project/_page_/001/003/687/R7ippannkaikei.pdf,比べる版なし（2027年度版を待つ）
+272302,交野市,2025,293048000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和７年度歳入・歳出決算書 https://www.city.katano.osaka.jp/docs/2026092800029/file_contents/file_2026105193352_1.pdf,比べる版なし（2027年度版を待つ）
+222259,伊豆の国市,2025,285350000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,決算書 https://www.city.izunokuni.shizuoka.jp/zaimu/shisei/zaisei/documents/r7kessannsyo.pdf,比べる版なし（2027年度版を待つ）
+342131,廿日市市,2025,267113000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度各歳入歳出決算書 https://www.city.hatsukaichi.hiroshima.jp/uploaded/attachment/96038.pdf,比べる版なし（2027年度版を待つ）
+042129,登米市,2025,263865000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度決算書 https://www.city.tome.miyagi.jp/kaikei/shisejoho/gyose/yosanzaise/kessan/documents/r7kessannsho.pdf,比べる版なし（2027年度版を待つ）
+222097,島田市,2025,256574000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度一般会計決算書 https://www.city.shimada.shizuoka.jp/fs/9/8/3/1/6/1/_/R7ippankaikeikessansho.pdf,比べる版なし（2027年度版を待つ）
+292109,香芝市,2025,253456000,円単位。読んだ資料に特別会計はそろっていない,令和7年度歳入歳出決算説明書 https://www.city.kashiba.lg.jp/uploaded/attachment/34059.pdf,比べる版なし（2027年度版を待つ）
+352152,周南市,2025,253184000,円単位。2か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,決算書 https://www.city.shunan.lg.jp/uploaded/attachment/124759.pdf,比べる版なし（2027年度版を待つ）
+092037,栃木市,2025,249403012,円単位。円の端数が残るので、ほかの会計にもある見込み。読んだ資料に特別会計（国保・介護・後期）もある,令和７年度栃木市歳入歳出決算書 https://www.city.tochigi.lg.jp/uploaded/attachment/71939.pdf,比べる版なし（2027年度版を待つ）
+132080,調布市,2025,249000000,概数。読んだ資料に特別会計はそろっていない,令和7年度調布市決算概要 https://www.city.chofu.lg.jp/documents/18569/r7kessanngaiyou.pdf,比べる版なし（2027年度版を待つ）
+402168,小郡市,2025,245761000,円単位。読んだ資料に特別会計はそろっていない,令和7年度歳入歳出決算書 https://www.city.ogori.fukuoka.jp/download_file/view/45293/2063,比べる版なし（2027年度版を待つ）
+122211,八千代市,2025,243902000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,歳入歳出決算書及び事項別明細書 https://www.city.yachiyo.lg.jp/uploaded/attachment/49539.pdf,比べる版なし（2027年度版を待つ）
+082082,龍ケ崎市,2025,242063000,円単位。3か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度龍ケ崎市歳入歳出決算書 https://www.city.ryugasaki.ibaraki.jp/shisei/zaisei/yosankessan/kessan/k-kessansyo/R7kessansyo.files/R7kessansyo.pdf,比べる版なし（2027年度版を待つ）
+242161,伊賀市,2025,241852000,円単位。読んだ資料に特別会計はそろっていない,令和7年度伊賀市一般会計・特別会計歳入歳出決算書 https://www.city.iga.lg.jp/cmsfiles/contents/0000014/14522/R7.pdf,比べる版なし（2027年度版を待つ）
+142131,大和市,2025,239926000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度 決算書及び附属書類 https://www.city.yamato.lg.jp/material/files/group/8/R7_kessansyo.pdf,比べる版なし（2027年度版を待つ）
+112283,志木市,2025,235334000,円単位。8か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度志木市一般会計等歳入歳出決算書.pdf https://www.city.shiki.lg.jp/uploaded/attachment/24223.pdf,比べる版なし（2027年度版を待つ）
+112313,桶川市,2025,233094000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度一般会計・特別会計決算 https://www.city.okegawa.lg.jp/material/files/group/48/kessan2025.pdf,比べる版なし（2027年度版を待つ）
+332097,高梁市,2025,230555000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,一般会計・特別会計決算書（令和7年度） https://www.city.takahashi.lg.jp/uploaded/life/69771_240074_misc.pdf,比べる版なし（2027年度版を待つ）
+052078,湯沢市,2025,226613000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度決算書（一般会計・特別会計） https://www.city-yuzawa.jp/uploaded/attachment/38132.pdf,比べる版なし（2027年度版を待つ）
+112399,坂戸市,2025,224956000,円単位。読んだ資料に特別会計はそろっていない,一般会計 https://www.city.sakado.lg.jp/uploaded/attachment/36854.pdf,比べる版なし（2027年度版を待つ）
+112291,和光市,2025,223590000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度埼玉県和光市歳入歳出決算書及び歳入歳出決算事項別明細書 https://www.city.wako.lg.jp/_res/projects/default_project/_page_/001/013/963/r7kessansyo.pdf,比べる版なし（2027年度版を待つ）
+262021,舞鶴市,2025,222182211,円単位。円の端数が残るので、ほかの会計にもある見込み。読んだ資料に特別会計はそろっていない,令和7年度決算概要 https://www.city.maizuru.kyoto.jp/shisei/cmsfiles/contents/0000015/15447/r7kessangaiyou.pdf,比べる版なし（2027年度版を待つ）
+223441,小山町,2025,221875000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度 小山町歳入歳出決算書 https://www.fuji-oyama.jp/uploaded/attachment/4761.pdf,比べる版なし（2027年度版を待つ）
+242071,鈴鹿市,2025,220155000,円単位。11か所を足した。読んだ資料に特別会計はそろっていない,令和7年度決算書 https://www.city.suzuka.lg.jp/_res/projects/default_project/_page_/001/006/607/kessan_r07.pdf,比べる版なし（2027年度版を待つ）
 131121,世田谷区,2025,216063000,千円単位,https://www.city.setagaya.lg.jp/documents/35693/3yosannosikkojisseki.pdf#page=22,比べる版なし（2027年度版を待つ）
+343684,安芸太田町,2025,215530000,円単位。2か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度 https://www.akiota.jp/uploaded/attachment/10731.pdf,比べる版なし（2027年度版を待つ）
+272141,富田林市,2025,210200000,円単位。読んだ資料に特別会計はそろっていない,一般会計歳入歳出決算書 https://www.city.tondabayashi.lg.jp/uploaded/attachment/115683.pdf,比べる版なし（2027年度版を待つ）
+092134,那須塩原市,2025,198607000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度市政報告書 https://www.city.nasushiobara.tochigi.jp/material/files/group/9/r7shiseihoukoku.pdf,比べる版なし（2027年度版を待つ）
+102091,藤岡市,2025,197237000,円単位。読んだ資料に特別会計はそろっていない,令和7年度一般会計決算書 https://www.city.fujioka.gunma.jp/material/files/group/36/R7ippann.pdf,比べる版なし（2027年度版を待つ）
+222232,御前崎市,2025,195349000,円単位。読んだ資料に特別会計はそろっていない,一般会計決算書 https://www.city.omaezaki.shizuoka.jp/material/files/group/5/kessannsixyo_ippanR7.pdf,比べる版なし（2027年度版を待つ）
+122335,富里市,2025,187580000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度歳入歳出決算書並びに決算関係調書 https://www.city.tomisato.lg.jp/cmsfiles/contents/0000017/17764/R7kessannsyo.pdf,比べる版なし（2027年度版を待つ）
+152021,長岡市,2025,184638500,円単位。円の端数が残るので、ほかにもある見込み。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度決算の状況 https://www.city.nagaoka.niigata.jp/shisei/cate03/zaisei/file/r07kessan-01.pdf,比べる版なし（2027年度版を待つ）
+112381,蓮田市,2025,183348000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,一般会計歳入決算事項別明細書 https://www.city.hasuda.saitama.jp/kaike/shise/zaise/yosansho/documents/r7ippan-nyu-meisaisyo.pdf,比べる版なし（2027年度版を待つ）
+402249,福津市,2025,179905000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度決算書 https://www.city.fukutsu.lg.jp/material/files/group/13/R7kessannsyo.pdf,比べる版なし（2027年度版を待つ）
+062049,酒田市,2025,179029000,円単位。読んだ資料に特別会計はそろっていない,令和7年度一般会計決算書 https://www.city.sakata.lg.jp/shisei/zaisei/kessan.files/R7_kessansyo_ippan.pdf,比べる版なし（2027年度版を待つ）
+122084,野田市,2025,175842000,円単位。3か所を足した。読んだ資料に特別会計はそろっていない,02令和7年度事項別明細書_一般会計_歳入 https://www.city.noda.chiba.jp/_res/projects/default_project/_page_/001/052/522/723kessannsyo.pdf,比べる版なし（2027年度版を待つ）
+402079,柳川市,2025,174587000,円単位。読んだ資料に特別会計はそろっていない,令和7年度一般会計等決算書 https://www.city.yanagawa.fukuoka.jp/fs/4/7/9/6/6/_/file20260924155201.pdf,比べる版なし（2027年度版を待つ）
+202207,安曇野市,2025,173884000,円単位。読んだ資料に特別会計はそろっていない,令和7年度一般会計決算書 https://www.city.azumino.nagano.jp/uploaded/attachment/85775.pdf,比べる版なし（2027年度版を待つ）
+272086,貝塚市,2025,170432000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度 貝塚市 一般会計 特別会計 決算書 https://www.city.kaizuka.lg.jp/material/files/group/84/R7kessannsyo.pdf,比べる版なし（2027年度版を待つ）
+122025,銚子市,2025,170290000,円単位。読んだ資料に特別会計はそろっていない,令和7年度 一般会計歳入歳出決算書 https://www.city.choshi.chiba.jp/content/000073543.pdf,比べる版なし（2027年度版を待つ）
+442101,杵築市,2025,167928000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度杵築市決算書 https://www.city.kitsuki.lg.jp/material/files/group/23/R7_kessan_ippan.pdf,比べる版なし（2027年度版を待つ）
+112402,幸手市,2025,167758000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,歳入歳出決算書（一般会計） https://www.city.satte.lg.jp/material/files/group/6/2025kessan-ippan.pdf,比べる版なし（2027年度版を待つ）
+202053,飯田市,2025,165998000,千円単位。読んだ資料に特別会計はそろっていない,令和7年度決算の概要 https://www.city.iida.lg.jp/uploaded/attachment/83102.pdf,比べる版なし（2027年度版を待つ）
+462152,薩摩川内市,2025,165058000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度各会計決算書 https://www.city.satsumasendai.lg.jp/material/files/group/6/01_R7_kakukaikei_kessannsyo.pdf,比べる版なし（2027年度版を待つ）
+272221,羽曳野市,2025,164662000,円単位。読んだ資料に特別会計はそろっていない,一般会計歳入歳出決算書 https://www.city.habikino.lg.jp/material/files/group/49/07_ippan.pdf,比べる版なし（2027年度版を待つ）
+122246,鎌ケ谷市,2025,163187000,円単位。6か所を足した。読んだ資料に特別会計はそろっていない,歳入事項別明細書 https://www.city.kamagaya.chiba.jp/sesakumidashi/sesaku_zaisei/kessan/R7kessan.files/R7kessan08.pdf,比べる版なし（2027年度版を待つ）
+142166,座間市,2025,162291000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度決算書および附属書類 https://www.city.zama.kanagawa.jp/_res/projects/default_project/_page_/001/014/079/R7kessansho.pdf,比べる版なし（2027年度版を待つ）
+112151,狭山市,2025,161799000,円単位。読んだ資料に特別会計はそろっていない,歳入 https://www.city.sayama.saitama.jp/shisei/zaisei/gyouseihoukokusyo/r7gyouseigoukoku.files/R7_00-3_sainyu_p3-13.pdf,比べる版なし（2027年度版を待つ）
 202070,須坂市,2025,161250000,決算,前の調査の表（docs/notes の「調査の型」の 費用.csv）,比べる版なし（2027年度版を待つ）
+122173,柏市,2025,159939000,円単位。読んだ資料に特別会計はそろっていない,令和7年度柏市歳入歳出決算書 https://www.city.kashiwa.lg.jp/documents/3534/7kessannsyo.pdf,比べる版なし（2027年度版を待つ）
+012050,室蘭市,2025,159798000,円単位。2か所を足した。読んだ資料に特別会計はそろっていない,令和7年度各会計決算書（一般会計、国民健康保険特別会計、介護保険特別会計、後期高齢者医療特別会計） https://www.city.muroran.lg.jp/assets/images/content/content_20260917_143349.pdf,比べる版なし（2027年度版を待つ）
+122203,流山市,2025,159750000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,歳入歳出決算書 https://www.city.nagareyama.chiba.jp/_res/projects/default_project/_page_/001/055/486/r7_kessansho.pdf,比べる版なし（2027年度版を待つ）
+112461,白岡市,2025,159735000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度 決算書 https://www.city.shiraoka.lg.jp/material/files/group/6/r7kessannsyo.pdf,比べる版なし（2027年度版を待つ）
+284645,太子町,2025,159676000,円単位。読んだ資料に特別会計はそろっていない,一般会計決算書 https://www.town.hyogo-taishi.lg.jp/material/files/group/4/R7kessannsyo.pdf,比べる版なし（2027年度版を待つ）
+462101,指宿市,2025,159334000,円単位。読んだ資料に特別会計はそろっていない,令和7年度 一般会計決算書 https://www.city.ibusuki.lg.jp/main/uploads/zaisei/docs/%E2%91%A0%E4%BB%A4%E5%92%8C%EF%BC%97%E5%B9%B4%E5%BA%A6%20%E4%B8%80%E8%88%AC%E4%BC%9A%E8%A8%88%E6%B1%BA%E7%AE%97%E6%9B%B8.pdf,比べる版なし（2027年度版を待つ）
 082163,笠間市,2025,157907000,円単位,https://www.city.kasama.lg.jp/data/doc/1789705429_doc_20_0.pdf#page=40,比べる版なし（2027年度版を待つ）
+283011,猪名川町,2025,157428000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度 決算書（一般会計・特別会計） https://www.town.inagawa.lg.jp/material/files/group/3/R7_kessansho1.pdf,比べる版なし（2027年度版を待つ）
+292125,宇陀市,2025,154535000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,R7年度宇陀市決算書（全体版） https://www.city.uda.lg.jp/uploaded/attachment/12095.pdf,比べる版なし（2027年度版を待つ）
+092061,日光市,2025,153005000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度日光市決算明細書 https://www.city.nikko.lg.jp/material/files/group/6/R7kessannmeisaisyo.pdf,比べる版なし（2027年度版を待つ）
+402052,飯塚市,2025,151886000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度飯塚市歳入歳出決算書 https://www.city.iizuka.lg.jp/uploaded/attachment/17429.pdf,比べる版なし（2027年度版を待つ）
+122238,鴨川市,2025,150917000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度鴨川市歳入歳出決算書 https://www.city.kamogawa.lg.jp/uploaded/attachment/23126.pdf,比べる版なし（2027年度版を待つ）
+242098,尾鷲市,2025,150597000,円単位。読んだ資料に特別会計はそろっていない,令和７年度一般会計・特別会計決算書 https://www.city.owase.lg.jp/cmsfiles/contents/0000025/25006/R7kessan.pdf,比べる版なし（2027年度版を待つ）
+052027,能代市,2025,149324000,千円単位。読んだ資料に特別会計はそろっていない,令和７年度主要な施策の成果を説明する書類 https://www.city.noshiro.lg.jp/up/files/www/city/yosan-kessan/kessan/shisaku-seika/%E4%BB%A4%E5%92%8C7%E5%B9%B4%E5%BA%A6%E4%B8%BB%E8%A6%81%E3%81%AA%E6%96%BD%E7%AD%96%E3%82%92%E8%AA%AC%E6%98%8E%E3%81%99%E3%82%8B%E6%9B%B8%E9%A1%9E%EF%BC%88%E8%A1%A8%E7%B4%99%2B%E5%86%85%E5%AE%B9%EF%BC%89.pdf,比べる版なし（2027年度版を待つ）
+462241,伊佐市,2025,148990000,円単位。読んだ資料に特別会計はそろっていない,令和７年度一般会計歳入歳出決算書 https://www.city.isa.kagoshima.jp/wp-content/uploads/2026/11/c2086621a3c1312ce4ed1564444d3f53.pdf,比べる版なし（2027年度版を待つ）
+152170,妙高市,2025,148262000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度 一般会計・特別会計決算書 https://www.city.myoko.niigata.jp/fs/2/9/8/9/8/0/_/%E4%BB%A4%E5%92%8C07%E5%B9%B4%E5%BA%A6%20%E4%B8%80%E8%88%AC%E4%BC%9A%E8%A8%88%E3%83%BB%E7%89%B9%E5%88%A5%E4%BC%9A%E8%A8%88%E6%B1%BA%E7%AE%97%E6%9B%B8.pdf,比べる版なし（2027年度版を待つ）
+102067,沼田市,2025,147963000,円単位。読んだ資料に特別会計はそろっていない,沼田市歳入歳出決算書（一般会計） https://www.city.numata.gunma.jp/_res/projects/default_project/_page_/001/008/550/r7kessannippann.pdf,比べる版なし（2027年度版を待つ）
+152269,南魚沼市,2025,147262000,円単位。読んだ資料に特別会計はそろっていない,令和7年度 歳入歳出決算書 https://www.city.minamiuonuma.niigata.jp/fs/2/9/7/3/9/5/_/R7%E6%B1%BA%E7%AE%97%E6%9B%B8.pdf,比べる版なし（2027年度版を待つ）
+212059,関市,2025,143126000,千円単位。読んだ資料に特別会計はそろっていない,主要な施策の成果等説明書 https://www.city.seki.lg.jp/cmsfiles/contents/0000023/23460/R7shuyounashisaku.pdf,比べる版なし（2027年度版を待つ）
+212148,可児市,2025,142421185,円単位。2か所を足した。円の端数が残るので、ほかの会計にもある見込み。読んだ資料に特別会計（国保・介護・後期）もある,各会計の決算状況 https://www.city.kani.lg.jp/secure/30471/01_R7jissekihoukoku.pdf,比べる版なし（2027年度版を待つ）
+203831,箕輪町,2025,141363000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,一般会計及び特別会計決算書 https://www.town.minowa.lg.jp/material/files/group/4/R07kessansho.pdf,比べる版なし（2027年度版を待つ）
+082023,日立市,2025,141244000,円単位。読んだ資料に特別会計はそろっていない,1-2 一般会計 https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/021/585/r7ippannkaikei.pdf,比べる版なし（2027年度版を待つ）
+122181,勝浦市,2025,140890000,円単位。読んだ資料に特別会計はそろっていない,令和7年度勝浦市決算書 https://www.city.katsuura.lg.jp/uploaded/attachment/7953.pdf,比べる版なし（2027年度版を待つ）
 262013,福知山市,2025,140566000,千円単位。評価シートの行を足した,https://www.city.fukuchiyama.lg.jp/soshiki/9/88435.html,比べる版なし（2027年度版を待つ）
+262099,長岡京市,2025,140275000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度歳入歳出決算書 https://www.city.nagaokakyo.lg.jp/cmsfiles/contents/0000016/16137/7.21_2026100114121210.pdf,比べる版なし（2027年度版を待つ）
+122297,袖ケ浦市,2025,136452000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,一般会計 https://www.city.sodegaura.lg.jp/uploaded/attachment/46901.pdf,比べる版なし（2027年度版を待つ）
+462047,枕崎市,2025,135033000,円単位。読んだ資料に特別会計はそろっていない,令和7年度決算報告書 https://www.city.makurazaki.lg.jp/uploaded/attachment/22963.pdf,比べる版なし（2027年度版を待つ）
+272256,高石市,2025,134885000,円単位。読んだ資料に特別会計はそろっていない,令和7年度一般会計・特別会計決算書 https://www.city.takaishi.lg.jp/material/files/group/18/R7kessansho.pdf,比べる版なし（2027年度版を待つ）
+012076,帯広市,2025,133732000,円単位。読んだ資料に特別会計はそろっていない,令和7年度 一般会計 事項別明細書 https://www.city.obihiro.hokkaido.jp/_res/projects/default_project/_page_/001/003/561/r7_04_kessansyo_ippan_jikoubetsu.pdf,比べる版なし（2027年度版を待つ）
+223425,長泉町,2025,130254000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度長泉町歳入歳出決算書 https://www.town.nagaizumi.lg.jp/material/files/group/15/R7kessannsyo.pdf,比べる版なし（2027年度版を待つ）
+082287,坂東市,2025,129717000,円単位。2か所を足した。読んだ資料に特別会計はそろっていない,【市民生活部】 https://www.city.bando.lg.jp/data/doc/1789372874_doc_14_0.pdf,比べる版なし（2027年度版を待つ）
+082171,取手市,2025,128202000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,一般会計歳入歳出決算事項別明細書（歳入）19頁から76頁 https://www.city.toride.ibaraki.jp/kaikei/shise/yosan/kessan/sainyusaisyutukessansyo/documents/r7ippan19-76.pdf,比べる版なし（2027年度版を待つ）
 252140,米原市,2025,127605000,円単位。一般会計,https://www.city.maibara.lg.jp/material/files/group/8/R7k_01_ippan.pdf#page=23,比べる版なし（2027年度版を待つ）
+042081,角田市,2025,127052000,千円単位。読んだ資料に特別会計はそろっていない,令和7年度 決算の概要 https://www.city.kakuda.lg.jp/uploaded/attachment/10909.pdf,比べる版なし（2027年度版を待つ）
+462250,姶良市,2025,125367000,円単位。2か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度の決算書 https://www.city.aira.lg.jp/zaisei/gyosei/yosan/kohyo/kessansho/documents/r7kextusansho.pdf,比べる版なし（2027年度版を待つ）
+122157,旭市,2025,122847000,円単位。読んだ資料に特別会計はそろっていない,一般会計決算 https://www.city.asahi.lg.jp/uploaded/attachment/34878.pdf,比べる版なし（2027年度版を待つ）
+012173,江別市,2025,121163000,円単位。読んだ資料に特別会計はそろっていない,一般会計（歳入） https://www.city.ebetsu.hokkaido.jp/uploaded/attachment/83679.pdf,比べる版なし（2027年度版を待つ）
+082104,下妻市,2025,118726000,千円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度主要な施策の説明書 https://www.city.shimotsuma.lg.jp/data/doc/1789372571_doc_238_0.pdf,比べる版なし（2027年度版を待つ）
+122289,四街道市,2025,117630000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度四街道市歳入歳出決算書 https://www.city.yotsukaido.chiba.jp/shisei/zaisei/kessan/reiwa7/R7kessan.files/19_R7.pdf,比べる版なし（2027年度版を待つ）
+082261,那珂市,2025,116283000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和７年度那珂市歳入歳出決算書 https://www.city.naka.lg.jp/data/doc/1789445389_doc_269_0.pdf,比べる版なし（2027年度版を待つ）
+152111,見附市,2025,116000000,円単位。読んだ資料に特別会計はそろっていない,令和7年度決算書 https://www.city.mitsuke.niigata.jp/uploaded/attachment/26599.pdf,比べる版なし（2027年度版を待つ）
+062057,新庄市,2025,113179000,円単位。読んだ資料に特別会計はそろっていない,令和7年度 歳入歳出決算書 https://www.city.shinjo.yamagata.jp/s014/020/R7Shinjosi_kessansyo.pdf,比べる版なし（2027年度版を待つ）
+222208,裾野市,2025,112377000,円単位。3か所を足した。読んだ資料に特別会計はそろっていない,令和7年度予算執行実績および主要事務事業調書 https://www.city.susono.shizuoka.jp/material/files/group/14/R7shuyoujimujigyouchousho.pdf,比べる版なし（2027年度版を待つ）
+413461,みやき町,2025,107457000,円単位。読んだ資料に特別会計はそろっていない,令和7年度一般会計歳入歳出決算書 https://www.town.miyaki.lg.jp/var/rev0/0031/3460/126928161431.pdf,比べる版なし（2027年度版を待つ）
+084433,阿見町,2025,105818000,千円単位。読んだ資料に特別会計はそろっていない,令和7年度決算の状況 https://www.town.ami.lg.jp/cmsfiles/contents/0000008/8622/R7syuyousesakunoseika.pdf,比べる版なし（2027年度版を待つ）
+352128,柳井市,2025,105294000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度決算書 https://www.city-yanai.jp/uploaded/life/72260_147461_misc.pdf,比べる版なし（2027年度版を待つ）
+122360,香取市,2025,104502000,円単位。読んだ資料に特別会計はそろっていない,一般会計歳入歳出決算事項別明細書 https://www.city.katori.lg.jp/government/zaisei/kessan.files/R7_7_kessanzikoubetsu_ippan.pdf,比べる版なし（2027年度版を待つ）
+114642,杉戸町,2025,103186000,円単位。3か所を足した。読んだ資料に特別会計はそろっていない,令和7年度決算書 https://www.town.sugito.lg.jp/uploaded/attachment/17965.pdf,比べる版なし（2027年度版を待つ）
+273619,熊取町,2025,102527000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度熊取町一般会計歳入歳出決算書 https://www.town.kumatori.lg.jp/material/files/group/4/R7kessansyo.pdf,比べる版なし（2027年度版を待つ）
+152161,糸魚川市,2025,102141000,円単位。読んだ資料に特別会計はそろっていない,一般会計 https://www.city.itoigawa.lg.jp/uploaded/attachment/20149.pdf,比べる版なし（2027年度版を待つ）
+152251,魚沼市,2025,97372000,円単位。読んだ資料に特別会計はそろっていない,令和7年度 一般会計決算書 https://www.city.uonuma.lg.jp/uploaded/attachment/30705.pdf,比べる版なし（2027年度版を待つ）
+122351,匝瑳市,2025,97197000,円単位。読んだ資料に特別会計はそろっていない,歳入 https://www.city.sosa.lg.jp/data/doc/1787036819_doc_123_0.pdf,比べる版なし（2027年度版を待つ）
+243248,東員町,2025,96982000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度 https://www.town.toin.lg.jp/material/files/group/1/R7_kessannsho.pdf,比べる版なし（2027年度版を待つ）
+442119,宇佐市,2025,94959000,千円単位。読んだ資料に特別会計はそろっていない,令和7年度決算の概要 https://www.city.usa.oita.jp/material/files/group/9/R7.pdf,比べる版なし（2027年度版を待つ）
+152099,加茂市,2025,92962000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度 https://www.city.kamo.niigata.jp/fs/2/1/8/8/5/9/_/R7%E6%B1%BA%E7%AE%97%E6%9B%B8.pdf,比べる版なし（2027年度版を待つ）
+262081,向日市,2025,90470000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,一般会計 https://www.city.muko.kyoto.jp/uploaded/attachment/22352.pdf,比べる版なし（2027年度版を待つ）
+302040,有田市,2025,88916000,円単位。5か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度決算書（一般会計） https://www.city.arida.lg.jp/_res/projects/default_project/_page_/001/005/755/r7_ippann.pdf,比べる版なし（2027年度版を待つ）
+212083,瑞浪市,2025,88183000,円単位。4か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,決算書 https://www.city.mizunami.lg.jp/_res/projects/default_project/_page_/001/011/968/r7kessansyo.pdf,比べる版なし（2027年度版を待つ）
+154610,湯沢町,2025,87561000,円単位。読んだ資料に特別会計はそろっていない,令和7年度決算書 https://www.town.yuzawa.lg.jp/material/files/group/3/R07kessansyo.pdf,比べる版なし（2027年度版を待つ）
+204030,高森町,2025,86489000,千円単位。読んだ資料に特別会計はそろっていない,令和7年度決算の概要ver1022 https://www.town.nagano-takamori.lg.jp/fs/8/0/8/4/1/_/%E4%BB%A4%E5%92%8C7%E5%B9%B4%E5%BA%A6%E6%B1%BA%E7%AE%97%E3%81%AE%E6%A6%82%E8%A6%81ver1022.pdf,比べる版なし（2027年度版を待つ）
 142158,海老名市,2025,86088000,"円単位。現年度分42,888,800円と繰越分43,199,200円",https://www.city.ebina.kanagawa.jp/_res/projects/default_project/_page_/001/003/918/07kessan.pdf#page=61,比べる版なし（2027年度版を待つ）
+062073,上山市,2025,84772000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度歳入歳出決算書 https://www.city.kaminoyama.yamagata.jp/uploaded/life/50388_157321_misc.pdf,比べる版なし（2027年度版を待つ）
+082350,つくばみらい市,2025,83434000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,一般会計 https://www.city.tsukubamirai.lg.jp/data/doc/1796629727_doc_45_0.pdf,比べる版なし（2027年度版を待つ）
+394122,四万十町,2025,81913000,円単位。読んだ資料に特別会計はそろっていない,令和７年度_歳入歳出決算書 https://www.town.shimanto.lg.jp/download/?t=LD&id=10754&fid=67291,比べる版なし（2027年度版を待つ）
+342149,安芸高田市,2025,81191000,千円単位。読んだ資料に特別会計はそろっていない,資料：令和7年度 安芸高田市決算概要 https://www.akitakata.jp/akitakata-media/filer_public/5d/73/5d73102e-0e7e-4eaf-aa89-ad9c4b6318ea/01_rei-wa-7nendo-kessan-futsuu-kaikei-zaisei-joukyou.pdf,比べる版なし（2027年度版を待つ）
+093645,野木町,2025,79494000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度歳入歳出決算書 https://www.town.nogi.lg.jp/data/doc/1795677063_doc_44_0.pdf,比べる版なし（2027年度版を待つ）
+214043,池田町,2025,77184000,円単位。読んだ資料に特別会計はそろっていない,決算書 https://www.town.gifu-ikeda.lg.jp/cmsfiles/contents/0000003/3690/R7kessan.pdf,比べる版なし（2027年度版を待つ）
+292044,天理市,2025,76948000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度 決算に関する説明書 https://www.city.tenri.nara.jp/material/files/group/13/r7kessannikannsurusetumeisyo.pdf,比べる版なし（2027年度版を待つ）
+212172,飛騨市,2025,76784000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度歳入歳出決算書（一般会計・特別会計） https://www.city.hida.gifu.jp/uploaded/attachment/36378.pdf,比べる版なし（2027年度版を待つ）
 113468,川島町,2025,74141000,円単位。一般会計,https://www.town.kawajima.saitama.jp/secure/15622/R7_ippannkessann.pdf#page=25,比べる版なし（2027年度版を待つ）
+212024,大垣市,2025,72868000,千円単位。読んだ資料に特別会計はそろっていない,令和7年度歳入歳出決算実績報告書 https://www.city.ogaki.lg.jp/cmsfiles/contents/0000050/50308/R07_kessan.pdf,比べる版なし（2027年度版を待つ）
+282251,朝来市,2025,72585000,円単位。読んだ資料に特別会計はそろっていない,一般会計決算書 https://www.city.asago.hyogo.jp/uploaded/attachment/20190.pdf,比べる版なし（2027年度版を待つ）
+024465,階上町,2025,71555000,千円単位。読んだ資料に特別会計はそろっていない,"令和7年度決算主要施策成果説明書 [ 5923 KB pdfファイル] https://www.town.hashikami.lg.jp/index.cfm/9,718,c,html/718/20260904-163222.pdf",比べる版なし（2027年度版を待つ）
+215210,御嵩町,2025,70056401,円単位。2か所を足した。円の端数が残るので、ほかの会計にもある見込み。読んだ資料に特別会計はそろっていない,令和７年度決算 主要な施策の成果 https://www.town.mitake.lg.jp/wp-content/uploads/shuyousesaku.pdf,比べる版なし（2027年度版を待つ）
+393878,仁淀川町,2025,69824000,円単位。読んだ資料に特別会計はそろっていない,令和7年度歳入歳出決算書及び関係書類 https://www.town.niyodogawa.lg.jp/download/?t=LD&id=2035&fid=24023,比べる版なし（2027年度版を待つ）
+112127,東松山市,2025,69229000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,一括ダウンロード https://www.city.higashimatsuyama.lg.jp/uploaded/attachment/20836.pdf,比べる版なし（2027年度版を待つ）
+082074,結城市,2025,68724000,円単位。3か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度結城市歳入歳出決算書 https://www.city.yuki.lg.jp/data/doc/1789707799_doc_82_0.pdf,比べる版なし（2027年度版を待つ）
+082368,小美玉市,2025,68491000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度 https://www.city.omitama.lg.jp/manage/contents/upload/6ab61636f2356.pdf,比べる版なし（2027年度版を待つ）
+092151,那須烏山市,2025,66859000,円単位。読んだ資料に特別会計はそろっていない,一般会計 事項別明細書（歳入） https://www.city.nasukarasuyama.lg.jp/data/doc/1790314535_doc_61_0.pdf,比べる版なし（2027年度版を待つ）
+082317,桜川市,2025,63718000,円単位。読んだ資料に特別会計はそろっていない,令和7年度桜川市決算書 https://www.city.sakuragawa.lg.jp/data/doc/1793341106_doc_40_0.pdf,比べる版なし（2027年度版を待つ）
+172090,かほく市,2025,62371000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和07年度かほく市決算書 https://www.city.kahoku.lg.jp/006/614/616/d011946_d/fil/R07kessansyo.pdf,比べる版なし（2027年度版を待つ）
+064289,庄内町,2025,62183000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度決算書 https://www.town.shonai.lg.jp/gyousei/zaisei/zaiseizyoukyou/kaikei0120230919112825090.files/R7kessansyo.pdf,比べる版なし（2027年度版を待つ）
+172031,小松市,2025,61592000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,9月定例会 令和7年度決算事項別明細書 https://www.city.komatsu.lg.jp/material/files/group/5/R7kessansyojikoubetu.pdf,比べる版なし（2027年度版を待つ）
+282227,養父市,2025,61483000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度決算書 https://www.city.yabu.hyogo.jp/material/files/group/6/R7_kessansho.pdf,比べる版なし（2027年度版を待つ）
+122131,東金市,2025,56678000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度 (ファイル名：07-kessansyo.pdf サイズ：1.03MB) https://www.city.togane.chiba.jp/cmsfiles/contents/0000002/2907/07-kessansyo.pdf,比べる版なし（2027年度版を待つ）
+075469,双葉町,2025,56630000,円単位。読んだ資料に特別会計はそろっていない,令和7年度 一般会計決算書 https://www.town.fukushima-futaba.lg.jp/secure/17149/re.r7_ippan_kessansyo.pdf,比べる版なし（2027年度版を待つ）
+302066,田辺市,2025,48400000,円単位。円の端数が残るので、ほかの会計にもある見込み。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度 特別会計 決算書 https://www.city.tanabe.lg.jp/material/files/group/11/R7kessansyo-tokubetsu.pdf,比べる版なし（2027年度版を待つ）
+302082,紀の川市,2025,47851000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,一般会計歳入歳出決算書 https://www.city.kinokawa.lg.jp/022/files/hp-reiwa7nenndoippann.pdf,比べる版なし（2027年度版を待つ）
+212067,中津川市,2025,46883000,円単位。読んだ資料に特別会計はそろっていない,令和7年度決算 https://www.city.nakatsugawa.lg.jp/material/files/group/11/20261001_zaisei_kessanR07.pdf,比べる版なし（2027年度版を待つ）
+282090,豊岡市,2025,43947000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,決算書（一般会計・特別会計） https://www.city.toyooka.lg.jp/_res/projects/default_project/_page_/001/038/656/2025_03kessannsyo.pdf,比べる版なし（2027年度版を待つ）
+434230,南小国町,2025,42789000,円単位。読んだ資料に特別会計はそろっていない,令和７年度決算書(一般会計).pdf https://www.town.minamioguni.lg.jp/gyousei/%E4%BB%A4%E5%92%8C%EF%BC%97%E5%B9%B4%E5%BA%A6%E6%B1%BA%E7%AE%97%E6%9B%B8%28%E4%B8%80%E8%88%AC%E4%BC%9A%E8%A8%88%29.pdf,比べる版なし（2027年度版を待つ）
+142085,逗子市,2025,38655000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度歳入歳出決算書及び付属書 https://www.city.zushi.kanagawa.jp/_res/projects/default_project/_page_/001/006/719/r7_kessansyo.pdf,比べる版なし（2027年度版を待つ）
+292052,橿原市,2025,36652000,円単位。読んだ資料に特別会計はそろっていない,令和7年度一般会計特別会計決算書 https://www.city.kashihara.nara.jp/material/files/group/45/R7kessan.pdf,比べる版なし（2027年度版を待つ）
+042145,東松島市,2025,32313000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度各種会計決算書 https://www.city.higashimatsushima.miyagi.jp/shisei/yosan-zaisei-kaikaku/shinozaisei/kessan/R7kessan.files/R7kessan.pdf,比べる版なし（2027年度版を待つ）
+132209,東大和市,2025,30586000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度 東大和市一般会計特別会計歳入歳出決算書 https://www.city.higashiyamato.lg.jp/_res/projects/default_project/_page_/001/004/364/07ippan.pdf,比べる版なし（2027年度版を待つ）
+122114,成田市,2025,30437000,円単位。2か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度 一般会計歳入歳出決算 事項別明細書 https://www.city.narita.chiba.jp/content/000227389.pdf,比べる版なし（2027年度版を待つ）
+012319,恵庭市,2025,25406000,千円単位。読んだ資料に特別会計はそろっていない,令和7年度恵庭市決算の概要 https://www.city.eniwa.hokkaido.jp/material/files/group/7/R7-kessannogaiyou.pdf,比べる版なし（2027年度版を待つ）
+162094,小矢部市,2025,24881000,円単位。読んだ資料に特別会計はそろっていない,令和7年度 決算書（一般会計・特別会計） https://www.city.oyabe.toyama.jp/_res/projects/default_project/_page_/001/007/385/r7kessannsyo.pdf,比べる版なし（2027年度版を待つ）
+122319,印西市,2025,20578000,円単位。読んだ資料に特別会計はそろっていない,令和7年度決算書 (ファイル名：R07_kessansho.pdf サイズ：4.03MB) https://www.city.inzai.lg.jp/cmsfiles/contents/0000022/22440/R07_kessansho.pdf,比べる版なし（2027年度版を待つ）
+082147,高萩市,2025,19161000,円単位。2か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度決算書 https://www.city.takahagi.ibaraki.jp/data/doc/1790752491_doc_8_0.pdf,比べる版なし（2027年度版を待つ）
+162108,南砺市,2025,15907000,円単位。読んだ資料に特別会計はそろっていない,【参考】令和7年度歳入歳出決算書 https://www.city.nanto.toyama.jp/material/files/group/7/R7_kextusansyo.pdf,比べる版なし（2027年度版を待つ）
+122262,富津市,2025,15032000,円単位。2か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,一般会計 https://www.city.futtsu.lg.jp/cmsfiles/contents/0000000/188/R7-2.pdf,比べる版なし（2027年度版を待つ）
+112160,羽生市,2025,13283000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和７年度 歳入歳出決算書 https://www.city.hanyu.lg.jp/docs/2026110200015/file_contents/file_202611219355_1.pdf,比べる版なし（2027年度版を待つ）
+303917,みなべ町,2025,12634000,円単位。読んだ資料に特別会計はそろっていない,令和7年度一般会計決算書 https://www.town.minabe.lg.jp/tyousei/06/02/files/R7ippankessan.pdf,比べる版なし（2027年度版を待つ）
+082031,土浦市,2025,11030000,円単位。2か所を足した。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度土浦市歳入歳出決算書 https://www.city.tsuchiura.lg.jp/data/doc/1793088097_doc_38_0.pdf,比べる版なし（2027年度版を待つ）
+263672,南山城村,2025,10955000,千円単位。読んだ資料に特別会計はそろっていない,令和7年度 決算情報 https://www.vill.minamiyamashiro.lg.jp/cmsfiles/contents/0000002/2691/R7kessanjoukyou.pdf,比べる版なし（2027年度版を待つ）
+082121,常陸太田市,2025,9522000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7年度歳入歳出決算書 https://www.city.hitachiota.ibaraki.jp/data/doc/1791439146_doc_92_0.pdf,比べる版なし（2027年度版を待つ）
+082295,稲敷市,2025,8979000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和７年度稲敷市歳入歳出決算書 https://www.city.inashiki.lg.jp/data/doc/1790557244_doc_144_0.pdf,比べる版なし（2027年度版を待つ）
+084425,美浦村,2025,7788000,円単位。読んだ資料に特別会計（国保・介護・後期）もある,令和7度美浦村歳入歳出決算書 https://www.vill.miho.lg.jp/data/doc/1791433607_doc_1_0.pdf,比べる版なし（2027年度版を待つ）
 113816,美里町（埼玉県）,2025,6358000,決算,前の調査の表（docs/notes の「調査の型」の 費用.csv）,比べる版なし（2027年度版を待つ）
