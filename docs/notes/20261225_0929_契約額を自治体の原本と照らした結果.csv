@@ -1,0 +1,311 @@
+﻿団体,会社,契約,もとの金額_円,結果,原本の金額_円,原本,注
+名古屋市,日立製作所,保険年金（福祉医療を除く）,7491000000,一致,7491000000,https://www.city.nagoya.jp/_res/projects/default_project/_page_/001/052/880/zuikei202307.pdf,
+名古屋市,NEC,保険年金（福祉医療・他システム連携）,2756000000,概数が一致,2756289250,https://www.city.nagoya.jp/_res/projects/default_project/_page_/001/052/880/zuikei202311.pdf,
+名古屋市,NEC,住民記録,2387000000,確かめられず,,,市公報（2023 年 24〜31 号）と随意契約の公表に見当たらない。入札の結果を載せるサイトは検索していない
+名古屋市,富士通Japan,税務総合情報,2310000000,概数が一致,2310000000,https://www.city.nagoya.jp/_res/projects/default_project/_page_/001/052/880/zuikei202404.pdf,
+名古屋市,アイネス,児童福祉,880000000,概数が一致,880492800,https://www.city.nagoya.jp/_res/projects/default_project/_page_/001/052/880/zuikei202404.pdf,
+名古屋市,NEC,戸籍電算,871000000,概数が一致,871413400,https://www.city.nagoya.jp/_res/projects/default_project/_page_/001/052/880/zuikei202410.pdf,
+名古屋市,アイネス,福祉総合情報,595000000,概数が一致,595100000,https://www.city.nagoya.jp/_res/projects/default_project/_page_/001/052/880/zuikei202404.pdf,
+名古屋市,BSNアイネット,就学事務,193000000,確かめられず,,,随意契約の公表に見当たらない
+名古屋市,ムサシ,選挙人名簿等,105000000,確かめられず,,,入札の結果を載せるサイトは検索していない
+名古屋市,ITbook,保険年金の再構築の管理支援,281050000,一致,281050000,https://www.city.nagoya.jp/shikouhou/_res/projects/project_kouhou/_page_/002/000/157/05tyoutatu28.pdf,
+名古屋市,NTTデータ東海,介護保険の標準化の要求仕様書の作成支援,97045300,一致,97045300,https://www.city.nagoya.jp/shikouhou/_res/projects/project_kouhou/_page_/002/000/157/05tyoutatu28.pdf,
+横浜市,NEC,税務,15949086120,一致,15949086120,https://www.city.yokohama.lg.jp/business/nyusatsu/kakukukyoku/2021/itaku/zaisei/zeimusystem.files/0018_20220325.pdf,
+横浜市,日立製作所,国民健康保険,6820000000,一致,6820000000,https://www.city.yokohama.lg.jp/business/nyusatsu/kakukukyoku/2024/itaku/kenko/kokuhohyojun2024.files/0088_20240815.pdf,
+横浜市,アイネス,福祉保健,6560100000,違う,6560103000,https://www.city.yokohama.lg.jp/business/nyusatsu/kakukukyoku/2026/itaku/kenko/fukuhohyoujunka.files/0204_20261207.pdf,"3,000 円少なかった。CSV を直した"
+横浜市,富士通Japan,住民記録・印鑑登録,1674000000,概数が一致,1673888700,https://www.city.yokohama.lg.jp/business/nyusatsu/kakukukyoku/2023/itaku/shimin/juki-std_rfp.files/0072_20240207.pdf,
+横浜市,ムサシ,選挙人名簿管理等,245000000,概数が一致,245056900,https://www.city.yokohama.lg.jp/business/nyusatsu/kakukukyoku/2024/itaku/senkyo/senkyo_hyojyunka.files/0055_20241025.pdf,
+横浜市,日本ソフトウェアマネジメント,団体内統合宛名,215000000,概数が一致,214583600,https://www.city.yokohama.lg.jp/business/nyusatsu/kakukukyoku/2024/itaku/digital/bango_std.files/05-01-kekka.pdf,
+横浜市,日本コンピューター,健康管理（母子保健）,99000000,概数が一致,99000000,https://www.city.yokohama.lg.jp/business/nyusatsu/kakukukyoku/2024/itaku/kodomo/boshi_ikou.files/01_2024.pdf,
+大阪市,NTTデータ関西,住民記録・印鑑登録,3311000000,概数が一致,3311363000,https://www.city.osaka.lg.jp/keiyakukanzai/cmsfiles/contents/0000637/637894/shiryo2.pdf,入札等監視委員会の資料。契約相手方もこの資料にある
+大阪市,富士フイルムシステムサービス,戸籍,141000000,概数が一致,141152000,https://www.city.osaka.lg.jp/shimin/cmsfiles/contents/0000025/25234/itaku0704.pdf,
+神戸市,日立製作所,国民健康保険,3487000000,一致,3487000000,https://www.city.kobe.lg.jp/a52670/20250630.html,
+神戸市,日立製作所,介護保険,4502300000,一致,4502300000,https://www.city.kobe.lg.jp/a46210/kaigo/standardization.html,
+神戸市,ムサシ,選挙（期日前など）,15000000,確かめられず,,,集めた資料に見当たらない
+神戸市,アイネス,福祉・生活保護の標準化の連携の準備（2 件）,50000000,確かめられず,,,集めた資料に見当たらない
+札幌市,札幌総合情報センター,基幹系ソフト（標準準拠版）の利用許諾,19003190834,一致,19003190834,https://www.city.sapporo.jp/documents/124726/z_kekkaichiran_ruikei06.pdf,
+札幌市,日立製作所,国民健康保険（収滞納を含む）,5796000000,概数が一致,5796180500,https://www.city.sapporo.jp/documents/124726/z_kekkaichiran_ruikei07.pdf,
+札幌市,日立製作所,後期高齢者の支援・国民年金,2748900000,一致,2748900000,https://www.city.sapporo.jp/documents/124726/z_kekkaichiran_ruikei08.pdf,
+札幌市,リコージャパン,戸籍,140272000,一致,140272000,https://www.city.sapporo.jp/documents/124726/z_kekkaichiran_ruikei07.pdf,
+札幌市,日立製作所,選挙,131000000,概数が一致,130900000,https://www.city.sapporo.jp/documents/124726/z_kekkaichiran_ruikei07.pdf,
+札幌市,日本コンピューター,健康管理,44550000,一致,44550000,https://www.city.sapporo.jp/documents/124726/z_kekkaichiran_ruikei08.pdf,
+札幌市,ワイイーシーソリューションズ,学齢簿,27000000,概数が一致,26730000,https://www.city.sapporo.jp/documents/124726/z_kekkaichiran_ruikei08.pdf,
+札幌市,札幌総合情報センター,基幹系の標準化の調査・設計・移行支援（10 件）,1322665300,合計が一致,1322665300,https://www.city.sapporo.jp/documents/124726/z_kekkaichiran_ruikei06.pdf,10 件を足した
+札幌市,札幌総合情報センター,基幹系の標準化の設計・移行準備・クラウド環境（17 件）,479288700,合計が一致,479288700,https://www.city.sapporo.jp/documents/124726/z_kekkaichiran_ruikei07.pdf,17 件を足した
+札幌市,札幌総合情報センター,基幹系の標準化移行支援,275611000,違う,275610500,https://www.city.sapporo.jp/documents/124726/z_kekkaichiran_ruikei07.pdf,500 円多かった。CSV を直した
+札幌市,札幌総合情報センター,基幹系の標準化の移行支援・設計・移行準備（4 件）,762592600,合計が一致,762592600,https://www.city.sapporo.jp/documents/124726/z_kekkaichiran_ruikei08.pdf,4 件を足した
+川崎市,富士通Japan,税,750603898,一致,750603898,https://www.city.kawasaki.jp/koho/cmsfiles/0000006/6024/6024.pdf,
+川崎市,富士通Japan,住民記録,294000000,概数が一致,293915545,https://www.city.kawasaki.jp/170/cmsfiles/contents/0000165/165757/kouhou1889-2.pdf,件名は「区役所事務サービスシステム標準化」
+川崎市,富士通Japan,住民記録,322000000,概数が一致,322254240,https://www.city.kawasaki.jp/koho/cmsfiles/0000000/656/656.pdf,
+川崎市,NEC,国民健康保険・後期高齢者,355000000,概数が一致,354739000,https://www.city.kawasaki.jp/koho/cmsfiles/0000007/7951/7951.pdf,
+川崎市,富士通Japan,介護など（福祉総合 1 次）,386000000,概数が一致,385539101,https://www.city.kawasaki.jp/koho/cmsfiles/0000006/6253/6253.pdf,
+川崎市,アイネス,障害など（福祉総合 2 次）,222000000,概数が一致,221975072,https://www.city.kawasaki.jp/koho/cmsfiles/0000002/2449/2449.pdf,
+川崎市,アイネス,障害など（福祉総合 2 次）,499000000,概数が一致,499428600,https://www.city.kawasaki.jp/koho/cmsfiles/0000005/5911/5911.pdf,
+川崎市,富士通Japan,生活保護,285000000,概数が一致,285115811,https://www.city.kawasaki.jp/koho/cmsfiles/0000006/6254/6254.pdf,
+川崎市,NEC,子ども・子育て,301000000,概数が一致,300886047,https://www.city.kawasaki.jp/koho/cmsfiles/0000001/1387/1387.pdf,
+川崎市,NEC,子ども・子育て,425000000,概数が一致,425276500,https://www.city.kawasaki.jp/koho/cmsfiles/0000005/5689/5689.pdf,
+川崎市,富士通Japan,健康管理,283000000,概数が一致,283471243,https://www.city.kawasaki.jp/170/cmsfiles/contents/0000166/166554/kouhou1891-1.pdf,件名は「保健所総合システム標準化」
+川崎市,富士通Japan,健康管理,222000000,概数が一致,222343000,https://www.city.kawasaki.jp/koho/cmsfiles/0000000/892/892.pdf,
+川崎市,富士通Japan,国民年金,159000000,概数が一致,159471493,https://www.city.kawasaki.jp/koho/cmsfiles/0000006/6476/6476.pdf,
+川崎市,NTTデータ東北,システム連携基盤,149000000,概数が一致,149255920,https://www.city.kawasaki.jp/170/cmsfiles/contents/0000166/166093/kouhou1890.pdf,
+さいたま市,日立製作所,国民健康保険,2475000000,概数が一致,2475000000,https://www.city.saitama.lg.jp/005/001/017/002/p095023_d/fil/keiyakukouhou21.pdf,
+さいたま市,日立製作所,後期高齢者,1237500000,一致,1237500000,https://www.city.saitama.lg.jp/005/001/017/002/p095023_d/fil/keiyakukouhou23.pdf,
+さいたま市,富士通Japan,障害者福祉,1210000000,概数が一致,1210000000,https://www.city.saitama.lg.jp/005/001/017/007/005/p133403_d/fil/ichiran0804kara0806.pdf,
+さいたま市,富士通Japan,介護保険,831000000,概数が一致,830500000,https://www.city.saitama.lg.jp/005/001/017/007/005/p133403_d/fil/ichiran0804kara0806.pdf,
+さいたま市,富士通Japan,住民記録・印鑑・国民年金,586000000,概数が一致,586300000,https://www.city.saitama.lg.jp/005/001/017/002/p095023_d/fil/keiyakukouhou11.pdf,
+さいたま市,富士通Japan,健康管理,548000000,概数が一致,548460000,https://www.city.saitama.lg.jp/005/001/017/002/p118597_d/fil/keiyakukouhou2.pdf,
+さいたま市,北日本コンピューターサービス,生活保護,229000000,概数が一致,228970280,https://www.city.saitama.lg.jp/005/001/017/002/p112219_d/fil/keiyakukouhou18.pdf,
+さいたま市,ムサシ,選挙,138000000,概数が一致,138434340,https://www.city.saitama.lg.jp/005/001/017/002/p095023_d/fil/keiyakukouhou17.pdf,
+さいたま市,BSNアイネット,就学援助・学齢簿,80000000,概数が一致,79750000,https://www.city.saitama.lg.jp/005/001/017/002/p095023_d/fil/keiyakukouhou11.pdf,
+さいたま市,富士通Japan,連携基盤・番号連携などの改修（6 件）,145170000,合計が一致,145167300,https://www.city.saitama.lg.jp/005/001/017/007/005/p123477_d/fil/toshisenryaku.pdf,6 件を足した
+さいたま市,アビームコンサルティング,移行支援,103510000,概数が一致,103510000,https://www.city.saitama.lg.jp/005/001/017/007/005/p123477_d/fil/ichiran0704kara0706.pdf,
+さいたま市,ITbook,移行支援,43780000,概数が一致,43780000,https://www.city.saitama.lg.jp/005/001/017/002/p126939_d/fil/keiyakukouhou12.pdf,
+高松市,富士通Japan,税,61820000,消えた資料の写しで一致,61820000,https://www.city.takamatsu.kagawa.jp/jigyosha/nyusatsu/keiyaku_kanri/sonota/20230224151737755.files/01R6shimo_3-1.pdf,
+高松市,富士通Japan,税,286000000,一致,286000000,https://www.city.takamatsu.kagawa.jp/jigyosha/nyusatsu/keiyaku_kanri/sonota/20230224151737755.files/3jou1kou.pdf,
+高松市,富士通Japan,税,335280000,一致,335280000,https://www.city.takamatsu.kagawa.jp/jigyosha/nyusatsu/keiyaku_kanri/sonota/20230224151737755.files/R8kami_3-1.pdf,
+高松市,NEC,国保・介護など（保険系）,246065600,消えた資料の写しで一致,246065600,https://www.city.takamatsu.kagawa.jp/jigyosha/nyusatsu/keiyaku_kanri/sonota/20230224151737755.files/01R6shimo_3-1.pdf,
+高松市,NEC,国保・介護など（保険系）,255292400,一致,255292400,https://www.city.takamatsu.kagawa.jp/jigyosha/nyusatsu/keiyaku_kanri/sonota/20230224151737755.files/R7shimo_3-1.pdf,
+高松市,アイネス,福祉・保健,165457820,消えた資料の写しで一致,165457820,https://www.city.takamatsu.kagawa.jp/jigyosha/nyusatsu/keiyaku_kanri/sonota/20230224151737755.files/01R6kami3-1.pdf,
+高松市,アイネス,福祉・保健,46007610,一致,46007610,https://www.city.takamatsu.kagawa.jp/jigyosha/nyusatsu/keiyaku_kanri/sonota/20230224151737755.files/3jou1kou.pdf,
+高松市,アイネス,福祉・保健,56160170,一致,56160170,https://www.city.takamatsu.kagawa.jp/jigyosha/nyusatsu/keiyaku_kanri/sonota/20230224151737755.files/R8kami_3-1.pdf,
+高松市,アイネス,福祉・保健の構築費用と運用費用,37798922,消えた資料の写しで一致,37798922,https://www.city.takamatsu.kagawa.jp/jigyosha/nyusatsu/keiyaku_kanri/sonota/20230224151737755.files/01R6kami3-1.pdf,
+高松市,アイネス,福祉・保健の構築費用,19866000,一致,19866000,https://www.city.takamatsu.kagawa.jp/jigyosha/nyusatsu/keiyaku_kanri/sonota/20230224151737755.files/3jou1kou.pdf,
+高松市,アイネス,学校の事務（学事系）,48776530,一致,48776530,https://www.city.takamatsu.kagawa.jp/jigyosha/nyusatsu/keiyaku_kanri/sonota/20230224151737755.files/R7shimo_3-1.pdf,
+高松市,NEC,認証・データ置き場,47278000,一致,47278000,https://www.city.takamatsu.kagawa.jp/jigyosha/nyusatsu/keiyaku_kanri/sonota/20230224151737755.files/3jou1kou.pdf,
+高松市,富士フイルムシステムサービス,戸籍,2640000,消えた資料の写しで一致,2640000,https://www.city.takamatsu.kagawa.jp/jigyosha/nyusatsu/keiyaku_kanri/sonota/20230224151737755.files/01R6kami3-1.pdf,
+高松市,富士フイルムシステムサービス,戸籍,11374000,消えた資料の写しで一致,11374000,https://www.city.takamatsu.kagawa.jp/jigyosha/nyusatsu/keiyaku_kanri/sonota/20230224151737755.files/01R6shimo_3-1.pdf,
+高松市,富士フイルムシステムサービス,戸籍,3432000,一致,3432000,https://www.city.takamatsu.kagawa.jp/jigyosha/nyusatsu/keiyaku_kanri/sonota/20230224151737755.files/R8kami_3-1.pdf,
+高松市,富士通四国インフォテック,要介護認定の支援,14933754,一致,14933754,https://www.city.takamatsu.kagawa.jp/jigyosha/nyusatsu/keiyaku_kanri/sonota/20230224151737755.files/R7shimo_3-1.pdf,
+高松市,富士通Japan,要介護認定の支援,21910526,一致,21910526,https://www.city.takamatsu.kagawa.jp/jigyosha/nyusatsu/keiyaku_kanri/sonota/20230224151737755.files/R8kami_3-1.pdf,
+高松市,IJC,生活保護,7953000,消えた資料の写しで一致,7953000,https://www.city.takamatsu.kagawa.jp/jigyosha/nyusatsu/keiyaku_kanri/sonota/20230224151737755.files/01R6kami3-1.pdf,
+高松市,IJC,生活保護の連携,1408000,一致,1408000,https://www.city.takamatsu.kagawa.jp/jigyosha/nyusatsu/keiyaku_kanri/sonota/20230224151737755.files/R7shimo_3-1.xlsx,
+高松市,富士通Japan,証明書のコンビニ交付,27786000,一致,27786000,https://www.city.takamatsu.kagawa.jp/jigyosha/nyusatsu/keiyaku_kanri/sonota/20230224151737755.files/R8kami_3-1.pdf,
+高松市,富士通Japan,連携テストなど（3 件）,10470900,確かめられず,,,"3 件のうち 1 件（4,950,000 円）だけ見つかった"
+高松市,NEC,税の標準化に伴う共通基盤の改修,14019500,一致,14019500,https://www.city.takamatsu.kagawa.jp/jigyosha/nyusatsu/keiyaku_kanri/sonota/20230224151737755.files/R8kami_3-1.pdf,
+高松市,アイネス,税の標準化の連携テスト,1100000,一致,1100000,https://www.city.takamatsu.kagawa.jp/jigyosha/nyusatsu/keiyaku_kanri/sonota/20230224151737755.files/R8kami_3-1.pdf,
+高松市,日本ソフトウェアマネジメント,給食費システムの標準化対応,2970000,一致,2970000,https://www.city.takamatsu.kagawa.jp/jigyosha/nyusatsu/keiyaku_kanri/sonota/20230224151737755.files/R7shimo_3-1.xlsx,
+松山市,富士通Japan,税,1353231000,一致,1353231000,https://www.city.matsuyama.ehime.jp/shisei/kansa/houkatsugaibukansa.files/gaibuR6.pdf,
+松山市,富士通Japan,データ置き場,24384800,一致,24384800,https://www.city.matsuyama.ehime.jp/shisei/denshinyusatsu/gyoumuitaku/1syatokumei/syskanzuikei.files/object.pdf,
+寄居町（埼玉県）,TKC,標準準拠システムへの移行,69344000,一致,69344000,https://www.town.yorii.saitama.jp/uploaded/attachment/27383.pdf,
+寄居町（埼玉県）,TKC,帳票印刷・サーバ環境・機器保守（3 件）,12232550,合計が一致,12232550,https://www.town.yorii.saitama.jp/uploaded/attachment/27383.pdf,3 件を足すと合う。どの 3 件かは金額から当てた（推測）
+寄居町（埼玉県）,TKC,標準準拠システムの利用,16975310,一致,16975310,https://www.town.yorii.saitama.jp/uploaded/attachment/27383.pdf,
+寄居町（埼玉県）,両毛システムズ,戸籍,5500000,一致,5500000,https://www.town.yorii.saitama.jp/uploaded/attachment/27383.pdf,
+寄居町（埼玉県）,両毛システムズ,戸籍のガバメントクラウドの運用管理補助,2860000,一致,2860000,https://www.town.yorii.saitama.jp/uploaded/attachment/27383.pdf,
+寄居町（埼玉県）,内田洋行,健康管理,12837000,一致,12837000,https://www.town.yorii.saitama.jp/uploaded/attachment/27383.pdf,
+笠間市（茨城県）,TKC,基幹系システムの使用,24973256,一致,24973256,https://www.city.kasama.lg.jp/data/doc/1777596032_doc_20_0.pdf,
+笠間市（茨城県）,TKC,基幹系システムの使用,544319842,一致,544319842,https://www.city.kasama.lg.jp/data/doc/1777596032_doc_20_0.pdf,
+千葉市,NTTデータ東海,国民健康保険,2194500000,一致,2194500000,https://www.city.chiba.jp/somu/joho/system/documents/nyuusatsutyousyo_kokuho.pdf,
+千葉市,日立製作所,介護保険,642400000,一致,642400000,https://www.city.chiba.jp/somu/joho/system/r7_kaigo_hyoujyunka_koukoku.html,
+千葉市,富士通Japan,住民記録・印鑑登録,480700000,一致,480700000,https://www.city.chiba.jp/somu/joho/system/r6_hyojyunka_juki.html,
+千葉市,富士通Japan,業務共通システムの介護保険の標準化対応,77579480,一致,77579480,https://www.city.chiba.jp/somu/joho/system/r8_hyoujyunka_gyomukyotsu_kaigo.html,
+千葉市,アイネス,福祉のクラウド移行と連携の改修,194756100,一致,194756100,https://www.city.chiba.jp/somu/joho/system/r7_fukushikatoki_koukoku.html,
+千葉市,アイネス,子ども・子育て支援のクラウド移行と連携の改修,53761400,一致,53761400,https://www.city.chiba.jp/somu/joho/system/r7_kodomokatoki_koukoku.html,
+千葉市,ちばぎんコンピュータサービス,データ変換・バッチシステムの構築と運用保守,255552000,一致,255552000,https://www.city.chiba.jp/somu/joho/system/r6_hyoujunka_batch.html,
+千葉市,EYストラテジー・アンド・コンサルティング,標準化プロジェクトの管理の支援,255200000,一致,255200000,https://www.city.chiba.jp/somu/joho/system/r8_pmo.html,
+千葉市,SCSKシステムマネジメント,住民情報系システムの統合運用,899800000,一致,899800000,https://www.city.chiba.jp/somu/joho/system/r7_hyoujunka_togounyou.html,
+京都市,NEC,保険年金の業務システムのデータ分析・調査,10779615,一致,10779615,https://www2.city.kyoto.lg.jp/rizai/chodo/info/pdf/05b/22.pdf,
+京都市,NEC,住民記録と大型汎用機の連携テスト 1 期,15623300,一致,15623300,https://www2.city.kyoto.lg.jp/rizai/chodo/info/pdf/06a/13.pdf,
+京都市,NEC,住民記録と大型汎用機の連携テスト 2 期,5694700,一致,5694700,https://www2.city.kyoto.lg.jp/html/rizai/chodo/info/pdf/06b/10.pdf,
+京都市,NEC,住民記録・印鑑登録の移行後の業務支援,6932200,一致,6932200,https://www2.city.kyoto.lg.jp/html/rizai/chodo/info/pdf/06b/13.pdf,
+京都市,NEC,団体内統合宛名の調査・設計,19360000,一致,19360000,https://www2.city.kyoto.lg.jp/rizai/chodo/info/pdf/07a/10.pdf,
+京都市,NEC,戸籍の移行に伴う端末の設定変更,71468485,一致,71468485,https://www2.city.kyoto.lg.jp/rizai/chodo/info/pdf/07a/13.pdf,
+京都市,NEC,コンビニ交付の戸籍の標準化対応,7117220,一致,7117220,https://www2.city.kyoto.lg.jp/rizai/chodo/info/pdf/07a/13.pdf,
+京都市,NEC,税の現行システムのデータ抽出など,28574810,一致,28574810,https://www2.city.kyoto.lg.jp/rizai/chodo/info/pdf/07b/12.pdf,
+京都市,NEC,国保などの現行システムのデータ抽出,42250670,一致,42250670,https://www2.city.kyoto.lg.jp/rizai/chodo/info/pdf/07b/22.pdf,
+京都市,NEC,住民記録の標準化パッケージの使用許諾,210293160,一致,210293160,https://www2.city.kyoto.lg.jp/html/rizai/chodo/info/pdf/06b/13.pdf,
+京都市,NEC,戸籍の標準化パッケージの使用許諾,245043744,一致,245043744,https://www2.city.kyoto.lg.jp/html/rizai/chodo/info/pdf/06b/13.pdf,
+京都市,NEC,ガバメントクラウドの運用管理補助,28127000,一致,28127000,https://www2.city.kyoto.lg.jp/rizai/chodo/info/pdf/07a/10.pdf,
+京都市,監査法人トーマツ,住民基本台帳などの移行の支援,35200000,一致,35200000,https://www2.city.kyoto.lg.jp/rizai/chodo/info/pdf/06a/13.pdf,
+京都市,監査法人トーマツ,税務の標準化の支援,132000000,一致,132000000,https://www2.city.kyoto.lg.jp/rizai/chodo/info/pdf/06b/12.pdf,
+京都市,監査法人トーマツ,国保などの標準化の支援,35200000,一致,35200000,https://www2.city.kyoto.lg.jp/rizai/chodo/info/pdf/07a/22.pdf,
+京都市,監査法人トーマツ,標準化対応の支援,35750000,一致,35750000,https://www2.city.kyoto.lg.jp/rizai/chodo/info/pdf/07a/10.pdf,
+京都市,監査法人トーマツ,介護保険の標準化の支援,35860000,一致,35860000,https://www2.city.kyoto.lg.jp/rizai/chodo/info/pdf/07b/22.pdf,
+世田谷区,富士通Japan,標準準拠システムのデータ移行,120617640,一致,120617640,https://www.city.setagaya.lg.jp/documents/8002/z20260430_1130.pdf,
+世田谷区,富士通Japan,データ移行の影響調査,7365600,一致,7365600,https://www.city.setagaya.lg.jp/documents/8002/z20260228.pdf,
+世田谷区,富士通Japan,番号連携サーバの標準化対応,22556820,一致,22556820,https://www.city.setagaya.lg.jp/documents/8002/z20260831_1130.pdf,
+世田谷区,富士通Japan,国民年金の修正,10722140,一致,10722140,https://www.city.setagaya.lg.jp/documents/8002/z20260831_1130.pdf,
+世田谷区,富士通Japan,住民記録・印鑑登録の連携の改修,8305440,一致,8305440,https://www.city.setagaya.lg.jp/documents/8002/z20260831_1130.pdf,
+世田谷区,富士通Japan,税務の eLTAX 更改に伴う修正,9918480,一致,9918480,https://www.city.setagaya.lg.jp/documents/8002/z20260831_1130.pdf,
+世田谷区,富士通Japan,税務の運用保守（2025 年 1〜3 月）,67993530,一致,67993530,https://www.city.setagaya.lg.jp/documents/8002/z20250131.pdf,
+世田谷区,富士通Japan,住民記録・印鑑登録の運用保守（2025 年 1〜3 月）,24574440,一致,24574440,https://www.city.setagaya.lg.jp/documents/8002/z20250131.pdf,
+世田谷区,富士通Japan,税務の運用保守（2026 年度）,288821280,一致,288821280,https://www.city.setagaya.lg.jp/documents/8002/z20260430_1130.pdf,
+世田谷区,富士通Japan,住民記録・印鑑登録の運用保守（2026 年度）,98297760,一致,98297760,https://www.city.setagaya.lg.jp/documents/8002/z20260430_1130.pdf,
+世田谷区,富士通Japan,介護保険の運用保守（2026 年度）,153529200,一致,153529200,https://www.city.setagaya.lg.jp/documents/8002/z20260430_1130.pdf,
+世田谷区,富士通Japan,国民年金の運用保守（2026 年度）,80768160,一致,80768160,https://www.city.setagaya.lg.jp/documents/8002/z20260430_1130.pdf,
+世田谷区,富士通Japan,就学の運用保守（2026 年度）,27783360,一致,27783360,https://www.city.setagaya.lg.jp/documents/8002/z20260430_1130.pdf,
+世田谷区,富士通Japan,ミドルウェアのサポート（2026 年度）,5392464,一致,5392464,https://www.city.setagaya.lg.jp/documents/8002/z20260430_1130.pdf,
+世田谷区,ムサシ,選挙人名簿の運用保守（2026 年度）,5544000,一致,5544000,https://www.city.setagaya.lg.jp/documents/8002/z20260430_1130.pdf,
+世田谷区,EYストラテジー・アンド・コンサルティング,標準準拠システムの導入支援,104500000,一致,104500000,https://www.city.setagaya.lg.jp/documents/8002/z20260430_1130.pdf,
+世田谷区,アイネス,税の標準化に伴う障害者のシステムの連携テスト,825000,一致,825000,https://www.city.setagaya.lg.jp/documents/8002/z20250131.pdf,
+静岡市,アイネス,福祉トータルシステムの移行とクラウドの運用管理補助,118580000,一致,118580000,https://www.city.shizuoka.lg.jp/documents/3592/080410kekkakoukoku.pdf,
+唐津市（佐賀県）,RKKCS,標準準拠システムへの移行,75402756,一致,75402756,https://www.city.karatsu.lg.jp/site/nyusatsu/46838.html,
+堺市,富士通Japan,税総合電算システムの連携の改修,65536317,一致,65536317,https://www.city.sakai.lg.jp/sangyo/nyusatsu/chotatsu/nyusatukekka/itakugyomu/ict/reiwa6.files/zuiikeiyaku01.pdf,
+大阪市,PwCコンサルティング,標準化推進のプロジェクト管理の支援,148500000,一致,148500000,https://www.city.osaka.lg.jp/ictsenryakushitsu/cmsfiles/contents/0000372/372445/zitaku202504.pdf,
+大阪市,野村総合研究所,標準化移行の検討の支援,132795965,消えた資料の写しで一致,132795965,https://www.city.osaka.lg.jp/koho/cmsfiles/0000014/14177/14177.pdf,
+大阪市,アビームコンサルティング,共通機能・環境整備の検討の支援,43666700,一致,43666700,https://www.city.osaka.lg.jp/ictsenryakushitsu/cmsfiles/contents/0000372/372445/zitaku202504.pdf,
+大阪市,NTTデータ関西,ガバメントクラウドの運用管理補助,46578840,一致,46578840,https://www.city.osaka.lg.jp/ictsenryakushitsu/cmsfiles/contents/0000372/372445/20260529_zuikeikekka_gyoumuitaku.pdf,
+須坂市,電算,標準化の移行の委託,135199000,確かめられず,,,契約額ではなく決算の額。集めた資料に同じ額が見当たらない
+松山市,日立システムズ,国民健康保険（国の標準システムのクラウド）,302259100,消えた資料の写しで一致,302259100,https://www.city.matsuyama.ehime.jp/shisei/denshinyusatsu/gyoumuitaku/info/r3itaku/kokuhosystem.html,契約額ではなく参考の見積もり
+岡山市,富士通Japan,市税の構築と運用保守,5698000000,一致,5698000000,https://www.city.okayama.jp/jigyosha/cmsfiles/contents/0000077/77774/kouhou16.pdf,
+岡山市,日立製作所,共通基盤の改修（2026 年度の切り替え）,84416640,一致,84416640,https://www.city.okayama.jp/jigyosha/cmsfiles/contents/0000077/77774/kouhou16.pdf,
+岡山市,ムサシ,選挙の再構築と運用保守,61083000,一致,61083000,https://www.city.okayama.jp/jigyosha/cmsfiles/contents/0000067/67080/keiyakukouhouR7-27.pdf,
+熊本市,富士通Japan,税務系,2893000000,一致,2893000000,https://www.city.kumamoto.jp/kiji00368471/3_68471_504675_up_r1dqxqev.pdf,
+熊本市,富士通Japan,保健福祉系,2856700000,一致,2856700000,https://www.city.kumamoto.jp/kiji00361679/3_61679_448405_up_ddmk0rwi.pdf,
+熊本市,ITbook,全体支援 PMO・標準化推進（2026 年度）,330660000,一致,330660000,https://www.city.kumamoto.jp/kiji00368471/3_68471_504675_up_r1dqxqev.pdf,
+熊本市,ITbook,全体支援 PMO・標準化推進（2025 年度）,288200000,一致,288200000,https://www.city.kumamoto.jp/kiji00361679/3_61679_455206_up_sehv3pvr.pdf,
+熊本市,ITbook,全体支援 PMO・標準化推進（2024 年度）,209550000,一致,209550000,https://www.city.kumamoto.jp/kiji00357928/3_57928_468084_up_m7v38l6a.pdf,
+熊本市,富士通Japan,保健福祉系の Fit&Gap 分析,93044160,一致,93044160,https://www.city.kumamoto.jp/kiji00357928/3_57928_468084_up_m7v38l6a.pdf,
+熊本市,富士通Japan,税務系の Fit&Gap 分析,27007200,一致,27007200,https://www.city.kumamoto.jp/kiji00357928/3_57928_468084_up_m7v38l6a.pdf,
+熊本市,富士通Japan,戸籍の Fit&Gap 分析,16988400,一致,16988400,https://www.city.kumamoto.jp/kiji00357928/3_57928_468084_up_m7v38l6a.pdf,
+熊本市,デジタル庁,ガバメントクラウドの利用（2026 年度の予定額）,1123033032,一致,1123033032,https://www.city.kumamoto.jp/kiji00368471/3_68471_504675_up_r1dqxqev.pdf,
+仙台市,日立製作所,国保・医療助成の設計・構築・移行,1813274999,一致,1813274999,https://www.city.sendai.jp/buppin/jigyosha/keyaku/koho/h284/documents/koho_gogai_no15_250604.pdf,
+仙台市,富士通Japan,障害者基本システム,1448700000,一致,1448700000,https://www.city.sendai.jp/buppin/jigyosha/keyaku/koho/h284/documents/koho_gogai_no8_260522.pdf,
+仙台市,富士通Japan,生活保護,525250000,一致,525250000,https://www.city.sendai.jp/buppin/jigyosha/keyaku/koho/h284/documents/koho_gogai_no8_260522.pdf,
+仙台市,富士通Japan,介護保険の再構築,503800000,一致,503800000,https://www.city.sendai.jp/buppin/jigyosha/keyaku/koho/h284/documents/koho_gogai_no8_260522.pdf,
+仙台市,日本コンピューター,健康管理,160380000,一致,160380000,https://www.city.sendai.jp/buppin/jigyosha/keyaku/koho/h284/documents/koho_gogai_no28_260826.pdf,
+仙台市,富士フイルムシステムサービス,戸籍（2025 年度）,144782000,一致,144782000,https://www.city.sendai.jp/buppin/jigyosha/keyaku/koho/h284/documents/koho_gogai_no15_250604.pdf,
+仙台市,NEC,投票受付システム,123649900,一致,123649900,https://www.city.sendai.jp/buppin/jigyosha/keyaku/koho/h284/documents/koho_gogai_no35_261002.pdf,
+仙台市,日立製作所,統合宛名管理などの改修・環境構築（2025 年度）,482020000,一致,482020000,https://www.city.sendai.jp/buppin/jigyosha/keyaku/koho/h284/documents/koho_gogai_no15_250604.pdf,
+仙台市,日立製作所,統合宛名管理などの標準化対応（2026 年度）,308000000,一致,308000000,https://www.city.sendai.jp/buppin/jigyosha/keyaku/koho/h284/documents/koho_gogai_no8_260522.pdf,
+仙台市,日立製作所,業務間連携の改修（2025 年度）,194040000,一致,194040000,https://www.city.sendai.jp/buppin/jigyosha/keyaku/koho/h284/documents/koho_gogai_no15_250604.pdf,
+仙台市,日立製作所,業務間連携の標準化対応（2026 年度）,189200000,一致,189200000,https://www.city.sendai.jp/buppin/jigyosha/keyaku/koho/h284/documents/koho_gogai_no8_260522.pdf,
+仙台市,日立製作所,共通基盤運用管理の標準化対応（2026 年度）,104720000,一致,104720000,https://www.city.sendai.jp/buppin/jigyosha/keyaku/koho/h284/documents/koho_gogai_no8_260522.pdf,
+仙台市,日立製作所,共通基盤運用管理の改修（2025 年度）,41580000,一致,41580000,https://www.city.sendai.jp/buppin/jigyosha/keyaku/koho/h284/documents/koho_gogai_no15_250604.pdf,
+仙台市,日立製作所,住民記録などのデータ移行用の出力機能（2025 年度）,85569000,一致,85569000,https://www.city.sendai.jp/buppin/jigyosha/keyaku/koho/h284/documents/koho_gogai_no15_250604.pdf,
+仙台市,日立製作所,住民記録などのデータ移行用の出力機能（2026 年度）,95075200,一致,95075200,https://www.city.sendai.jp/buppin/jigyosha/keyaku/koho/h284/documents/koho_gogai_no8_260522.pdf,
+仙台市,日立製作所,就学の窓口対応の機能追加,60984000,一致,60984000,https://www.city.sendai.jp/buppin/jigyosha/keyaku/koho/h284/documents/koho_gogai_no35_261002.pdf,
+仙台市,日立製作所,住民記録・印鑑の窓口 DX に係る環境追加,58556850,一致,58556850,https://www.city.sendai.jp/buppin/jigyosha/keyaku/koho/h284/documents/koho_gogai_no51_261110.pdf,
+仙台市,日立製作所,国保の要件定義,42735000,一致,42735000,https://www.city.sendai.jp/buppin/jigyosha/keyaku/koho/h284/documents/koho_gogai_no29_240717.pdf,
+仙台市,日立製作所,収滞納の要件定義,40150000,一致,40150000,https://www.city.sendai.jp/buppin/jigyosha/keyaku/koho/h284/documents/koho_gogai_no29_240717.pdf,
+仙台市,監査法人トーマツ,標準化プロジェクトの管理の支援,163350000,一致,163350000,https://www.city.sendai.jp/buppin/jigyosha/keyaku/koho/h284/documents/koho_gogai_no15_250604.pdf,
+広島市,日立製作所,介護保険の構築と運用保守,1856800000,一致,1856800000,https://www.city.hiroshima.lg.jp/_res/projects/default_project/_page_/001/037/492/tyoutatsu761.pdf,
+広島市,両備システムズ,健康管理などの構築と運用保守,611050000,一致,611050000,https://www.city.hiroshima.lg.jp/_res/projects/default_project/_page_/001/052/269/rakusatsu_kenkoufukushi-sys.pdf,
+広島市,ITbook,福祉情報システムの更新の工程管理支援,101750000,一致,101750000,https://www.city.hiroshima.lg.jp/_res/projects/default_project/_page_/001/052/269/rakusatsu_kenkoufukushi-sys.pdf,
+相模原市,RKKCS,税務の移行,275882200,一致,275882200,https://www.city.sagamihara.kanagawa.jp/_res/projects/default_project/_page_/001/003/498/2026/20260604_zuikei.pdf,
+相模原市,NEC,保険年金の構築,187792000,一致,187792000,https://www.city.sagamihara.kanagawa.jp/_res/projects/default_project/_page_/001/003/498/2026/20260604_zuikei.pdf,
+相模原市,NEC,住民記録などの開発,181170000,一致,181170000,https://www.city.sagamihara.kanagawa.jp/_res/projects/default_project/_page_/001/003/498/2026/20260604_zuikei.pdf,
+相模原市,NEC,共通機能の構築,72425375,一致,72425375,https://www.city.sagamihara.kanagawa.jp/_res/projects/default_project/_page_/001/003/498/2026/20260604_zuikei.pdf,
+相模原市,NEC,総合収滞納の開発,39396500,一致,39396500,https://www.city.sagamihara.kanagawa.jp/_res/projects/default_project/_page_/001/003/498/2026/20260604_zuikei.pdf,
+相模原市,アイネス,福祉の移行とクラウドの運用管理補助（2024 年度分）,82219500,一致,82219500,https://www.city.sagamihara.kanagawa.jp/_res/projects/default_project/_page_/001/003/498/2025/20250701.pdf,
+相模原市,北日本コンピューターサービス,生活保護の移行,38896000,一致,38896000,https://www.city.sagamihara.kanagawa.jp/_res/projects/default_project/_page_/001/003/498/2026/20260604_zuikei.pdf,
+相模原市,BSNアイネット,就学援助・特別支援の標準化対応,32699920,一致,32699920,https://www.city.sagamihara.kanagawa.jp/_res/projects/default_project/_page_/001/003/498/2026/20260604_zuikei.pdf,
+相模原市,BSNアイネット,学齢簿の標準化対応,21318000,一致,21318000,https://www.city.sagamihara.kanagawa.jp/_res/projects/default_project/_page_/001/003/498/2026/20260604_zuikei.pdf,
+相模原市,BSNアイネット,学齢簿の継続利用と奨学金の対応（2 件）,37378000,合計が一致,37378000,https://www.city.sagamihara.kanagawa.jp/_res/projects/default_project/_page_/001/003/498/2026/20260604_zuikei.pdf,2 件を足した
+相模原市,日本システムブレーンズ,保育の移行に向けた業務,20974800,一致,20974800,https://www.city.sagamihara.kanagawa.jp/_res/projects/default_project/_page_/001/003/498/2026/20260604_zuikei.pdf,
+相模原市,富士フイルムシステムサービス,戸籍・附票の移行,2376000,一致,2376000,https://www.city.sagamihara.kanagawa.jp/_res/projects/default_project/_page_/001/003/498/2025/20250701.pdf,
+相模原市,HBA,指定難病の医療費管理などの標準化対応,22273900,一致,22273900,https://www.city.sagamihara.kanagawa.jp/_res/projects/default_project/_page_/001/003/498/2026/20260604_zuikei.pdf,
+相模原市,インフォマティクス,税務地図情報システムの改修,9350000,一致,9350000,https://www.city.sagamihara.kanagawa.jp/_res/projects/default_project/_page_/001/003/498/2026/20260604_zuikei.pdf,
+相模原市,ワイイーシーソリューションズ,家屋評価支援システムの改修,7524000,一致,7524000,https://www.city.sagamihara.kanagawa.jp/_res/projects/default_project/_page_/001/003/498/2025/20250701.pdf,
+相模原市,NEC,住民記録などの Fit&Gap,23760000,一致,23760000,https://www.city.sagamihara.kanagawa.jp/_res/projects/default_project/_page_/001/003/498/2025/20250701.pdf,
+相模原市,NEC,新共通基盤の構築環境の整備,20152000,一致,20152000,https://www.city.sagamihara.kanagawa.jp/_res/projects/default_project/_page_/001/003/498/2025/20250701.pdf,
+相模原市,NEC,保険年金の Fit&Gap,12144000,一致,12144000,https://www.city.sagamihara.kanagawa.jp/_res/projects/default_project/_page_/001/003/498/2025/20250701.pdf,
+相模原市,NEC,総合収滞納の Fit&Gap,7040000,一致,7040000,https://www.city.sagamihara.kanagawa.jp/_res/projects/default_project/_page_/001/003/498/2025/20250701.pdf,
+相模原市,ネットワンシステムズ,ガバメントクラウドの接続運用サービス,18306200,一致,18306200,https://www.city.sagamihara.kanagawa.jp/_res/projects/default_project/_page_/001/003/498/2026/20260604_zuikei.pdf,
+浜松市,日立製作所,共通基盤の標準化対応テスト・本番切替,286000000,一致,286000000,https://www.city.hamamatsu.shizuoka.jp/documents/163649/r7p29.pdf,
+浜松市,北見コンピューター・ビジネス,窓口システムの改修（標準化対応）,5500000,一致,5500000,https://www.city.hamamatsu.shizuoka.jp/documents/18289/702_keiyakukekka4.pdf,
+浜松市,TOKAIコミュニケーションズ,クラウド基盤の運用と運用管理補助（2025 年度）,42496410,一致,42496410,https://www.city.hamamatsu.shizuoka.jp/documents/163649/r7p29.pdf,
+浜松市,TOKAIコミュニケーションズ,クラウド基盤の運用と運用管理補助（2026 年度）,42226690,一致,42226690,https://www.city.hamamatsu.shizuoka.jp/documents/171155/r8p30.pdf,
+宇都宮市,NEC,市税の移行,251504330,確かめられず,,,会議録の答弁だけが出どころ
+堺市,富士通Japan,税総合電算システムの標準化に係るデータ移行,359039924,一致,359039924,https://www.city.sakai.lg.jp/sangyo/nyusatsu/chotatsu/nyusatukekka/itakugyomu/ict/reiwa8.files/zuiikeiyaku_R808.pdf,
+北九州市,日立製作所,クラウド基盤のリソース追加（標準化の移行環境）,64873600,一致,64873600,https://www.city.kitakyushu.lg.jp/files/001148549.pdf,
+北九州市,日立製作所,ガバメントクラウド搭載方式の検討支援,20405000,消えた資料の写しで一致,20405000,https://ssl.city.kitakyushu.lg.jp/files/001146079.pdf,
+京都市,JECC,戸籍と住民記録の端末の構築とソフトの賃借,56063700,一致,56063700,https://www2.city.kyoto.lg.jp/rizai/chodo/info/pdf/07a/13.pdf,
+新潟市,NEC,税系の標準化移行,1280288264,一致,1280288264,https://www.city.niigata.lg.jp/business/keiyaku/keiyaku_top/kokoku/reiwa08-wto-koukoku.files/08wto-koukoku10.pdf,
+新潟市,富士通Japan,障がい福祉のパッケージ導入,866151550,一致,866151550,https://www.city.niigata.lg.jp/business/keiyaku/keiyaku_top/kokoku/kanendo/reiwa07-wto-koukoku.files/07wto_koukoku26.pdf,
+新潟市,富士通Japan,後期高齢者のパッケージ導入,469538190,一致,469538190,https://www.city.niigata.lg.jp/business/keiyaku/keiyaku_top/kokoku/reiwa08-wto-koukoku.files/08wto-koukoku75.pdf,
+新潟市,富士通Japan,介護保険のパッケージ導入,450050590,一致,450050590,https://www.city.niigata.lg.jp/business/keiyaku/keiyaku_top/kokoku/kanendo/reiwa07-wto-koukoku.files/07wto_koukoku25.pdf,
+新潟市,日本コンピューター,保健所情報システムの標準化対応（2026 年度）,140992500,一致,140992500,https://www.city.niigata.lg.jp/business/keiyaku/keiyaku_top/kokoku/reiwa08-wto-koukoku.files/08wto-koukoku46.pdf,
+新潟市,富士通Japan,電子収納システムの連携の改修（2025 年度）,51882600,一致,51882600,https://www.city.niigata.lg.jp/business/keiyaku/keiyaku_top/kokoku/kanendo/reiwa07-wto-koukoku.files/07wto-koukoku75.pdf,
+新潟市,富士通Japan,財務会計システムの標準化対応の改修,41256600,一致,41256600,https://www.city.niigata.lg.jp/business/keiyaku/keiyaku_top/kokoku/reiwa08-wto-koukoku.files/08wto-koukoku45.pdf,
+新潟市,ウイングアーク1st,庁内とガバメントクラウドのデータ連携の構築,9203600,一致,9203600,https://www.city.niigata.lg.jp/business/keiyaku/keiyaku_top/kokoku/kanendo/reiwa07-wto-koukoku.files/08wto-koukoku3.pdf,
+船橋市,両備システムズ,保健総合の更新（標準化対応）,71340500,一致,71340500,https://www.city.funabashi.lg.jp/jigyou/nyusatsu/004/nyusatsukekka2_d/fil/zuikeiriyuu_itaku73-7.xlsx,
+船橋市,アイネス,児童総合福祉の更新（標準化対応、2026 年度分）,23360700,一致,23360700,https://www.city.funabashi.lg.jp/jigyou/nyusatsu/004/nyusatsukekka2_d/fil/zuikeiriyuu_itaku83-7.xlsx,
+船橋市,ヤマト企画,子ども・子育て支援の更新（標準化対応）,13068000,一致,13068000,https://www.city.funabashi.lg.jp/jigyou/nyusatsu/004/nyusatsukekka2_d/fil/zuikeiriyuu_itaku73-7.xlsx,
+船橋市,富士通Japan,番号連携サーバの改修（標準化対応）,31240000,一致,31240000,https://www.city.funabashi.lg.jp/jigyou/nyusatsu/004/nyusatsukekka2_d/fil/zuikeiriyuu_itaku73-7.xlsx,
+船橋市,ミツイワ,生活保護の端末の設定（標準化対応）,4004000,一致,4004000,https://www.city.funabashi.lg.jp/jigyou/nyusatsu/004/nyusatsukekka2_d/fil/simiriyuu_itaku78-11.xlsx,
+船橋市,富士通Japan,介護保険の税連携の版数の対応,2439360,一致,2439360,https://www.city.funabashi.lg.jp/jigyou/nyusatsu/004/nyusatsukekka2_d/fil/zuikeiriyuu_itaku73-7.xlsx,
+船橋市,富士通Japan,保健総合の更新のデータ抽出（2025 年度）,1925000,一致,1925000,https://www.city.funabashi.lg.jp/jigyou/nyusatsu/004/nyusatsukekka2_d/fil/zuikeiriyuu_itaku73-7.xlsx,
+船橋市,富士通Japan,標準化連携システムの導入（庁内のデータ連携）,1452000,一致,1452000,https://www.city.funabashi.lg.jp/jigyou/nyusatsu/004/nyusatsukekka2_d/fil/zuikeiriyuu_itaku712-83.xlsx,
+船橋市,RKKCS,税務の端末の設定（標準化対応）,1078000,一致,1078000,https://www.city.funabashi.lg.jp/jigyou/nyusatsu/004/nyusatsukekka2_d/fil/zuikeiriyuu_itaku78-11.xlsx,
+船橋市,ミツイワ,介護保険の OCR の設定,882750,一致,882750,https://www.city.funabashi.lg.jp/jigyou/nyusatsu/004/nyusatsukekka2_d/fil/itaku712-83.xlsx,"公表は税抜き 802,500 円。10% を足すと合う"
+船橋市,ヤマト企画,子ども・子育て支援の端末の設定,605000,一致,605000,https://www.city.funabashi.lg.jp/jigyou/nyusatsu/004/nyusatsukekka2_d/fil/itaku78-11.xlsx,"公表は税抜き 550,000 円。10% を足すと合う"
+船橋市,両備システムズ,保健総合の端末の設定,577500,一致,577500,https://www.city.funabashi.lg.jp/jigyou/nyusatsu/004/nyusatsukekka2_d/fil/itaku73-7.xlsx,"公表は税抜き 525,000 円。10% を足すと合う"
+船橋市,富士通Japan,住民記録などのガバメントクラウド運用管理補助,221760000,一致,221760000,https://www.city.funabashi.lg.jp/jigyou/nyusatsu/004/nyusatsukekka2_d/fil/zuikeiriyuu_itaku712-83.xlsx,
+船橋市,ムサシ,選挙（標準化対応版）の使用と保守,6442920,一致,6442920,https://www.city.funabashi.lg.jp/jigyou/nyusatsu/004/nyusatsukekka2_d/fil/zuikeiriyuu_itaku73-7.xlsx,
+船橋市,ムサシ,選挙のガバメントクラウド運用管理補助,660000,一致,660000,https://www.city.funabashi.lg.jp/jigyou/nyusatsu/004/nyusatsukekka2_d/fil/itaku73-7.xlsx,"公表は税抜き 600,000 円。10% を足すと合う"
+船橋市,ムサシ,選挙（標準化対応版）の使用と保守,6442920,一致,6442920,https://www.city.funabashi.lg.jp/jigyou/nyusatsu/004/nyusatsukekka2_d/fil/zuikeiriyuu_itaku73-7.xlsx,
+船橋市,ムサシ,選挙のガバメントクラウド運用管理補助,660000,一致,660000,https://www.city.funabashi.lg.jp/jigyou/nyusatsu/004/nyusatsukekka2_d/fil/itaku83-7.xlsx,"公表は税抜き 600,000 円。10% を足すと合う"
+船橋市,日本電子計算,ガバメントクラウド運用管理補助（接続の支援）,4224000,一致,4224000,https://www.city.funabashi.lg.jp/jigyou/nyusatsu/004/nyusatsukekka2_d/fil/itaku73-7.xlsx,"公表は税抜き 3,840,000 円。10% を足すと合う"
+船橋市,NEC,後期高齢者医療のガバメントクラウド運用管理補助,4114000,一致,4114000,https://www.city.funabashi.lg.jp/jigyou/nyusatsu/004/nyusatsukekka2_d/fil/zuikeiriyuu_itaku73-7.xlsx,
+船橋市,両備システムズ,保健総合のガバメントクラウド運用管理補助（2026 年度）,1980000,一致,1980000,https://www.city.funabashi.lg.jp/jigyou/nyusatsu/004/nyusatsukekka2_d/fil/itaku83-7.xlsx,
+船橋市,ヤマト企画,子ども・子育て支援のガバメントクラウド運用管理補助,858000,一致,858000,https://www.city.funabashi.lg.jp/jigyou/nyusatsu/004/nyusatsukekka2_d/fil/itaku83-7.xlsx,"公表は税抜き 780,000 円。10% を足すと合う"
+北九州市,日立製作所,介護保険事務処理の標準化対応（第 1 期）,719273720,人が開く,,https://kitakyushu-city01.viewer.kintoneapp.com/public/01-826-1-contract,サイトが自動の読み取りを断っている
+北九州市,日立製作所,介護認定審査会支援の標準化対応,109860300,人が開く,,https://kitakyushu-city01.viewer.kintoneapp.com/public/01-826-1-contract,サイトが自動の読み取りを断っている
+北九州市,日立製作所,介護認定事務処理の標準化対応,99660000,人が開く,,https://kitakyushu-city01.viewer.kintoneapp.com/public/01-826-1-contract,サイトが自動の読み取りを断っている
+北九州市,富士フイルムシステムサービス,戸籍・戸籍附票の移行,89166000,人が開く,,https://kitakyushu-city01.viewer.kintoneapp.com/public/01-826-1-contract,サイトが自動の読み取りを断っている
+北九州市,インフォメックス,生活保護の標準化対応,29150000,人が開く,,https://kitakyushu-city01.viewer.kintoneapp.com/public/01-826-1-contract,サイトが自動の読み取りを断っている
+北九州市,日立製作所,共通基盤のサーバ増設,38720000,人が開く,,https://kitakyushu-city01.viewer.kintoneapp.com/public/01-826-1-contract,サイトが自動の読み取りを断っている
+北九州市,日立製作所,介護保険事務処理の連携の改修,14069000,人が開く,,https://kitakyushu-city01.viewer.kintoneapp.com/public/01-826-1-contract,サイトが自動の読み取りを断っている
+北九州市,日立製作所,介護保険料の業務補助の影響調査,5429050,人が開く,,https://kitakyushu-city01.viewer.kintoneapp.com/public/01-826-1-contract,サイトが自動の読み取りを断っている
+北九州市,RKKCS,データの整理（2025 年度）,58845600,人が開く,,https://kitakyushu-city01.viewer.kintoneapp.com/public/01-826-1-contract,サイトが自動の読み取りを断っている
+北九州市,RKKCS,総合行政システムの移行計画の策定,32696400,人が開く,,https://kitakyushu-city01.viewer.kintoneapp.com/public/01-826-1-contract,サイトが自動の読み取りを断っている
+北九州市,RKKCS,連携の改修（2025 年度）,22704000,人が開く,,https://kitakyushu-city01.viewer.kintoneapp.com/public/01-826-1-contract,サイトが自動の読み取りを断っている
+北九州市,RKKCS,総合収納の移行準備,15813600,人が開く,,https://kitakyushu-city01.viewer.kintoneapp.com/public/01-826-1-contract,サイトが自動の読み取りを断っている
+北九州市,RKKCS,住民記録の改修（2025 年度）,13141700,人が開く,,https://kitakyushu-city01.viewer.kintoneapp.com/public/01-826-1-contract,サイトが自動の読み取りを断っている
+北九州市,RKKCS,総合収納の過渡期の連携（国保）,11748000,人が開く,,https://kitakyushu-city01.viewer.kintoneapp.com/public/01-826-1-contract,サイトが自動の読み取りを断っている
+北九州市,RKKCS,住民記録などのデータの整理,8190600,人が開く,,https://kitakyushu-city01.viewer.kintoneapp.com/public/01-826-1-contract,サイトが自動の読み取りを断っている
+北九州市,RKKCS,宛名管理の過渡期の連携,6448200,人が開く,,https://kitakyushu-city01.viewer.kintoneapp.com/public/01-826-1-contract,サイトが自動の読み取りを断っている
+北九州市,RKKCS,就学の移行準備,2032800,人が開く,,https://kitakyushu-city01.viewer.kintoneapp.com/public/01-826-1-contract,サイトが自動の読み取りを断っている
+北九州市,PwCコンサルティング,住民記録などの標準化の支援（2025 年度）,39600000,人が開く,,https://kitakyushu-city01.viewer.kintoneapp.com/public/01-826-1-contract,サイトが自動の読み取りを断っている
+北九州市,PwCコンサルティング,標準化の PMO（2025 年度）,35200000,人が開く,,https://kitakyushu-city01.viewer.kintoneapp.com/public/01-826-1-contract,サイトが自動の読み取りを断っている
+北九州市,PwCコンサルティング,住民記録などの標準化の支援（2026 年度）,29150000,人が開く,,https://kitakyushu-city01.viewer.kintoneapp.com/public/01-826-1-contract,サイトが自動の読み取りを断っている
+北九州市,富士通Japan,団体内統合宛名の標準化対応（2025 年度）,33039160,人が開く,,https://kitakyushu-city01.viewer.kintoneapp.com/public/01-826-1-contract,サイトが自動の読み取りを断っている
+北九州市,富士通Japan,団体内統合宛名の標準化対応（2026 年度）,14770448,人が開く,,https://kitakyushu-city01.viewer.kintoneapp.com/public/01-826-1-contract,サイトが自動の読み取りを断っている
+北九州市,アクセンチュア,税務などの標準化の支援,20900000,人が開く,,https://kitakyushu-city01.viewer.kintoneapp.com/public/01-826-1-contract,サイトが自動の読み取りを断っている
+北九州市,NTTデータ,共通基盤の過渡期の連携の環境,9680000,人が開く,,https://kitakyushu-city01.viewer.kintoneapp.com/public/01-826-1-contract,サイトが自動の読み取りを断っている
+北九州市,NTTデータ,データ連携基盤の改修,4433000,人が開く,,https://kitakyushu-city01.viewer.kintoneapp.com/public/01-826-1-contract,サイトが自動の読み取りを断っている
+北九州市,SDCソリューションズ,特別児童扶養手当の標準化（通信の対応）,6370100,人が開く,,https://kitakyushu-city01.viewer.kintoneapp.com/public/01-826-1-contract,サイトが自動の読み取りを断っている
+北九州市,ムサシ,選挙人名簿管理の標準化対応の支援,4686000,人が開く,,https://kitakyushu-city01.viewer.kintoneapp.com/public/01-826-1-contract,サイトが自動の読み取りを断っている
+北九州市,ジェイエスキューブ,国保の OCR の改修,3580500,人が開く,,https://kitakyushu-city01.viewer.kintoneapp.com/public/01-826-1-contract,サイトが自動の読み取りを断っている
+北九州市,九州日立システムズ,基幹系端末の増強,3379200,人が開く,,https://kitakyushu-city01.viewer.kintoneapp.com/public/01-826-1-contract,サイトが自動の読み取りを断っている
+北九州市,九州日立システムズ,基幹系端末の検証の支援,2431000,人が開く,,https://kitakyushu-city01.viewer.kintoneapp.com/public/01-826-1-contract,サイトが自動の読み取りを断っている
+北九州市,九州日立システムズ,戸籍の端末の検証環境,2200000,人が開く,,https://kitakyushu-city01.viewer.kintoneapp.com/public/01-826-1-contract,サイトが自動の読み取りを断っている
+浜松市,NEC,滞納整理 BI ツールの運用支援・保守と標準化対応,18040000,一致,18040000,https://www.city.hamamatsu.shizuoka.jp/documents/18289/701_keiyakukekka_2.pdf,
+浜松市,ジェイエスキューブ,OCR 読取システムの設定（標準化対応）,7986000,一致,7986000,https://www.city.hamamatsu.shizuoka.jp/documents/18289/701_keiyakukekka_2.pdf,
+浜松市,富士通Japan,介護保険・障害者福祉・生活保護のクラウドの運用管理（2025 年度）,2019600,一致,2019600,https://www.city.hamamatsu.shizuoka.jp/documents/18289/701_keiyakukekka_2.pdf,
+福岡市,富士通Japan,税システムの構築・保守,6995054000,一致,6995054000,https://www.city.fukuoka.lg.jp/soki/hosei/shisei/documents/7223-1.pdf,
+福岡市,日立製作所,保健福祉総合（障がい）の標準化対応,112970000,一致,112970000,https://www.city.fukuoka.lg.jp/soki/hosei/shisei/documents/7258.pdf,
+福岡市,富士通Japan,児童手当・児童扶養手当の標準化対応,95615300,一致,95615300,https://www.city.fukuoka.lg.jp/soki/hosei/shisei/documents/7281.pdf,画像の PDF を文字認識で読んだ
+福岡市,富士通Japan,健康づくり情報システムの標準化対応,42357700,一致,42357700,https://www.city.fukuoka.lg.jp/soki/hosei/shisei/documents/7241.pdf,画像の PDF を文字認識で読んだ
+福岡市,NTT西日本,住民記録の標準化・システム刷新の対応,217791420,一致,217791420,https://www.city.fukuoka.lg.jp/soki/hosei/shisei/documents/7241.pdf,画像の PDF を文字認識で読んだ
+福岡市,アビームコンサルティング,システム刷新のプロジェクト管理支援,162800000,一致,162800000,https://www.city.fukuoka.lg.jp/soki/hosei/shisei/documents/7241.pdf,画像の PDF を文字認識で読んだ
+福岡市,富士通Japan,国保・後期高齢者医療の標準化対応,109890000,一致,109890000,https://www.city.fukuoka.lg.jp/soki/hosei/shisei/documents/7241.pdf,画像の PDF を文字認識で読んだ
+福岡市,日立製作所,業務共通基盤の標準化対応,100084160,一致,100084160,https://www.city.fukuoka.lg.jp/soki/hosei/shisei/documents/7241.pdf,画像の PDF を文字認識で読んだ
+福岡市,日立製作所,業務共通基盤のシステム刷新対応,41096000,一致,41096000,https://www.city.fukuoka.lg.jp/soki/hosei/shisei/documents/7254.pdf,画像の PDF を文字認識で読んだ
+福岡市,デジタル庁,ガバメントクラウドの利用（2026 年度の見込額）,44931062,一致,44931062,https://www.city.fukuoka.lg.jp/soki/hosei/shisei/documents/7241.pdf,画像の PDF を文字認識で読んだ
+京都市,NEC,税務システムの再構築等,14616174100,一致,14616174100,https://www2.city.kyoto.lg.jp/rizai/chodo/info/pdf/2026/0925.pdf,
+京都市,NEC,国保・後期高齢者医療・国民年金の再構築,9247172000,一致,9247172000,https://www2.city.kyoto.lg.jp/rizai/chodo/info/pdf/2026/0925.pdf,
+京都市,NEC,障害者福祉などの再構築,7954259500,一致,7954259500,https://www2.city.kyoto.lg.jp/rizai/chodo/info/pdf/2026/0925.pdf,
+京都市,NEC,介護保険の再構築等,4559074300,一致,4559074300,https://www2.city.kyoto.lg.jp/rizai/chodo/info/pdf/2026/1126.pdf,
+京都市,日本事務器,児童手当などの再構築,453200000,一致,453200000,https://www2.city.kyoto.lg.jp/rizai/chodo/info/pdf/2026/1126.pdf,
+京都市,ムサシ,選挙人名簿管理などの標準準拠システムの導入,47410000,一致,47410000,https://www2.city.kyoto.lg.jp/rizai/chodo/info/pdf/2026/0114.pdf,
+京都市,監査法人トーマツ,税務の再構築の工程管理の支援,539000000,一致,539000000,https://www2.city.kyoto.lg.jp/rizai/chodo/info/pdf/08a/3.pdf,
+京都市,NEC,団体内統合宛名の標準化移行,321366485,一致,321366485,https://www2.city.kyoto.lg.jp/rizai/chodo/info/pdf/08a/2.pdf,
+京都市,監査法人トーマツ,国保などの再構築の工程管理の支援,236500000,一致,236500000,https://www2.city.kyoto.lg.jp/rizai/chodo/info/pdf/08a/7.pdf,
+京都市,NEC,国保などの今のシステムのデータ分析（2026 年度）,175307000,一致,175307000,https://www2.city.kyoto.lg.jp/rizai/chodo/info/pdf/08a/7.pdf,
+京都市,NEC,税の今のシステムのデータ分析（2026 年度）,139537200,一致,139537200,https://www2.city.kyoto.lg.jp/rizai/chodo/info/pdf/08a/3.pdf,
+京都市,デジタル庁,ガバメントクラウドの利用（2026 年度の予定額）,206217000,一致,206217000,https://www2.city.kyoto.lg.jp/rizai/chodo/info/pdf/08a/2.pdf,
+浜松市,NEC,税務の標準化移行,1636057500,一致,1636057500,https://www.city.hamamatsu.shizuoka.jp/documents/163649/r7p8.pdf,
+浜松市,NEC,国保などの標準化移行,519233000,一致,519233000,https://www.city.hamamatsu.shizuoka.jp/documents/163649/r7p8.pdf,
+浜松市,NEC,児童福祉の標準化移行,492349000,一致,492349000,https://www.city.hamamatsu.shizuoka.jp/documents/163649/r7p13.pdf,
+浜松市,NEC,住民記録などの標準化移行,392381000,一致,392381000,https://www.city.hamamatsu.shizuoka.jp/documents/163649/r7p13.pdf,
+浜松市,NEC,教育・保育の標準化移行,91949000,一致,91949000,https://www.city.hamamatsu.shizuoka.jp/documents/163649/r7p13.pdf,
+浜松市,富士通Japan,障害者福祉の標準化移行,396000000,一致,396000000,https://www.city.hamamatsu.shizuoka.jp/documents/156811/r6p57.pdf,
+浜松市,富士通Japan,介護保険の標準化,289240600,一致,289240600,https://www.city.hamamatsu.shizuoka.jp/documents/156811/r6p57.pdf,
+浜松市,日本コンピューター,健康管理の標準化移行（2026 年度分）,39136680,一致,39136680,https://www.city.hamamatsu.shizuoka.jp/documents/18289/801_keiyakukekka.pdf,
+堺市,日立製作所,介護保険の標準準拠システムの導入と運用保守,1557916800,一致,1557916800,https://www.city.sakai.lg.jp/sangyo/nyusatsu/chotatsu/nyusatukekka/itakugyomu/kenko/kenkoR7.files/06kami-kenko.pdf,
+堺市,日立製作所,介護保険のガバメントクラウド移行対応,172970820,一致,172970820,https://www.city.sakai.lg.jp/sangyo/nyusatsu/chotatsu/nyusatukekka/itakugyomu/kenko/kenkoR7.files/04zuikei-kenko.pdf,
+堺市,日立製作所,医療助成の移行,158189284,一致,158189284,https://www.city.sakai.lg.jp/sangyo/nyusatsu/chotatsu/nyusatukekka/itakugyomu/kenko/kenkoR7.files/04zuikei-kenko.pdf,
+堺市,日立製作所,介護保険のデータ連携の改修,40536936,一致,40536936,https://www.city.sakai.lg.jp/sangyo/nyusatsu/chotatsu/nyusatukekka/itakugyomu/kenko/kenkoR7.files/06zuikei-kenko.pdf,
+堺市,富士フイルムシステムサービス,戸籍と戸籍附票の移行に伴うデータ抽出,4048000,一致,4048000,https://www.city.sakai.lg.jp/sangyo/nyusatsu/chotatsu/nyusatukekka/itakugyomu/jinken/40051520240501102009630.files/zuikei-shiminjinken0611.pdf,
+堺市,富士フイルムシステムサービス,住民記録などの標準化に伴うコンビニ交付の改修,5544000,一致,5544000,https://www.city.sakai.lg.jp/sangyo/nyusatsu/chotatsu/nyusatukekka/itakugyomu/jinken/40051520250501102009630.files/zuikei-shiminjinken0706.pdf,
