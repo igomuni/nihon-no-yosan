@@ -1,6 +1,19 @@
 出典番号,団体コード,取得元の種類,題名,URL,確かさ,確かめた日
 Z1,,国の一覧・報告,特定移行支援システムの一覧（2026-03-31）,datasets/local-gov-standardization/remaining-systems.csv,原本で確認,2026-12-25
 Z2,,計画・調達の資料,契約の一覧（自分たちで市の公表から作った表。各行に市の資料のURLがある）,docs/notes/20261225_1116_契約の一覧_団体コードと決め方と出典つき.csv,原本で確認,2026-12-25
+TA1,372013,予算・決算,2025年度 当初予算の説明書（PDFの123〜137・365・413・439頁）,https://www.city.takamatsu.kagawa.jp/kurashi/shinotorikumi/zaisei/katei/r7/2025yosanhensei.files/R07_04setsumeisyo.pdf,原本で確認,2026-12-25
+TA2,372013,予算・決算,2026年度 当初予算の説明書（PDFの125・449頁）,https://www.city.takamatsu.kagawa.jp/kurashi/shinotorikumi/zaisei/katei/r8/2026yosanhensei.files/R08_04setsumeisyo.pdf,原本で確認,2026-12-25
+TA3,372013,議会の会議録,2025-09-16 本会議,https://ssp.kaigiroku.net/tenant/takamatsu/MinuteView.html?tenant_id=561&council_id=2345&schedule_id=5,会議録の横断検索で本文を読んだ,2026-12-25
+TA4,372013,議会の会議録,2026-03-23 総務常任委員会,https://ssp.kaigiroku.net/tenant/takamatsu/MinuteView.html?tenant_id=561&council_id=2457&schedule_id=1,会議録の横断検索で本文を読んだ,2026-12-25
+TA5,372013,予算・決算,2025年度 決算の事項別明細書,https://www.city.takamatsu.kagawa.jp/kurashi/shinotorikumi/zaisei/jijo/1.files/R8.pdf,原本で確認,2026-12-25
+TA6,372013,予算・決算,2025年度 3月補正の議案書（PDFの57・183頁）,https://www.city.takamatsu.kagawa.jp/kurashi/shinotorikumi/zaisei/katei/r7/2025yosanhensei.files/2026-3-giansho.pdf,原本で確認,2026-12-25
+MO1,032018,予算・決算,2025年度 事項別明細書（PDFの99・111頁。画像を目で読んだ）,https://www.city.morioka.iwate.jp/_res/projects/default_project/_page_/001/059/833/R7zikoubetu.PDF,原本で確認,2026-12-25
+MO2,032018,予算・決算,2026年度 予算に関する説明書（PDFの103・113頁。画像を目で読んだ）,https://www.city.morioka.iwate.jp/_res/projects/default_project/_page_/001/056/174/R8yosansetsumeisyo.pdf,原本で確認,2026-12-25
+MO3,032018,予算・決算,2025年度 予算に関する説明書（PDFの55・174頁）,https://www.city.morioka.iwate.jp/_res/projects/default_project/_page_/001/054/807/R7yosansetsumeisyo.pdf,原本で確認,2026-12-25
+MO4,032018,議会の会議録,2026-03-09 本会議,https://ssp.kaigiroku.net/tenant/morioka/MinuteView.html?tenant_id=559&council_id=870&schedule_id=8,会議録の横断検索で本文を読んだ,2026-12-25
+MO5,032018,議会の会議録,2026-03-16 予算審査特別委員会,https://ssp.kaigiroku.net/tenant/morioka/MinuteView.html?tenant_id=559&council_id=869&schedule_id=2,会議録の横断検索で本文を読んだ,2026-12-25
+MO6,032018,議会の会議録,2025-03-14 予算審査特別委員会,https://ssp.kaigiroku.net/tenant/morioka/MinuteView.html?tenant_id=559&council_id=844&schedule_id=2,会議録の横断検索で本文を読んだ,2026-12-25
+MO7,032018,議会の会議録,2026-03-13 本会議,https://ssp.kaigiroku.net/tenant/morioka/MinuteView.html?tenant_id=559&council_id=870&schedule_id=9,会議録の横断検索で本文を読んだ,2026-12-25
 SQ1,122122,予算・決算,2025年度 主要施策の成果の説明書（PDFの55〜57・151頁）,https://www.city.sakura.lg.jp/material/files/group/3/syuyousesaku.pdf,原本で確認,2026-12-25
 SQ2,122122,予算・決算,2024年度 主要施策の成果の説明書（PDFの60〜62・166頁）,https://www.city.sakura.lg.jp/material/files/group/3/shuyousesaku_R6.pdf,原本で確認,2026-12-25
 SQ3,122122,予算・決算,2026年度 一般会計補正予算書 第5号（PDFの40・41頁。画像を目で読んだ）,https://www.city.sakura.lg.jp/material/files/group/9/05.pdf,原本で確認,2026-12-25
@@ -30,6 +43,12 @@ KG1,263648,議会の会議録,2026-03-09 補正予算の審議（PDFの77〜83�
 KG2,263648,議会の会議録,2026-03-18 2026年度予算の審議（PDFの6・10・16頁）,https://www.town.kasagi.lg.jp/cmsfiles/contents/0000002/2057/2026072709581899.pdf,原本で確認,2026-12-25
 KG3,263648,議会の会議録,2026-09-09 2025年度決算の審議（PDFの12・17・53頁）,https://www.town.kasagi.lg.jp/cmsfiles/contents/0000002/2114/0909.pdf,原本で確認,2026-12-25
 KG4,263648,国の一覧・報告,ガバメントクラウド先行事業の採択結果（2021年10月）,https://www.digital.go.jp/assets/contents/node/information/field_ref_resources/8c953d48-271d-467e-8e4c-f7baa8ec018b/20211026_news_local_governments_01.pdf,前のメモから（この作業では読み直していない）,2026-12-25
+UT1,092011,議会の会議録,2025-12-04 本会議,http://www.kensakusystem.jp/utsunomiya/cgi-bin3/ResultFrame.exe?Code=tvklxjxg6uct0a0kia&fileName=R071204A&startPos=0,会議録の横断検索で本文を読んだ,2026-12-25
+UT2,092011,議会の会議録,2025-02-27 総務常任委員会,http://www.kensakusystem.jp/utsunomiya/cgi-bin3/ResultFrame.exe?Code=tvklxjxg6uct0a0kia&fileName=R070227B&startPos=0,会議録の横断検索で本文を読んだ,2026-12-25
+UT3,092011,議会の会議録,2025-09-10 総務常任委員会,http://www.kensakusystem.jp/utsunomiya/cgi-bin3/ResultFrame.exe?Code=tvklxjxg6uct0a0kia&fileName=R070910B&startPos=0,会議録の横断検索で本文を読んだ,2026-12-25
+UT4,092011,議会の会議録,2026-02-26 子ども教育常任委員会,http://www.kensakusystem.jp/utsunomiya/cgi-bin3/ResultFrame.exe?Code=tvklxjxg6uct0a0kia&fileName=R080226B09&startPos=0,会議録の横断検索で本文を読んだ,2026-12-25
+UT5,092011,議会の会議録,2026-03-11 総務常任委員会,http://www.kensakusystem.jp/utsunomiya/cgi-bin3/ResultFrame.exe?Code=tvklxjxg6uct0a0kia&fileName=R080311B&startPos=0,会議録の横断検索で本文を読んだ,2026-12-25
+UT6,092011,予算・決算,2025年度 決算の概要（PDFの7頁）,https://www.city.utsunomiya.lg.jp/_res/projects/default_project/_page_/001/010/665/r7kessangaiyo.pdf,原本で確認,2026-12-25
 OZ1,382078,予算・決算,2025年度 一般会計当初予算書（PDFの42・76・150・152頁）,https://www.city.ozu.ehime.jp/uploaded/attachment/43440.pdf,原本で確認,2026-12-25
 OZ2,382078,予算・決算,2026年度 一般会計当初予算書（PDFの41・77・149頁）,https://www.city.ozu.ehime.jp/uploaded/attachment/46779.pdf,原本で確認,2026-12-25
 OZ3,382078,予算・決算,2024年度 一般会計当初予算書（PDFの71頁）,https://www.city.ozu.ehime.jp/uploaded/attachment/40201.pdf,原本で確認,2026-12-25
@@ -98,6 +117,8 @@ KO2,112178,予算・決算,2026年度 一般会計予算書（PDFの109頁）,ht
 KO3,112178,議会の会議録,2026-09-15 本会議,https://ssp.kaigiroku.net/tenant/kounosu/MinuteView.html?tenant_id=85&council_id=433&schedule_id=5,会議録の横断検索で本文を読んだ,2026-12-25
 KO4,112178,議会の会議録,2026-09-25 本会議（委員長の報告）,https://ssp.kaigiroku.net/tenant/kounosu/MinuteView.html?tenant_id=85&council_id=433&schedule_id=8,会議録の横断検索で本文を読んだ,2026-12-25
 KO5,112178,随意契約の公表,特定随意契約と、プロポーザルの選定結果の公表,https://www.city.kounosu.saitama.jp/site/nyusatsukeiyaku/3445.html,原本で確認,2026-12-25
+YN1,192058,議会の会議録,2026-06-17 本会議,https://ssp.kaigiroku.net/tenant/yamanashi/MinuteView.html?tenant_id=226&council_id=194&schedule_id=3,会議録の横断検索で本文を読んだ,2026-12-25
+YN2,192058,議会の会議録,2024-09-11 本会議,https://ssp.kaigiroku.net/tenant/yamanashi/MinuteView.html?tenant_id=226&council_id=178&schedule_id=3,会議録の横断検索で本文を読んだ,2026-12-25
 CS1,082279,議会の会議録,2026-09-02 本会議（決算の説明）,https://ssp.kaigiroku.net/tenant/chikusei/MinuteView.html?tenant_id=29&council_id=455&schedule_id=2,会議録の横断検索で本文を読んだ,2026-12-25
 CS2,082279,議会の会議録,2025-12-03 本会議（議案第82号の説明）,https://ssp.kaigiroku.net/tenant/chikusei/MinuteView.html?tenant_id=29&council_id=439&schedule_id=2,会議録の横断検索で本文を読んだ,2026-12-25
 CS3,082279,予算・決算,2026年度 予算の概要（PDFの2頁）,https://www.city.chikusei.lg.jp/data/doc/1772173613_doc_47_0.pdf,原本で確認,2026-12-25
