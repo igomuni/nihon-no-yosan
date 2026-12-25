@@ -1,5 +1,6 @@
 出典番号,団体コード,取得元の種類,題名,URL,確かさ,確かめた日
 Z1,,国の一覧・報告,特定移行支援システムの一覧（2026-03-31）,datasets/local-gov-standardization/remaining-systems.csv,原本で確認,2026-12-25
+Z2,,計画・調達の資料,契約の一覧（自分たちで市の公表から作った表。各行に市の資料のURLがある）,docs/notes/20261225_1116_契約の一覧_団体コードと決め方と出典つき.csv,原本で確認,2026-12-25
 KW1,113468,予算・決算,2025年度 一般会計決算書（PDFの25・59・61・95頁）,https://www.town.kawajima.saitama.jp/secure/15622/R7_ippannkessann.pdf,原本で確認,2026-12-25
 KW2,113468,予算・決算,2024年度 一般会計決算書（PDFの27・59・89頁）,https://www.town.kawajima.saitama.jp/secure/2124/R6_kessannippann.pdf,原本で確認,2026-12-25
 KW3,113468,議会の会議録,2025-03-14 本会議,https://ssp.kaigiroku.net/tenant/kawajima/MinuteView.html?tenant_id=175&council_id=113&schedule_id=5,会議録の横断検索で本文を読んだ,2026-12-25
@@ -11,6 +12,29 @@ MS3,113816,予算・決算,2023年度 決算書（PDFの13・27頁）,https://ww
 MS4,113816,議会の会議録,2025-06-12 本会議,https://ssp.kaigiroku.net/tenant/saimisato/SpMinuteView.html?council_id=111&schedule_id=3&minute_id=65&is_search=true,会議録の横断検索で本文を読んだ,2026-12-25
 MS5,113816,議会の会議録,2022-09-21 本会議,https://ssp.kaigiroku.net/tenant/saimisato/SpMinuteView.html?council_id=98&schedule_id=3&minute_id=20&is_search=true,前のメモから（この作業では読み直していない）,2026-12-25
 MS6,113816,議会の会議録,2026-03-23 本会議,https://ssp.kaigiroku.net/tenant/saimisato/MinuteView.html?tenant_id=46&council_id=114&schedule_id=5,会議録の横断検索で本文を読んだ,2026-12-25
+KG1,263648,議会の会議録,2026-03-09 補正予算の審議（PDFの77〜83頁）,https://www.town.kasagi.lg.jp/cmsfiles/contents/0000002/2057/2026072709575743.pdf,原本で確認,2026-12-25
+KG2,263648,議会の会議録,2026-03-18 2026年度予算の審議（PDFの6・10・16頁）,https://www.town.kasagi.lg.jp/cmsfiles/contents/0000002/2057/2026072709581899.pdf,原本で確認,2026-12-25
+KG3,263648,議会の会議録,2026-09-09 2025年度決算の審議（PDFの12・17・53頁）,https://www.town.kasagi.lg.jp/cmsfiles/contents/0000002/2114/0909.pdf,原本で確認,2026-12-25
+KG4,263648,国の一覧・報告,ガバメントクラウド先行事業の採択結果（2021年10月）,https://www.digital.go.jp/assets/contents/node/information/field_ref_resources/8c953d48-271d-467e-8e4c-f7baa8ec018b/20211026_news_local_governments_01.pdf,前のメモから（この作業では読み直していない）,2026-12-25
+OZ1,382078,予算・決算,2025年度 一般会計当初予算書（PDFの42・76・150・152頁）,https://www.city.ozu.ehime.jp/uploaded/attachment/43440.pdf,原本で確認,2026-12-25
+OZ2,382078,予算・決算,2026年度 一般会計当初予算書（PDFの41・77・149頁）,https://www.city.ozu.ehime.jp/uploaded/attachment/46779.pdf,原本で確認,2026-12-25
+OZ3,382078,予算・決算,2024年度 一般会計当初予算書（PDFの71頁）,https://www.city.ozu.ehime.jp/uploaded/attachment/40201.pdf,原本で確認,2026-12-25
+OZ4,382078,予算・決算,2025年度 一般会計補正予算 第8号（PDFの16・20頁）,https://www.city.ozu.ehime.jp/uploaded/attachment/46773.pdf,原本で確認,2026-12-25
+OZ5,382078,予算・決算,2026年度 一般会計補正予算 第3号（PDFの6・12頁）,https://www.city.ozu.ehime.jp/uploaded/attachment/49200.pdf,原本で確認,2026-12-25
+OZ6,382078,議会の会議録,2026-03-10 本会議,https://www.city.ozu.ehime.jp/kaigiroku/R08/202603teirei-3.html,会議録の横断検索で本文を読んだ,2026-12-25
+OZ7,382078,議会の会議録,2026-09-07 本会議,https://www.city.ozu.ehime.jp/kaigiroku/R08/202609teirei-2.html,会議録の横断検索で本文を読んだ,2026-12-25
+SY1,382141,議会の会議録,2025-12-03 本会議,https://www.city.seiyo.ehime.jp/material/files/group/34/202504teireikai.pdf,会議録の横断検索で本文を読んだ,2026-12-25
+SY2,382141,議会の会議録,2026-03-09 総務の常任委員会,https://www.city.seiyo.ehime.jp/material/files/group/34/0801soumu0309.pdf,会議録の横断検索で本文を読んだ,2026-12-25
+SY3,382141,予算・決算,2026年度 一般会計当初予算書（PDFの43・59頁）,https://www.city.seiyo.ehime.jp/material/files/group/6/R8toushoyosannsho.pdf,原本で確認,2026-12-25
+SY4,382141,予算・決算,2025年度 一般会計当初予算書（PDFの60頁）,https://www.city.seiyo.ehime.jp/material/files/group/6/R7tousyoyosannsyo.pdf,原本で確認,2026-12-25
+SY5,382141,予算・決算,2026年度 一般会計補正予算 第5号（12月定例会。PDFの12・17頁）,https://www.city.seiyo.ehime.jp/material/files/group/6/08hosei05yosansho.pdf,原本で確認,2026-12-25
+KH1,384887,予算・決算,2026年度 一般会計当初予算書（PDFの31・44頁）,https://www.town.kihoku.ehime.jp/uploaded/attachment/18297.pdf,原本で確認,2026-12-25
+KH2,384887,予算・決算,2025年度 一般会計当初予算書（PDFの42頁）,https://www.town.kihoku.ehime.jp/uploaded/life/30237_58436_misc.pdf,原本で確認,2026-12-25
+KH3,384887,予算・決算,2025年度 一般会計補正予算書 第1号（PDFの12・14・15頁）,https://www.town.kihoku.ehime.jp/uploaded/attachment/17394.pdf,原本で確認,2026-12-25
+KH4,384887,予算・決算,2025年度 一般会計補正予算書 第8号（PDFの23・27頁）,https://www.town.kihoku.ehime.jp/uploaded/attachment/18228.pdf,原本で確認,2026-12-25
+KH5,384887,議会の会議録,2026-06-11 本会議,https://www.town.kihoku.ehime.jp/uploaded/life/35930_69363_misc.pdf,会議録の横断検索で本文を読んだ,2026-12-25
+KH6,384887,議会の会議録,2025-03-05 本会議,https://www.town.kihoku.ehime.jp/uploaded/life/34019_65680_misc.pdf,会議録の横断検索で本文を読んだ,2026-12-25
+KH7,384887,予算・決算,2026年度 一般会計補正予算書 第6号（12月。PDFの12頁）,https://www.town.kihoku.ehime.jp/uploaded/attachment/19739.pdf,原本で確認,2026-12-25
 YR1,114081,随意契約の公表,2025年度 特命随意契約の一覧,https://www.town.yorii.saitama.jp/uploaded/attachment/27383.pdf,原本で確認,2026-12-25
 YR2,114081,議会の会議録,2025-03-11 本会議,https://ssp.kaigiroku.net/tenant/yorii/MinuteView.html?tenant_id=232&council_id=102&schedule_id=7,会議録の横断検索で本文を読んだ,2026-12-25
 YR3,114081,議会の会議録,2026-03-10 本会議,https://ssp.kaigiroku.net/tenant/yorii/MinuteView.html?tenant_id=232&council_id=106&schedule_id=6,会議録の横断検索で本文を読んだ,2026-12-25
