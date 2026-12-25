@@ -1,5 +1,31 @@
 出典番号,団体コード,取得元の種類,題名,URL,確かさ,確かめた日
 Z1,,国の一覧・報告,特定移行支援システムの一覧（2026-03-31）,datasets/local-gov-standardization/remaining-systems.csv,原本で確認,2026-12-25
+KW1,113468,予算・決算,2025年度 一般会計決算書（PDFの25・59・61・95頁）,https://www.town.kawajima.saitama.jp/secure/15622/R7_ippannkessann.pdf,原本で確認,2026-12-25
+KW2,113468,予算・決算,2024年度 一般会計決算書（PDFの27・59・89頁）,https://www.town.kawajima.saitama.jp/secure/2124/R6_kessannippann.pdf,原本で確認,2026-12-25
+KW3,113468,議会の会議録,2025-03-14 本会議,https://ssp.kaigiroku.net/tenant/kawajima/MinuteView.html?tenant_id=175&council_id=113&schedule_id=5,会議録の横断検索で本文を読んだ,2026-12-25
+KW4,113468,議会の会議録,2026-03-18 本会議,https://ssp.kaigiroku.net/tenant/kawajima/MinuteView.html?tenant_id=175&council_id=120&schedule_id=7,会議録の横断検索で本文を読んだ,2026-12-25
+KW5,113468,会社の発表,TKC 2022-12-12 のお知らせ,https://tkc.jp/lg/topics/20221212,前のメモから（この作業では読み直していない）,2026-12-25
+MS1,113816,予算・決算,2025年度 決算書（PDFの12・27・30頁）,https://www.town.saitama-misato.lg.jp/cmsfiles/contents/0000002/2755/R7_01.pdf,原本で確認,2026-12-25
+MS2,113816,予算・決算,2024年度 決算書（PDFの13・27・31頁）,https://www.town.saitama-misato.lg.jp/cmsfiles/contents/0000002/2755/R6_01.pdf,原本で確認,2026-12-25
+MS3,113816,予算・決算,2023年度 決算書（PDFの13・27頁）,https://www.town.saitama-misato.lg.jp/cmsfiles/contents/0000002/2755/R5_01.pdf,原本で確認,2026-12-25
+MS4,113816,議会の会議録,2025-06-12 本会議,https://ssp.kaigiroku.net/tenant/saimisato/SpMinuteView.html?council_id=111&schedule_id=3&minute_id=65&is_search=true,会議録の横断検索で本文を読んだ,2026-12-25
+MS5,113816,議会の会議録,2022-09-21 本会議,https://ssp.kaigiroku.net/tenant/saimisato/SpMinuteView.html?council_id=98&schedule_id=3&minute_id=20&is_search=true,前のメモから（この作業では読み直していない）,2026-12-25
+MS6,113816,議会の会議録,2026-03-23 本会議,https://ssp.kaigiroku.net/tenant/saimisato/MinuteView.html?tenant_id=46&council_id=114&schedule_id=5,会議録の横断検索で本文を読んだ,2026-12-25
+YR1,114081,随意契約の公表,2025年度 特命随意契約の一覧,https://www.town.yorii.saitama.jp/uploaded/attachment/27383.pdf,原本で確認,2026-12-25
+YR2,114081,議会の会議録,2025-03-11 本会議,https://ssp.kaigiroku.net/tenant/yorii/MinuteView.html?tenant_id=232&council_id=102&schedule_id=7,会議録の横断検索で本文を読んだ,2026-12-25
+YR3,114081,議会の会議録,2026-03-10 本会議,https://ssp.kaigiroku.net/tenant/yorii/MinuteView.html?tenant_id=232&council_id=106&schedule_id=6,会議録の横断検索で本文を読んだ,2026-12-25
+YR4,114081,議会の会議録,2026-03-12 本会議,https://ssp.kaigiroku.net/tenant/yorii/MinuteView.html?tenant_id=232&council_id=106&schedule_id=8,会議録の横断検索で本文を読んだ,2026-12-25
+YR5,114081,議会の会議録,2026-06-02 本会議,https://ssp.kaigiroku.net/tenant/yorii/MinuteView.html?tenant_id=232&council_id=107&schedule_id=2,会議録の横断検索で本文を読んだ,2026-12-25
+YR6,114081,議会の会議録,2025-09-04 本会議,https://ssp.kaigiroku.net/tenant/yorii/MinuteView.html?tenant_id=232&council_id=104&schedule_id=4,会議録の横断検索で本文を読んだ,2026-12-25
+YR7,114081,予算・決算,2025年度 決算の概要（広報の1頁）,https://www.town.yorii.saitama.jp/uploaded/attachment/28447.pdf,原本で確認,2026-12-25
+KS1,082163,議会の会議録,2024-09-17 本会議,"http://kasama.gijiroku.com/voices/cgi/voiweb.exe?ACT=100&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2024&TYY=2024&TITL_SUBT=%97%DF%98a%81@%82U%94N%91%E6%81@%82R%89%F1%92%E8%97%E1%89%EF%81%7C09%8C%8E17%93%FA-04%8D%86&FINO=687&FINOS=691%2C692%2C693%2C694%2C695%2C696%2C697%2C680%2C681%2C686%2C687%2C688%2C689%2C690%2C673%2C674%2C675%2C676%2C677%2C678%2C679%2C662%2C663%2C668%2C669%2C670%2C671%2C672&PAGE=1&HIT=28&AHIT=-1&YEAR=2024",会議録の横断検索で本文を読んだ,2026-12-25
+KS2,082163,議会の会議録,2025-03-06 予算特別委員会,"http://kasama.gijiroku.com/voices/cgi/voiweb.exe?ACT=100&KENSAKU=1&SORT=0&KTYP=0,1,2,3&KGTP=3&FYY=2025&TYY=2025&TITL=%97%5C%8EZ&TITL_SUBT=%97%DF%98a%81@%82V%94N%93x%97%5C%8EZ%93%C1%95%CA%88%CF%88%F5%89%EF%81%7C03%8C%8E06%93%FA-02%8D%86&FINO=703&FINOS=702%2C703%2C704%2C705&PAGE=1&HIT=4&AHIT=-1&YEAR=2025",会議録の横断検索で本文を読んだ,2026-12-25
+KS3,082163,議会の会議録,2025-09-08 決算特別委員会,"http://kasama.gijiroku.com/voices/cgi/voiweb.exe?ACT=100&KENSAKU=1&SORT=0&KTYP=0,1,2,3&KGTP=3&FYY=2025&TYY=2025&TITL=%8C%88%8EZ&TITL_SUBT=%97%DF%98a%81@%82U%94N%93x%88%EA%94%CA%81E%93%C1%95%CA%89%EF%8Cv%8C%88%8EZ%93%C1%95%CA%88%CF%88%F5%89%EF%81%7C09%8C%8E08%93%FA-02%8D%86&FINO=721&FINOS=720%2C721%2C722%2C723&PAGE=1&HIT=4&AHIT=-1&YEAR=2025",会議録の横断検索で本文を読んだ,2026-12-25
+KS4,082163,議会の会議録,2026-03-12 本会議,"http://kasama.gijiroku.com/voices/cgi/voiweb.exe?ACT=100&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%91%E6%81@%82P%89%F1%92%E8%97%E1%89%EF%81%7C03%8C%8E12%93%FA-04%8D%86&FINO=740&FINOS=751%2C752%2C753%2C754%2C755%2C756%2C757%2C744%2C745%2C746%2C747%2C748%2C749%2C750%2C737%2C738%2C739%2C740%2C741%2C742%2C743&PAGE=1&HIT=21&AHIT=-1&YEAR=2026",会議録の横断検索で本文を読んだ,2026-12-25
+KS5,082163,議会の会議録,2026-02-25 本会議,"http://kasama.gijiroku.com/voices/cgi/voiweb.exe?ACT=100&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%91%E6%81@%82P%89%F1%92%E8%97%E1%89%EF%81%7C02%8C%8E25%93%FA-01%8D%86&FINO=737&FINOS=751%2C752%2C753%2C754%2C755%2C756%2C757%2C744%2C745%2C746%2C747%2C748%2C749%2C750%2C737%2C738%2C739%2C740%2C741%2C742%2C743&PAGE=1&HIT=21&AHIT=-1&YEAR=2026",会議録の横断検索で本文を読んだ,2026-12-25
+KS6,082163,随意契約の公表,2025年度下期の随意契約,https://www.city.kasama.lg.jp/data/doc/1777596032_doc_20_0.pdf,原本で確認,2026-12-25
+KS7,082163,予算・決算,2025年度 決算書（PDFの33頁）,https://www.city.kasama.lg.jp/data/doc/1788504209_doc_44_0.pdf,原本で確認,2026-12-25
+KS8,082163,予算・決算,2024年度 決算書（PDFの32頁）,https://www.city.kasama.lg.jp/data/doc/1757656067_doc_44_0.pdf,原本で確認,2026-12-25
 KM1,112330,予算・決算,2025年度 行政報告書（PDFの77・79・75・107・143頁）,https://www.city.kitamoto.lg.jp/material/files/group/13/R7gyouseihoukokusyo.pdf,原本で確認,2026-12-25
 KM2,112330,予算・決算,2024年度 行政報告書（PDFの77・110・147頁）,https://www.city.kitamoto.lg.jp/material/files/group/13/R6gyouseihoukokusyo.pdf,原本で確認,2026-12-25
 KM3,112330,予算・決算,2026年度 予算書 債務負担行為（PDFの263頁）,https://www.city.kitamoto.lg.jp/material/files/group/13/R8_toushoyosansho.pdf,原本で確認,2026-12-25
@@ -13,3 +39,4 @@ SK3,292061,計画・調達の資料,ガバメントクラウド以外の環境�
 SK4,292061,計画・調達の資料,デジタル基盤改革支援補助金のページ（2025-08-13）,https://www.city.sakurai.lg.jp/sosiki/soumu/innovationsuisinsitsu/9313.html,原本で確認,2026-12-25
 SK5,292061,予算・決算,2025年度 予算の概要 15頁,https://www.city.sakurai.lg.jp/material/files/group/25/R7yosannogaiyou.pdf,原本で確認,2026-12-25
 SK6,292061,予算・決算,2026年度 予算の概要 15頁,https://www.city.sakurai.lg.jp/material/files/group/25/R8yosannogaiyou.pdf,原本で確認,2026-12-25
+SK7,292061,予算・決算,2025年度 予算に関する説明書 歳入（PDFの23頁）,https://www.city.sakurai.lg.jp/material/files/group/25/03R7yosannikansurusetumeisyo_ippankaikei_sainyu1.pdf,原本で確認,2026-12-25
