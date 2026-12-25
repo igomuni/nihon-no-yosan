@@ -1,0 +1,15 @@
+出典番号,団体コード,取得元の種類,題名,URL,確かさ,確かめた日
+Z1,,国の一覧・報告,特定移行支援システムの一覧（2026-03-31）,datasets/local-gov-standardization/remaining-systems.csv,原本で確認,2026-12-25
+KM1,112330,予算・決算,2025年度 行政報告書（PDFの77・79・75・107・143頁）,https://www.city.kitamoto.lg.jp/material/files/group/13/R7gyouseihoukokusyo.pdf,原本で確認,2026-12-25
+KM2,112330,予算・決算,2024年度 行政報告書（PDFの77・110・147頁）,https://www.city.kitamoto.lg.jp/material/files/group/13/R6gyouseihoukokusyo.pdf,原本で確認,2026-12-25
+KM3,112330,予算・決算,2026年度 予算書 債務負担行為（PDFの263頁）,https://www.city.kitamoto.lg.jp/material/files/group/13/R8_toushoyosansho.pdf,原本で確認,2026-12-25
+KM4,112330,予算・決算,2025年度 新規及び主たる事業（PDFの1頁）,https://www.city.kitamoto.lg.jp/material/files/group/13/R7shinnkioyobishutarujigyou.pdf,原本で確認,2026-12-25
+KM5,112330,議会の会議録,2026-09-24 予算決算常任委員会,https://ssp.kaigiroku.net/tenant/kitamoto/MinuteView.html?tenant_id=300&council_id=329&schedule_id=2,会議録の横断検索で本文を読んだ,2026-12-25
+KM6,112330,議会の会議録,2026-09-04 予算決算常任委員会総務文教分科会,https://ssp.kaigiroku.net/tenant/kitamoto/MinuteView.html?tenant_id=300&council_id=332&schedule_id=1,会議録の横断検索で本文を読んだ,2026-12-25
+KM7,112330,入札結果,見積もりの結果の一覧（「企業ごとの契約額」のメモ）,https://www.city.kitamoto.lg.jp/,前のメモから（この作業では読み直していない）,2026-12-25
+SK1,292061,議会の会議録,2026-09-18 本会議,https://www.city.sakurai.nara.dbsr.jp/index.php/100000?Template=list&TermStart=2026-09-18&TermEnd=2026-09-18,会議録の横断検索で本文を読んだ,2026-12-25
+SK2,292061,議会の会議録,2025-06-17 本会議,https://www.city.sakurai.nara.dbsr.jp/index.php/100000?Template=list&TermStart=2025-06-17&TermEnd=2025-06-17,会議録の横断検索で本文を読んだ,2026-12-25
+SK3,292061,計画・調達の資料,ガバメントクラウド以外の環境へ移行することに関する公表資料（2025-08-13）2〜4頁,https://www.city.sakurai.lg.jp/material/files/group/62/20250813_hikaku.pdf,原本で確認,2026-12-25
+SK4,292061,計画・調達の資料,デジタル基盤改革支援補助金のページ（2025-08-13）,https://www.city.sakurai.lg.jp/sosiki/soumu/innovationsuisinsitsu/9313.html,原本で確認,2026-12-25
+SK5,292061,予算・決算,2025年度 予算の概要 15頁,https://www.city.sakurai.lg.jp/material/files/group/25/R7yosannogaiyou.pdf,原本で確認,2026-12-25
+SK6,292061,予算・決算,2026年度 予算の概要 15頁,https://www.city.sakurai.lg.jp/material/files/group/25/R8yosannogaiyou.pdf,原本で確認,2026-12-25
