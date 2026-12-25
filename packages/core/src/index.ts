@@ -18,8 +18,9 @@ export type {
 } from './budget-request-trend.ts';
 export { amount, normalizeRsText, parseCsv, readCsv, readRsCsv, type Rec } from './csv.ts';
 export {
+  buildLocalGovs,
   isLocalGovCode,
-  mergeLocalGovs,
+  readCodeTable,
   readSupportList,
   splitLocalGovName,
   STANDARD_SYSTEMS,

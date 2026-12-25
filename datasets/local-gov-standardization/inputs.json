@@ -1,11 +1,11 @@
 {
  "schema": "nihon-no-yosan/local-gov-standardization-inputs/v0",
- "note": "デジタル庁「特定移行支援システム一覧」の Excel。ページ https://www.digital.go.jp/policies/local_governments のリンクから取得した。published は国が公表した団体数とシステム数",
+ "note": "デジタル庁「特定移行支援システム一覧」の Excel。ページ https://www.digital.go.jp/policies/local_governments のリンクから取得した。published は国が公表した団体数とシステム数。file は data/download からのパス",
  "downloadedOn": "2026-12-25",
  "inputs": [
   {
    "asOf": "2025-01-31",
-   "file": "20250404_policies_local_governments_doc_2.xlsx",
+   "file": "digital-agency/20250404_policies_local_governments_doc_2.xlsx",
    "sheet": "結果一覧",
    "url": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/c58162cb-92e5-4a43-9ad5-095b7c45100c/b17d771a/20250404_policies_local_governments_doc_2.xlsx",
    "sha256": "822238f0b53dcaf914d92927e181c8db07b3c2eb7ce99c92fcc79198e50fccfe",
@@ -17,7 +17,7 @@
   },
   {
    "asOf": "2026-03-31",
-   "file": "20260630_policies_local_governments_doc_2.xlsx",
+   "file": "digital-agency/20260630_policies_local_governments_doc_2.xlsx",
    "sheet": "結果一覧",
    "url": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/c58162cb-92e5-4a43-9ad5-095b7c45100c/16aba408/20260630_policies_local_governments_doc_2.xlsx",
    "sha256": "3fb852dbec6836439b87f44b53cc4f55e062b984b2b837722e012796d186c411",
@@ -27,5 +27,34 @@
     "systems": 10013
    }
   }
- ]
+ ],
+ "codeTable": {
+  "note": "総務省「都道府県コード及び市区町村コード」（令和6年1月1日現在）。ページ https://www.soumu.go.jp/denshijiti/code.html",
+  "file": "soumu/000925835.xlsx",
+  "sheet": "R6.1.1現在の団体",
+  "url": "https://www.soumu.go.jp/main_content/000925835.xlsx",
+  "sha256": "7d04c8a7f6a6e76a7823a0414a8422bf2b26bb6070766971df76eab58ea6ff78",
+  "bytes": 97186,
+  "excluded": {
+   "reason": "北方領土の6村（色丹村、泊村、留夜別村、留別村、紗那村、蘂取村）。国の公表の全1,788団体に入らない",
+   "codes": [
+    "016951",
+    "016969",
+    "016977",
+    "016985",
+    "016993",
+    "017001"
+   ]
+  },
+  "municipalities": 1788
+ },
+ "coreCities": {
+  "note": "国の一覧に載らない中核市（旭川市、山形市、高崎市、柏市）。総務省「地方公共団体の区分」（https://www.soumu.go.jp/main_sosiki/jichi_gyousei/bunken/chihou-koukyoudantai_kubun.html 、2026-12-25 に確認）の62市から",
+  "codes": [
+   "012041",
+   "062014",
+   "102024",
+   "122173"
+  ]
+ }
 }

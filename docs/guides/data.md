@@ -33,7 +33,7 @@ RS システムの CSV より前（2014〜2023 年度版）の行政事業レビ
 
 ## 自治体の標準化（小さい表）
 
-自治体の基幹業務システムの標準化で残る業務の、全国の表。デジタル庁の Excel から作り、CSV を `datasets/local-gov-standardization/` に置く（311 KB なので git に入れる）。列・作り方・読み方の注意は `docs/guides/local-gov-standardization.md`。利用条件は `datasets/terms.json` の `digital.go.jp`（`pdl1.0`）。画面は読まない。
+自治体の基幹業務システムの標準化で残る業務の、全国の表。デジタル庁と総務省の Excel から作り、CSV を `datasets/local-gov-standardization/` に置く（約 340 KB なので git に入れる）。列・作り方・読み方の注意は `docs/guides/local-gov-standardization.md`。利用条件は `datasets/terms.json` の `digital.go.jp` と `soumu.go.jp`（`pdl1.0`）。画面は読まない。
 
 ## 公開の関門
 

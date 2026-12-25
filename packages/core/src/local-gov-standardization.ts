@@ -1,5 +1,5 @@
 /**
- * デジタル庁「特定移行支援システム一覧」のシートを、団体・業務・残る業務の行にする。仕様: docs/guides/local-gov-standardization.md
+ * デジタル庁「特定移行支援システム一覧」のシートと、総務省の団体コード表を、団体・残る業務の行にする。仕様: docs/guides/local-gov-standardization.md
  *
  * 原本は 1 行 1 団体、21 の業務の列に「●」（期限までに標準準拠システムへ移れない業務）。
  * 決まった形と違うセルがあれば止まる（捨てない・直さない）。
@@ -98,13 +98,44 @@ export function readSupportList(rows: readonly (readonly string[])[]): SupportLi
   return out;
 }
 
-/** 版ごとの一覧から、団体を 1 つにまとめる（コードの順）。同じコードで名前か区分が違えば止まる */
-export function mergeLocalGovs(lists: readonly (readonly LocalGov[])[]): LocalGov[] {
+/** 総務省の団体コード表（列: 団体コード、都道府県名、市区町村名、…。1 行目が見出し）を読む。`excluded` のコードは入れない */
+export function readCodeTable(rows: readonly (readonly string[])[], excluded: readonly string[]): Omit<LocalGov, 'kind'>[] {
+  if (rows[0]?.[0] !== '団体コード') throw new Error('団体コード表の見出しが違う');
+  const skip = new Set(excluded);
+  const out = new Map<string, Omit<LocalGov, 'kind'>>();
+  for (const [code = '', prefecture = '', name = ''] of rows.slice(1)) {
+    if (code === '' && prefecture === '') continue;
+    if (!isLocalGovCode(code)) throw new Error(`団体コードが違う: ${code} ${prefecture}${name}`);
+    if (skip.delete(code)) continue;
+    if (out.has(code)) throw new Error(`団体コードが重なる: ${code}`);
+    out.set(code, { code, prefecture, name: name || prefecture });
+  }
+  if (skip.size > 0) throw new Error(`除く団体が表にない: ${[...skip].join(' ')}`);
+  return [...out.values()];
+}
+
+/**
+ * 全国の団体の表を作る（コードの順）。区分は、国の一覧に載る団体はその値。載らない団体は、名前の最後の字と、中核市のコードの一覧から決める。
+ * 一覧の団体が団体コード表に無いか、名前・区分が食い違えば止まる
+ */
+export function buildLocalGovs(table: readonly Omit<LocalGov, 'kind'>[], lists: readonly (readonly LocalGov[])[], coreCities: readonly string[]): LocalGov[] {
   const out = new Map<string, LocalGov>();
+  const core = new Set(coreCities);
+  for (const g of table) {
+    const last = g.name.at(-1)!;
+    const kind = g.name === g.prefecture ? '都道府県' : last === '区' ? '特別区' : last === '市' ? (core.has(g.code) ? '中核市' : '一般市') : last;
+    if (!KINDS.has(kind)) throw new Error(`区分が決まらない: ${g.code} ${g.name}`);
+    out.set(g.code, { code: g.code, prefecture: g.prefecture, name: g.name, kind });
+  }
+  for (const c of coreCities) if (out.get(c)?.kind !== '中核市') throw new Error(`中核市が団体コード表にない: ${c}`);
+  const kinds = new Map<string, string>();
   for (const { code, prefecture, name, kind } of lists.flat()) {
-    const old = out.get(code);
-    if (old && (old.prefecture !== prefecture || old.name !== name || old.kind !== kind)) throw new Error(`版で団体の名前か区分が違う: ${code}`);
-    out.set(code, { code, prefecture, name, kind });
+    const g = out.get(code);
+    if (!g || g.prefecture !== prefecture || g.name !== name) throw new Error(`団体コード表と名前が違う: ${code} ${prefecture}${name}`);
+    if (core.has(code) && kind !== '中核市') throw new Error(`中核市の区分が違う: ${code}`);
+    if ((kinds.get(code) ?? kind) !== kind) throw new Error(`版で区分が違う: ${code}`);
+    kinds.set(code, kind);
+    g.kind = kind;
   }
   return [...out.values()].sort((a, b) => (a.code < b.code ? -1 : 1));
 }
