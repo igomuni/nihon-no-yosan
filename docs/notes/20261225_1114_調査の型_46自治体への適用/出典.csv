@@ -1,12 +1,47 @@
 出典番号,団体コード,取得元の種類,題名,URL,確かさ,確かめた日
 Z1,,国の一覧・報告,特定移行支援システムの一覧（2026-03-31）,datasets/local-gov-standardization/remaining-systems.csv,原本で確認,2026-12-25
 Z2,,計画・調達の資料,契約の一覧（自分たちで市の公表から作った表。各行に市の資料のURLがある）,docs/notes/20261225_1116_契約の一覧_団体コードと決め方と出典つき.csv,原本で確認,2026-12-25
+NG1,231002,予算・決算,2025年度 一般会計予算に関する説明書（PDFの124・126・128・132・152頁）,https://www.city.nagoya.jp/_res/projects/default_project/_page_/001/032/007/r7ippannmeisai.pdf,原本で確認,2026-12-25
+NG2,231002,予算・決算,2025年度 決算審査意見書（PDFの57・61頁）,https://www.city.nagoya.jp/_res/projects/default_project/_page_/001/054/652/r7ippan.pdf,原本で確認,2026-12-25
+NG3,231002,議会の会議録,2025-03-13 委員会,https://ssp.kaigiroku.net/tenant/nagoya/MinuteView.html?tenant_id=207&council_id=639&schedule_id=7,会議録の横断検索で本文を読んだ,2026-12-25
+NG4,231002,議会の会議録,2025-09-24 委員会,https://ssp.kaigiroku.net/tenant/nagoya/MinuteView.html?tenant_id=207&council_id=647&schedule_id=20,会議録の横断検索で本文を読んだ,2026-12-25
+NG5,231002,議会の会議録,2025-10-08 財政福祉委員会,https://ssp.kaigiroku.net/tenant/nagoya/MinuteView.html?tenant_id=207&council_id=653&schedule_id=28,会議録の横断検索で本文を読んだ,2026-12-25
+NG6,231002,議会の会議録,2025-12-26 委員会,https://ssp.kaigiroku.net/tenant/nagoya/MinuteView.html?tenant_id=207&council_id=653&schedule_id=35,会議録の横断検索で本文を読んだ,2026-12-25
+NG7,231002,計画・調達の資料,生活保護システムの情報提供依頼（2026-06-30）,https://www.city.nagoya.jp/jigyou/nyusatsu/1014207/1051097.html,前のメモから（この作業では読み直していない）,2026-12-25
+YK1,141003,予算・決算,2025年度 歳入決算事項別明細書（Excel、一般会計）,https://www.city.yokohama.lg.jp/city-info/zaisei/jokyo/ketu/R07ketu.files/R7kessan-sainyu.XLSX,原本で確認,2026-12-25
+YK2,141003,予算・決算,2024年度 歳入決算事項別明細書（Excel、一般会計）,https://www.city.yokohama.lg.jp/city-info/zaisei/jokyo/ketu/R06ketu.files/R6kessan-sainyu.XLSX,原本で確認,2026-12-25
+YK3,141003,予算・決算,2025年度 主要事業の予算執行実績報告（PDFの36頁）,https://www.city.yokohama.lg.jp/city-info/zaisei/jokyo/ketu/R07ketu.files/0038_20261021.pdf,原本で確認,2026-12-25
+YK4,141003,予算・決算,2026年度 デジタル統括本部 予算の概要,https://www.city.yokohama.lg.jp/city-info/yokohamashi/org/digital/yosan/r8yosangaiyou.files/0005_20260126.pdf,前のメモから（この作業では読み直していない）,2026-12-25
+YK5,141003,議会の会議録,2026-03-10 委員会,http://giji.city.yokohama.lg.jp/tenant/yokohama/MinuteView.html?tenant_id=20&council_id=1040&schedule_id=15,会議録の横断検索で本文を読んだ,2026-12-25
+YK6,141003,議会の会議録,2026-06-02 基本計画特別委員会 総務分科会,http://giji.city.yokohama.lg.jp/tenant/yokohama/MinuteView.html?tenant_id=20&council_id=1051&schedule_id=5,会議録の横断検索で本文を読んだ,2026-12-25
+OS1,271004,予算・決算,2026年度 市民局 予算事業一覧,https://www.city.osaka.lg.jp/shimin/cmsfiles/contents/0000668/668124/02--itiran.xlsx,原本で確認,2026-12-25
+OS2,271004,予算・決算,2026年度 教育委員会事務局 予算事業一覧,https://www.city.osaka.lg.jp/kyoiku/cmsfiles/contents/0000672/672574/08yosanjigyoichiran.xlsx,原本で確認,2026-12-25
+OS3,271004,予算・決算,2026年度 福祉局（一般会計）予算事業一覧,https://www.city.osaka.lg.jp/fukushi/cmsfiles/contents/0000673/673254/R8_ippan_itiran0219.xlsx,原本で確認,2026-12-25
+OS4,271004,予算・決算,2026年度 福祉局（国民健康保険）予算事業一覧,https://www.city.osaka.lg.jp/fukushi/cmsfiles/contents/0000673/673254/R8_kokuho_itiran0219.xlsx,原本で確認,2026-12-25
+OS5,271004,予算・決算,2026年度 福祉局（介護保険）予算事業一覧,https://www.city.osaka.lg.jp/fukushi/cmsfiles/contents/0000673/673254/R8_kaigo_itiran0219.xlsx,原本で確認,2026-12-25
+OS6,271004,予算・決算,2026年度 こども青少年局 予算事業一覧,https://www.city.osaka.lg.jp/kodomo/cmsfiles/contents/0000667/667565/R8ippann.xlsx,原本で確認,2026-12-25
+OS7,271004,予算・決算,2026年度 デジタル統括室 予算事業一覧,https://www.city.osaka.lg.jp/ictsenryakushitsu/cmsfiles/contents/0000673/673138/01cost.xlsx,原本で確認,2026-12-25
+OS8,271004,予算・決算,2026年度 健康局 予算事業一覧,https://www.city.osaka.lg.jp/kenko/cmsfiles/contents/0000673/673343/r8yosan.xlsx,原本で確認,2026-12-25
+OS9,271004,予算・決算,2026年度 行政委員会事務局 予算事業一覧,https://www.city.osaka.lg.jp/gyouseiiinkai/cmsfiles/contents/0000673/673127/r8_yosanzigyouitiran.xlsx,原本で確認,2026-12-25
+OS10,271004,予算・決算,2026年度 財政局 予算事業一覧,https://www.city.osaka.lg.jp/zaisei/cmsfiles/contents/0000673/673244/yosanzigyou.xlsx,原本で確認,2026-12-25
+OS11,271004,予算・決算,2026年度 市民局 歳入予算一覧,https://www.city.osaka.lg.jp/shimin/cmsfiles/contents/0000673/673386/02-02sainyuuitiran.xlsx,原本で確認,2026-12-25
+OS12,271004,予算・決算,2026年度 教育委員会事務局 歳入予算一覧,https://www.city.osaka.lg.jp/kyoiku/cmsfiles/contents/0000673/673092/08sainyu.xlsx,原本で確認,2026-12-25
+OS13,271004,予算・決算,2026年度 デジタル統括室 歳入予算一覧（「R8予算」のシート）,https://www.city.osaka.lg.jp/ictsenryakushitsu/cmsfiles/contents/0000673/673139/02benefit.xlsx,原本で確認,2026-12-25
+OS14,271004,議会の会議録,2024-02-21 大都市・税財政制度特別委員会,https://ssp.kaigiroku.net/tenant/cityosaka/MinuteView.html?tenant_id=357&council_id=3555&schedule_id=2,会議録の横断検索で本文を読んだ,2026-12-25
+OS15,271004,議会の会議録,2026-03-10 財政総務委員会,https://ssp.kaigiroku.net/tenant/cityosaka/MinuteView.html?tenant_id=357&council_id=3710&schedule_id=3,会議録の横断検索で本文を読んだ,2026-12-25
 TA1,372013,予算・決算,2025年度 当初予算の説明書（PDFの123〜137・365・413・439頁）,https://www.city.takamatsu.kagawa.jp/kurashi/shinotorikumi/zaisei/katei/r7/2025yosanhensei.files/R07_04setsumeisyo.pdf,原本で確認,2026-12-25
 TA2,372013,予算・決算,2026年度 当初予算の説明書（PDFの125・449頁）,https://www.city.takamatsu.kagawa.jp/kurashi/shinotorikumi/zaisei/katei/r8/2026yosanhensei.files/R08_04setsumeisyo.pdf,原本で確認,2026-12-25
 TA3,372013,議会の会議録,2025-09-16 本会議,https://ssp.kaigiroku.net/tenant/takamatsu/MinuteView.html?tenant_id=561&council_id=2345&schedule_id=5,会議録の横断検索で本文を読んだ,2026-12-25
 TA4,372013,議会の会議録,2026-03-23 総務常任委員会,https://ssp.kaigiroku.net/tenant/takamatsu/MinuteView.html?tenant_id=561&council_id=2457&schedule_id=1,会議録の横断検索で本文を読んだ,2026-12-25
 TA5,372013,予算・決算,2025年度 決算の事項別明細書,https://www.city.takamatsu.kagawa.jp/kurashi/shinotorikumi/zaisei/jijo/1.files/R8.pdf,原本で確認,2026-12-25
 TA6,372013,予算・決算,2025年度 3月補正の議案書（PDFの57・183頁）,https://www.city.takamatsu.kagawa.jp/kurashi/shinotorikumi/zaisei/katei/r7/2025yosanhensei.files/2026-3-giansho.pdf,原本で確認,2026-12-25
+MY1,382019,予算・決算,2025年度 一般会計予算説明書（PDFの34・35・36・41・42頁）,https://www.city.matsuyama.ehime.jp/shisei/zaisei/yosan/14591120250213.files/02_R7_yosansetsumei_ippan.pdf,原本で確認,2026-12-25
+MY2,382019,予算・決算,2026年度 一般会計予算説明書（PDFの34・35・39頁）,https://www.city.matsuyama.ehime.jp/shisei/zaisei/yosan/R8tousyo.files/02_R8_yosansetsumei_ippan.pdf,原本で確認,2026-12-25
+MY3,382019,予算・決算,2026年度 当初予算書（PDFの13頁）,https://www.city.matsuyama.ehime.jp/shisei/zaisei/yosan/R8tousyo.files/01_R8_yosan.pdf,原本で確認,2026-12-25
+MY4,382019,議会の会議録,2026-03-16 総務理財委員会,https://ssp.kaigiroku.net/tenant/matsuyama/MinuteView.html?tenant_id=279&council_id=1762&schedule_id=1,会議録の横断検索で本文を読んだ,2026-12-25
+MY5,382019,議会の会議録,2025-03-18 委員会,https://ssp.kaigiroku.net/tenant/matsuyama/MinuteView.html?tenant_id=279&council_id=1678&schedule_id=1,会議録の横断検索で本文を読んだ,2026-12-25
+MY6,382019,議会の会議録,2024-12-06 本会議,https://ssp.kaigiroku.net/tenant/matsuyama/MinuteView.html?tenant_id=279&council_id=1645&schedule_id=4,会議録の横断検索で本文を読んだ,2026-12-25
+MY7,382019,議会の会議録,2026-03-09 委員会,https://ssp.kaigiroku.net/tenant/matsuyama/MinuteView.html?tenant_id=279&council_id=1756&schedule_id=1,会議録の横断検索で本文を読んだ,2026-12-25
 MO1,032018,予算・決算,2025年度 事項別明細書（PDFの99・111頁。画像を目で読んだ）,https://www.city.morioka.iwate.jp/_res/projects/default_project/_page_/001/059/833/R7zikoubetu.PDF,原本で確認,2026-12-25
 MO2,032018,予算・決算,2026年度 予算に関する説明書（PDFの103・113頁。画像を目で読んだ）,https://www.city.morioka.iwate.jp/_res/projects/default_project/_page_/001/056/174/R8yosansetsumeisyo.pdf,原本で確認,2026-12-25
 MO3,032018,予算・決算,2025年度 予算に関する説明書（PDFの55・174頁）,https://www.city.morioka.iwate.jp/_res/projects/default_project/_page_/001/054/807/R7yosansetsumeisyo.pdf,原本で確認,2026-12-25
