@@ -1,6 +1,20 @@
 出典番号,団体コード,取得元の種類,題名,URL,確かさ,確かめた日
 Z1,,国の一覧・報告,特定移行支援システムの一覧（2026-03-31）,datasets/local-gov-standardization/remaining-systems.csv,原本で確認,2026-12-25
 Z2,,計画・調達の資料,契約の一覧（自分たちで市の公表から作った表。各行に市の資料のURLがある）,docs/notes/20261225_1116_契約の一覧_団体コードと決め方と出典つき.csv,原本で確認,2026-12-25
+SQ1,122122,予算・決算,2025年度 主要施策の成果の説明書（PDFの55〜57・151頁）,https://www.city.sakura.lg.jp/material/files/group/3/syuyousesaku.pdf,原本で確認,2026-12-25
+SQ2,122122,予算・決算,2024年度 主要施策の成果の説明書（PDFの60〜62・166頁）,https://www.city.sakura.lg.jp/material/files/group/3/shuyousesaku_R6.pdf,原本で確認,2026-12-25
+SQ3,122122,予算・決算,2026年度 一般会計補正予算書 第5号（PDFの40・41頁。画像を目で読んだ）,https://www.city.sakura.lg.jp/material/files/group/9/05.pdf,原本で確認,2026-12-25
+SQ4,122122,議会の会議録,2025-06-10 本会議,"https://sakurashigikai.gijiroku.com/voices/cgi/voiweb.exe?ACT=100&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2025&TYY=2025&TITL_SUBT=%97%DF%98a%81@%82V%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E10%93%FA-03%8D%86&FINO=1942&FINOS=1982%2C1983%2C1987%2C1989%2C1990%2C1991%2C1997%2C1998%2C1956%2C1957%2C1962%2C1964%2C1965%2C1966%2C1975%2C1976%2C1934%2C1935%2C1940%2C1942%2C1943%2C1944%2C1949%2C1950%2C1901%2C1902%2C1905%2C1906%2C1907%2C1908%2C1917%2C1918&PAGE=1&HIT=32&AHIT=-1&YEAR=2025",会議録の横断検索で本文を読んだ,2026-12-25
+SQ5,122122,議会の会議録,2026-09-24 本会議,"https://sakurashigikai.gijiroku.com/voices/cgi/voiweb.exe?ACT=100&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82W%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E24%93%FA-06%8D%86&FINO=2065&FINOS=2059%2C2060%2C2061%2C2062%2C2063%2C2064%2C2065%2C2066%2C2038%2C2039%2C2045%2C2046%2C2047%2C2048%2C2053%2C2054%2C2003%2C2004%2C2009%2C2010%2C2011%2C2012%2C2022%2C2023&PAGE=1&HIT=24&AHIT=-1&YEAR=2026",会議録の横断検索で本文を読んだ,2026-12-25
+SQ6,122122,議会の会議録,2026-03-16 予算審査特別委員会,"https://sakurashigikai.gijiroku.com/voices/cgi/voiweb.exe?ACT=100&KENSAKU=1&SORT=0&KTYP=0,1,2,3&KGTP=3&FYY=2026&TYY=2026&TITL=%97%5C%8EZ%90R%8D%B8%93%C1%95%CA&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82Q%8C%8E%92%E8%97%E1%89%EF%97%5C%8EZ%90R%8D%B8%93%C1%95%CA%88%CF%88%F5%89%EF%81%7C03%8C%8E16%93%FA-01%8D%86&FINO=2008&FINOS=2003%2C2008%2C2009%2C2010%2C2011&PAGE=1&HIT=5&AHIT=-1&YEAR=2026",会議録の横断検索で本文を読んだ,2026-12-25
+SQ7,122122,議会の会議録,2025-03-19 予算審査特別委員会,"https://sakurashigikai.gijiroku.com/voices/cgi/voiweb.exe?ACT=100&KENSAKU=1&SORT=0&KTYP=0,1,2,3&KGTP=3&FYY=2025&TYY=2025&TITL=%97%5C%8EZ%90R%8D%B8%93%C1%95%CA&TITL_SUBT=%97%DF%98a%81@%82V%94N%81@%82Q%8C%8E%92%E8%97%E1%89%EF%97%5C%8EZ%90R%8D%B8%93%C1%95%CA%88%CF%88%F5%89%EF%81%7C03%8C%8E19%93%FA-01%8D%86&FINO=1915&FINOS=1903%2C1913%2C1914%2C1915%2C1916&PAGE=1&HIT=5&AHIT=-1&YEAR=2025",会議録の横断検索で本文を読んだ,2026-12-25
+SQ8,122122,随意契約の公表,随意契約の公表,https://www.city.sakura.lg.jp/soshiki/keiyakukensaka/157/2687.html,原本で確認,2026-12-25
+UW1,382035,予算・決算,2025年度 3月補正 一般会計補正予算書 第7号（PDFの9・10・53・58頁）,https://www.city.uwajima.ehime.jp/uploaded/attachment/65557.pdf,原本で確認,2026-12-25
+UW2,382035,予算・決算,2026年度 一般会計予算書（PDFの79・101頁）,https://www.city.uwajima.ehime.jp/uploaded/attachment/65566.pdf,原本で確認,2026-12-25
+UW3,382035,予算・決算,2025年度 一般会計予算書（PDFの78・100頁）,https://www.city.uwajima.ehime.jp/uploaded/attachment/59585.pdf,原本で確認,2026-12-25
+UW4,382035,予算・決算,2024年度 当初予算の説明資料（PDFの51頁）,https://www.city.uwajima.ehime.jp/uploaded/attachment/53554.pdf,原本で確認,2026-12-25
+UW5,382035,計画・調達の資料,市のページ「ガバメントクラウドでの運用開始」,https://www.city.uwajima.ehime.jp/soshiki/48/gov-cloud.html,会議録の横断検索で本文を読んだ,2026-12-25
+UW6,382035,随意契約の公表,特定随意契約の公表,https://www.city.uwajima.ehime.jp/site/buppinsub/tokuteikouhyou.html,原本で確認,2026-12-25
 KW1,113468,予算・決算,2025年度 一般会計決算書（PDFの25・59・61・95頁）,https://www.town.kawajima.saitama.jp/secure/15622/R7_ippannkessann.pdf,原本で確認,2026-12-25
 KW2,113468,予算・決算,2024年度 一般会計決算書（PDFの27・59・89頁）,https://www.town.kawajima.saitama.jp/secure/2124/R6_kessannippann.pdf,原本で確認,2026-12-25
 KW3,113468,議会の会議録,2025-03-14 本会議,https://ssp.kaigiroku.net/tenant/kawajima/MinuteView.html?tenant_id=175&council_id=113&schedule_id=5,会議録の横断検索で本文を読んだ,2026-12-25
@@ -79,6 +93,16 @@ MB2,252140,予算・決算,2025年度 一般会計決算書（PDFの23頁）,htt
 MB3,252140,議会の会議録,2026-03-02 総務産業建設の常任委員会・分科会,http://www.kensakusystem.jp/maibara/cgi-bin3/ResultFrame.exe?Code=jlhz8s3nmny7ms85hx&fileName=R080302B14&startPos=0,会議録の横断検索で本文を読んだ,2026-12-25
 MB4,252140,議会の会議録,2025-03-03 総務産業建設の常任委員会・分科会,http://www.kensakusystem.jp/maibara/cgi-bin3/ResultFrame.exe?Code=jlhz8s3nmny7ms85hx&fileName=R070303B14&startPos=0,会議録の横断検索で本文を読んだ,2026-12-25
 MB5,252140,議会の会議録,2024-06-18 総務産業建設の常任委員会・分科会,http://www.kensakusystem.jp/maibara/cgi-bin3/ResultFrame.exe?Code=jlhz8s3nmny7ms85hx&fileName=R060618B14&startPos=0,会議録の横断検索で本文を読んだ,2026-12-25
+KO1,112178,予算・決算,2025年度 一般会計予算書（PDFの40・106・108頁）,https://www.city.kounosu.saitama.jp/uploaded/attachment/20868.pdf,原本で確認,2026-12-25
+KO2,112178,予算・決算,2026年度 一般会計予算書（PDFの109頁）,https://www.city.kounosu.saitama.jp/uploaded/attachment/25855.pdf,原本で確認,2026-12-25
+KO3,112178,議会の会議録,2026-09-15 本会議,https://ssp.kaigiroku.net/tenant/kounosu/MinuteView.html?tenant_id=85&council_id=433&schedule_id=5,会議録の横断検索で本文を読んだ,2026-12-25
+KO4,112178,議会の会議録,2026-09-25 本会議（委員長の報告）,https://ssp.kaigiroku.net/tenant/kounosu/MinuteView.html?tenant_id=85&council_id=433&schedule_id=8,会議録の横断検索で本文を読んだ,2026-12-25
+KO5,112178,随意契約の公表,特定随意契約と、プロポーザルの選定結果の公表,https://www.city.kounosu.saitama.jp/site/nyusatsukeiyaku/3445.html,原本で確認,2026-12-25
+CS1,082279,議会の会議録,2026-09-02 本会議（決算の説明）,https://ssp.kaigiroku.net/tenant/chikusei/MinuteView.html?tenant_id=29&council_id=455&schedule_id=2,会議録の横断検索で本文を読んだ,2026-12-25
+CS2,082279,議会の会議録,2025-12-03 本会議（議案第82号の説明）,https://ssp.kaigiroku.net/tenant/chikusei/MinuteView.html?tenant_id=29&council_id=439&schedule_id=2,会議録の横断検索で本文を読んだ,2026-12-25
+CS3,082279,予算・決算,2026年度 予算の概要（PDFの2頁）,https://www.city.chikusei.lg.jp/data/doc/1772173613_doc_47_0.pdf,原本で確認,2026-12-25
+CS4,082279,予算・決算,2026年度 一般会計予算書（PDFの68頁）,https://www.city.chikusei.lg.jp/data/doc/1772173617_doc_47_0.pdf,原本で確認,2026-12-25
+CS5,082279,入札結果,2026年度 入札結果の公表,https://www.city.chikusei.lg.jp/jigyousha/nyusatu-city/nyusatu-kekka/page013658.html,原本で確認,2026-12-25
 EB1,142158,予算・決算,2025年度 決算書（PDFの61・69・71頁）,https://www.city.ebina.kanagawa.jp/_res/projects/default_project/_page_/001/003/918/07kessan.pdf,原本で確認,2026-12-25
 EB2,142158,予算・決算,2024年度 決算書（PDFの59頁）,https://www.city.ebina.kanagawa.jp/_res/projects/default_project/_page_/001/003/918/06_01.pdf,原本で確認,2026-12-25
 EB3,142158,予算・決算,2026年度 予算書（PDFの101頁）,https://www.city.ebina.kanagawa.jp/_res/projects/default_project/_page_/001/003/917/R8yosan.pdf,原本で確認,2026-12-25
