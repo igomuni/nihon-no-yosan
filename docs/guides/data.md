@@ -31,6 +31,10 @@ RS システムの CSV より前（2014〜2023 年度版）の行政事業レビ
 
 画面「調達を観る」のデータ。調達ポータルの落札実績オープンデータ（全件データ）の zip を、`data/download/p-portal/` に原本のまま置き（git に入れない）、URL と SHA-256 を `manifest.json` に書く。zip を展開した CSV と manifest を、データセット `p-portal-v0`（`data/dataset/p-portal-v0/`。GitHub Releases の `dataset-p-portal-v0`）にする。画面用の JSON は `npm run build:data` が作る。作り方・検査・限界は `docs/guides/procurement.md`、配り方は `docs/guides/web-publish.md`。利用条件は `datasets/terms.json` の `p-portal.go.jp`（`gov-terms-2.0`）。
 
+## 自治体の標準化（小さい表）
+
+自治体の基幹業務システムの標準化で残る業務の、全国の表。デジタル庁と総務省の Excel から作り、CSV を `datasets/local-gov-standardization/` に置く（約 340 KB なので git に入れる）。列・作り方・読み方の注意は `docs/guides/local-gov-standardization.md`。利用条件は `datasets/terms.json` の `digital.go.jp` と `soumu.go.jp`（`pdl1.0`）。画面は読まない。
+
 ## 公開の関門
 
 データセットは、各出典（行政事業レビューシステム、財務省、各府省、国会・裁判所）の利用条件と出典表記を確かめるまで公開しない（下の「出典の利用条件」）。原本そのもの（PDF・zip）は再配布しない。
