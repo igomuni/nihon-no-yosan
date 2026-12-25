@@ -1,0 +1,35 @@
+団体コード,団体名,市区町村の年度,決算の額_円,額の注,出典,RSの2026年度版との比較
+262013,福知山市,2023,23027000,千円単位。評価シートの行を足した,https://www.city.fukuchiyama.lg.jp/soshiki/9/68375.html,RSに名前なし（「その他」）
+113816,美里町（埼玉県）,2023,2981000,決算,前の調査の表（docs/notes の「調査の型」の 費用.csv）,RSに名前なし（「その他」）
+112330,北本市,2023,2640000,円単位。翌年度に受け入れ,https://www.city.kitamoto.lg.jp/material/files/group/13/R6gyouseihoukokusyo.pdf#page=77,RSに名前なし（「その他」）
+141003,横浜市,2024,2601334000,円単位。一般会計の6か所を足した,https://www.city.yokohama.lg.jp/city-info/zaisei/jokyo/ketu/R06ketu.files/R6kessan-sainyu.XLSX,一致
+111007,さいたま市,2024,2326729000,円単位,https://www.city.saitama.lg.jp/006/007/011/002/p124022_d/fil/gyouseihoukokusyo.pdf#page=25,一致
+131091,品川区,2024,1260289000,決算,前の調査の表（docs/notes の「調査の型」の 費用.csv）,一致
+131121,世田谷区,2024,982777000,千円単位,https://www.city.setagaya.lg.jp/documents/27803/3.pdf#page=30,RSに名前なし（「その他」）
+141500,相模原市,2024,898682000,円単位。一般会計,https://www.city.sagamihara.kanagawa.jp/_res/projects/default_project/_page_/001/003/979/r06/ippan_kaikei.pdf#page=28,RSに名前なし（「その他」）
+122041,船橋市,2024,821335000,円単位。4つの会計を足した,https://www.city.funabashi.lg.jp/shisei/zaisei/002/p140636_d/fil/kessansho06.pdf#page=43,RSに名前なし（「その他」）
+272108,枚方市,2024,431780000,千円単位。一般会計の1か所だけ確認,https://www.city.hirakata.osaka.jp/cmsfiles/contents/0000052/52610/kessanngaiyousetsumeisyo(R6).pdf#page=52,RSに名前なし（「その他」）
+262013,福知山市,2024,120781000,千円単位。評価シートの行を足した,https://www.city.fukuchiyama.lg.jp/soshiki/9/79012.html,RSに名前なし（「その他」）
+112330,北本市,2024,83790000,円単位。翌年度に受け入れ,https://www.city.kitamoto.lg.jp/material/files/group/13/R7gyouseihoukokusyo.pdf#page=75,RSに名前なし（「その他」）
+113816,美里町（埼玉県）,2024,33704000,決算,前の調査の表（docs/notes の「調査の型」の 費用.csv）,RSに名前なし（「その他」）
+142158,海老名市,2024,31757000,円単位,https://www.city.ebina.kanagawa.jp/_res/projects/default_project/_page_/001/003/918/06_01.pdf#page=59,RSに名前なし（「その他」）
+252140,米原市,2024,29640000,円単位。一般会計,https://www.city.maibara.lg.jp/material/files/group/8/ippannkaikei.pdf#page=25,RSに名前なし（「その他」）
+113468,川島町,2024,5379000,円単位。一般会計,https://www.town.kawajima.saitama.jp/secure/2124/R6_kessannippann.pdf#page=27,RSに名前なし（「その他」）
+082163,笠間市,2024,2112000,円単位,https://www.city.kasama.lg.jp/data/doc/1758246407_doc_20_0.pdf#page=39,RSに名前なし（「その他」）
+141003,横浜市,2025,6936973400,円単位。一般会計の6か所を足した,https://www.city.yokohama.lg.jp/city-info/zaisei/jokyo/ketu/R07ketu.files/R7kessan-sainyu.XLSX,比べる版なし（2027年度版を待つ）
+111007,さいたま市,2025,2442046000,円単位,https://www.city.saitama.lg.jp/006/007/011/002/p133311_d/fil/gyouseihoukokusyo.pdf#page=27,比べる版なし（2027年度版を待つ）
+122041,船橋市,2025,1312669000,円単位。4つの会計を足した,https://www.city.funabashi.lg.jp/shisei/zaisei/002/p150677_d/fil/kessansho07.pdf#page=43,比べる版なし（2027年度版を待つ）
+131091,品川区,2025,1205191000,決算,前の調査の表（docs/notes の「調査の型」の 費用.csv）,比べる版なし（2027年度版を待つ）
+131237,江戸川区,2025,1119505000,決算,前の調査の表（docs/notes の「調査の型」の 費用.csv）,比べる版なし（2027年度版を待つ）
+272108,枚方市,2025,1007826000,千円単位。一般会計の1か所だけ確認,https://www.city.hirakata.osaka.jp/cmsfiles/contents/0000054/54258/kessanngaiyousetsumeisyo(R7).pdf#page=52,比べる版なし（2027年度版を待つ）
+141500,相模原市,2025,937208000,円単位。一般会計,https://www.city.sagamihara.kanagawa.jp/_res/projects/default_project/_page_/001/003/979/r07/ippan_kaikei.pdf#page=28,比べる版なし（2027年度版を待つ）
+032018,盛岡市,2025,414775000,決算,前の調査の表（docs/notes の「調査の型」の 費用.csv）,比べる版なし（2027年度版を待つ）
+112330,北本市,2025,296501000,円単位,https://www.city.kitamoto.lg.jp/material/files/group/13/R7gyouseihoukokusyo.pdf#page=77,比べる版なし（2027年度版を待つ）
+131121,世田谷区,2025,216063000,千円単位,https://www.city.setagaya.lg.jp/documents/35693/3yosannosikkojisseki.pdf#page=22,比べる版なし（2027年度版を待つ）
+202070,須坂市,2025,161250000,決算,前の調査の表（docs/notes の「調査の型」の 費用.csv）,比べる版なし（2027年度版を待つ）
+082163,笠間市,2025,157907000,円単位,https://www.city.kasama.lg.jp/data/doc/1789705429_doc_20_0.pdf#page=40,比べる版なし（2027年度版を待つ）
+262013,福知山市,2025,140566000,千円単位。評価シートの行を足した,https://www.city.fukuchiyama.lg.jp/soshiki/9/88435.html,比べる版なし（2027年度版を待つ）
+252140,米原市,2025,127605000,円単位。一般会計,https://www.city.maibara.lg.jp/material/files/group/8/R7k_01_ippan.pdf#page=23,比べる版なし（2027年度版を待つ）
+142158,海老名市,2025,86088000,"円単位。現年度分42,888,800円と繰越分43,199,200円",https://www.city.ebina.kanagawa.jp/_res/projects/default_project/_page_/001/003/918/07kessan.pdf#page=61,比べる版なし（2027年度版を待つ）
+113468,川島町,2025,74141000,円単位。一般会計,https://www.town.kawajima.saitama.jp/secure/15622/R7_ippannkessann.pdf#page=25,比べる版なし（2027年度版を待つ）
+113816,美里町（埼玉県）,2025,6358000,決算,前の調査の表（docs/notes の「調査の型」の 費用.csv）,比べる版なし（2027年度版を待つ）
