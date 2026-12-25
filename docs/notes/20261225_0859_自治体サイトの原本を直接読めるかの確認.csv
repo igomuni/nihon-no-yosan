@@ -1,76 +1,76 @@
-﻿自治体,ドメイン,置いてあるもの,結果,注,確かめた日
-名古屋市,www.city.nagoya.jp,公式サイト,読める,,2026-12-25
-横浜市,www.city.yokohama.lg.jp,公式サイト,読める,,2026-12-25
-大阪市,www.city.osaka.lg.jp,公式サイト,読める,ときどき 408 が返る。間を空けてやり直すと読める,2026-12-25
-神戸市,www.city.kobe.lg.jp,公式サイト,読める,,2026-12-25
-札幌市,www.city.sapporo.jp,公式サイト,読める,,2026-12-25
-川崎市,www.city.kawasaki.jp,公式サイト,読める,,2026-12-25
-さいたま市,www.city.saitama.lg.jp,公式サイト,読める,,2026-12-25
-倉敷市,www.city.kurashiki.okayama.jp,公式サイト,一部は人が開く,ページは読める。/_res/ の下の PDF・Excel・Word は robots.txt が断っている,2026-12-25
-高松市,www.city.takamatsu.kagawa.jp,公式サイト,読める,,2026-12-25
-松山市,www.city.matsuyama.ehime.jp,公式サイト,読める,,2026-12-25
-盛岡市,www.city.morioka.iwate.jp,公式サイト,読める,,2026-12-25
-佐倉市,www.city.sakura.lg.jp,公式サイト,読める,,2026-12-25
-宇和島市,www.city.uwajima.ehime.jp,公式サイト,読める,,2026-12-25
-須坂市,www.city.suzaka.nagano.jp,公式サイト,読める,,2026-12-25
-川島町,www.town.kawajima.saitama.jp,公式サイト,読める,,2026-12-25
-美里町,www.town.saitama-misato.lg.jp,公式サイト,読める,,2026-12-25
-笠置町,www.town.kasagi.lg.jp,公式サイト,読める,,2026-12-25
-仙台市,www.city.sendai.jp,公式サイト,読める,,2026-12-25
-千葉市,www.city.chiba.jp,公式サイト,読める,,2026-12-25
-相模原市,www.city.sagamihara.kanagawa.jp,公式サイト,読める,,2026-12-25
-新潟市,www.city.niigata.lg.jp,公式サイト,読める,,2026-12-25
-静岡市,www.city.shizuoka.lg.jp,公式サイト,読める,,2026-12-25
-浜松市,www.city.hamamatsu.shizuoka.jp,公式サイト,読める,,2026-12-25
-京都市,www.city.kyoto.lg.jp,公式サイト,読める,ページだけ確かめた。資料の多くは www2 の側にある,2026-12-25
-堺市,www.city.sakai.lg.jp,公式サイト,読める,ときどき 408 が返る,2026-12-25
-岡山市,www.city.okayama.jp,公式サイト,読める,,2026-12-25
-広島市,www.city.hiroshima.lg.jp,公式サイト,読める,,2026-12-25
-北九州市,www.city.kitakyushu.lg.jp,公式サイト,読める,,2026-12-25
-福岡市,www.city.fukuoka.lg.jp,公式サイト,読める,,2026-12-25
-熊本市,www.city.kumamoto.jp,公式サイト,読める,,2026-12-25
-鹿児島市,www.city.kagoshima.lg.jp,公式サイト,読める,,2026-12-25
-宇都宮市,www.city.utsunomiya.lg.jp,公式サイト,読める,,2026-12-25
-江戸川区,www.city.edogawa.tokyo.jp,公式サイト,読める,,2026-12-25
-品川区,www.city.shinagawa.tokyo.jp,公式サイト,読める,,2026-12-25
-世田谷区,www.city.setagaya.lg.jp,公式サイト,読める,,2026-12-25
-船橋市,www.city.funabashi.lg.jp,公式サイト,読める,,2026-12-25
-大洲市,www.city.ozu.ehime.jp,公式サイト,読める,,2026-12-25
-西予市,www.city.seiyo.ehime.jp,公式サイト,読める,,2026-12-25
-鬼北町,www.town.kihoku.ehime.jp,公式サイト,読める,,2026-12-25
-寄居町,www.town.yorii.saitama.jp,公式サイト,読める,,2026-12-25
-笠間市,www.city.kasama.lg.jp,公式サイト,読める,,2026-12-25
-苫小牧市,www.city.tomakomai.hokkaido.jp,公式サイト,読める,,2026-12-25
-北本市,www.city.kitamoto.lg.jp,公式サイト,読める,,2026-12-25
-桜井市,www.city.sakurai.lg.jp,公式サイト,読める,,2026-12-25
-唐津市,www.city.karatsu.lg.jp,公式サイト,読める,,2026-12-25
-米原市,www.city.maibara.lg.jp,公式サイト,読める,,2026-12-25
-鴻巣市,www.city.kounosu.saitama.jp,公式サイト,読める,,2026-12-25
-山梨市,www.city.yamanashi.yamanashi.jp,公式サイト,読めない,どのアドレスも 404 で、中身の無い画面が返る。理由は未確認,2026-12-25
-筑西市,www.city.chikusei.lg.jp,公式サイト,読める,,2026-12-25
-海老名市,www.city.ebina.kanagawa.jp,公式サイト,読める,,2026-12-25
-京都市,www2.city.kyoto.lg.jp,契約・公報,読める,,2026-12-25
-京都市,www2.nyusatsu.city.kyoto.lg.jp,契約・公報,読める,入札の結果の一覧は読める。メモが引用した案件ごとの PDF は 404,2026-12-25
-横浜市,keiyaku.city.yokohama.lg.jp,契約・公報,読める,検索の画面まで確かめた。検索して結果を取り出せるかは未確認,2026-12-25
-横浜市,es.city.yokohama.lg.jp,監査の資料,読めない,接続できない（502）。www の側の同じアドレスは 404,2026-12-25
-横浜市,giji.city.yokohama.lg.jp,会議録,読めない,接続がサイトの側で切れる。会議録は自治体マップで読む,2026-12-25
-名古屋市,www.chotatsu.city.nagoya.jp,契約・公報,読める,検索の画面まで確かめた。検索して結果を取り出せるかは未確認,2026-12-25
-大阪市,www.keiyaku.city.osaka.lg.jp,契約・公報,読めない,接続がサイトの側で切れる,2026-12-25
-神戸市,nyusatsukekka.city.kobe.lg.jp,契約・公報,人が開く,robots.txt が全体を断っている,2026-12-25
-神戸市,www.city.kobe.hyogo.dbsr.jp,会議録,人が開く,robots.txt が入口のほかを断っている。会議録は自治体マップで読む,2026-12-25
-札幌市,www.ppi.city.sapporo.jp,契約・公報,読めない,応答が無く時間切れ,2026-12-25
-札幌市,sapporo.gijiroku.com,会議録,人が開く,robots.txt が本文の置き場（/voices/cgi/）を断っている。会議録は自治体マップで読む,2026-12-25
-川崎市,keiyaku.city.kawasaki.jp,契約・公報,読める,検索の画面まで確かめた。検索して結果を取り出せるかは未確認,2026-12-25
-川崎市,www13.gijiroku.com,会議録,人が開く,robots.txt が本文の置き場（/voices/cgi/）を断っている。会議録は自治体マップで読む,2026-12-25
-岡山市,keiyaku.city.okayama.jp,契約・公報,読める,検索の画面まで確かめた。検索して結果を取り出せるかは未確認,2026-12-25
-広島市,ppi.keiyaku.city.hiroshima.lg.jp,契約・公報,読める,検索の画面まで確かめた。検索して結果を取り出せるかは未確認,2026-12-25
-北九州市,ssl.city.kitakyushu.lg.jp,市の資料（PDF）,読める,,2026-12-25
-北九州市,kitakyushu-city01.viewer.kintoneapp.com,契約・公報,人が開く,robots.txt が全体を断っている,2026-12-25
-福岡市,keiyaku.city.fukuoka.lg.jp,契約・公報,読める,,2026-12-25
-品川区,gikai.city.shinagawa.tokyo.jp,議会の資料,読める,,2026-12-25
-仙台市・盛岡市,www.epi-cloud.fwd.ne.jp,契約・公報（共同利用）,読める,検索の画面まで確かめた。検索して結果を取り出せるかは未確認,2026-12-25
-鴻巣市など埼玉県内,ebidjk2.ebid2.pref.saitama.lg.jp,契約・公報（共同利用）,読める,1 回目は接続が切れ、やり直すと開けた。検索して結果を取り出せるかは未確認,2026-12-25
-佐倉市など千葉県内,www.chiba-ep-bis.supercals.jp,契約・公報（共同利用）,読めない,入札の案内のページは開けるが、入口は別のドメイン（chibaepportal.supercals.jp）へ移る。そちらは許可していない,2026-12-25
-世田谷区など都内,www.e-tokyo.lg.jp,契約・公報（共同利用）,人が開く,robots.txt が入口のほかを断っている,2026-12-25
-海老名市など神奈川県内,ebid-joho.e-kanagawa.lg.jp,契約・公報（共同利用）,読める,検索の画面まで確かめた。検索して結果を取り出せるかは未確認,2026-12-25
-高松市,dennyu.pref.kagawa.lg.jp,契約・公報（共同利用）,読める,検索の画面まで確かめた。検索して結果を取り出せるかは未確認,2026-12-25
+﻿自治体,ドメイン,置いてあるもの,結果,注,確かめた日,パソコンの Chrome,パソコンで確かめた日
+名古屋市,www.city.nagoya.jp,公式サイト,読める,,2026-12-25,,
+横浜市,www.city.yokohama.lg.jp,公式サイト,読める,,2026-12-25,,
+大阪市,www.city.osaka.lg.jp,公式サイト,読める,ときどき 408 が返る。間を空けてやり直すと読める,2026-12-25,,
+神戸市,www.city.kobe.lg.jp,公式サイト,読める,,2026-12-25,,
+札幌市,www.city.sapporo.jp,公式サイト,読める,,2026-12-25,,
+川崎市,www.city.kawasaki.jp,公式サイト,読める,,2026-12-25,,
+さいたま市,www.city.saitama.lg.jp,公式サイト,読める,,2026-12-25,,
+倉敷市,www.city.kurashiki.okayama.jp,公式サイト,一部は人が開く,ページは読める。/_res/ の下の PDF・Excel・Word は robots.txt が断っている,2026-12-25,未確認,
+高松市,www.city.takamatsu.kagawa.jp,公式サイト,読める,,2026-12-25,,
+松山市,www.city.matsuyama.ehime.jp,公式サイト,読める,,2026-12-25,,
+盛岡市,www.city.morioka.iwate.jp,公式サイト,読める,,2026-12-25,,
+佐倉市,www.city.sakura.lg.jp,公式サイト,読める,,2026-12-25,,
+宇和島市,www.city.uwajima.ehime.jp,公式サイト,読める,,2026-12-25,,
+須坂市,www.city.suzaka.nagano.jp,公式サイト,読める,,2026-12-25,,
+川島町,www.town.kawajima.saitama.jp,公式サイト,読める,,2026-12-25,,
+美里町,www.town.saitama-misato.lg.jp,公式サイト,読める,,2026-12-25,,
+笠置町,www.town.kasagi.lg.jp,公式サイト,読める,,2026-12-25,,
+仙台市,www.city.sendai.jp,公式サイト,読める,,2026-12-25,,
+千葉市,www.city.chiba.jp,公式サイト,読める,,2026-12-25,,
+相模原市,www.city.sagamihara.kanagawa.jp,公式サイト,読める,,2026-12-25,,
+新潟市,www.city.niigata.lg.jp,公式サイト,読める,,2026-12-25,,
+静岡市,www.city.shizuoka.lg.jp,公式サイト,読める,,2026-12-25,,
+浜松市,www.city.hamamatsu.shizuoka.jp,公式サイト,読める,,2026-12-25,,
+京都市,www.city.kyoto.lg.jp,公式サイト,読める,ページだけ確かめた。資料の多くは www2 の側にある,2026-12-25,,
+堺市,www.city.sakai.lg.jp,公式サイト,読める,ときどき 408 が返る,2026-12-25,,
+岡山市,www.city.okayama.jp,公式サイト,読める,,2026-12-25,,
+広島市,www.city.hiroshima.lg.jp,公式サイト,読める,,2026-12-25,,
+北九州市,www.city.kitakyushu.lg.jp,公式サイト,読める,,2026-12-25,,
+福岡市,www.city.fukuoka.lg.jp,公式サイト,読める,,2026-12-25,,
+熊本市,www.city.kumamoto.jp,公式サイト,読める,,2026-12-25,,
+鹿児島市,www.city.kagoshima.lg.jp,公式サイト,読める,,2026-12-25,,
+宇都宮市,www.city.utsunomiya.lg.jp,公式サイト,読める,,2026-12-25,,
+江戸川区,www.city.edogawa.tokyo.jp,公式サイト,読める,,2026-12-25,,
+品川区,www.city.shinagawa.tokyo.jp,公式サイト,読める,,2026-12-25,,
+世田谷区,www.city.setagaya.lg.jp,公式サイト,読める,,2026-12-25,,
+船橋市,www.city.funabashi.lg.jp,公式サイト,読める,,2026-12-25,,
+大洲市,www.city.ozu.ehime.jp,公式サイト,読める,,2026-12-25,,
+西予市,www.city.seiyo.ehime.jp,公式サイト,読める,,2026-12-25,,
+鬼北町,www.town.kihoku.ehime.jp,公式サイト,読める,,2026-12-25,,
+寄居町,www.town.yorii.saitama.jp,公式サイト,読める,,2026-12-25,,
+笠間市,www.city.kasama.lg.jp,公式サイト,読める,,2026-12-25,,
+苫小牧市,www.city.tomakomai.hokkaido.jp,公式サイト,読める,,2026-12-25,,
+北本市,www.city.kitamoto.lg.jp,公式サイト,読める,,2026-12-25,,
+桜井市,www.city.sakurai.lg.jp,公式サイト,読める,,2026-12-25,,
+唐津市,www.city.karatsu.lg.jp,公式サイト,読める,,2026-12-25,,
+米原市,www.city.maibara.lg.jp,公式サイト,読める,,2026-12-25,,
+鴻巣市,www.city.kounosu.saitama.jp,公式サイト,読める,,2026-12-25,,
+山梨市,www.city.yamanashi.yamanashi.jp,公式サイト,読めない,どのアドレスも 404 で、中身の無い画面が返る。理由は未確認,2026-12-25,見られる,2026-12-25
+筑西市,www.city.chikusei.lg.jp,公式サイト,読める,,2026-12-25,,
+海老名市,www.city.ebina.kanagawa.jp,公式サイト,読める,,2026-12-25,,
+京都市,www2.city.kyoto.lg.jp,契約・公報,読める,,2026-12-25,,
+京都市,www2.nyusatsu.city.kyoto.lg.jp,契約・公報,読める,入札の結果の一覧は読める。メモが引用した案件ごとの PDF は 404,2026-12-25,,
+横浜市,keiyaku.city.yokohama.lg.jp,契約・公報,読める,検索の画面まで確かめた。検索して結果を取り出せるかは未確認,2026-12-25,,
+横浜市,es.city.yokohama.lg.jp,監査の資料,読めない,接続できない（502）。www の側の同じアドレスは 404,2026-12-25,未確認,
+横浜市,giji.city.yokohama.lg.jp,会議録,読めない,接続がサイトの側で切れる。会議録は自治体マップで読む,2026-12-25,未確認,
+名古屋市,www.chotatsu.city.nagoya.jp,契約・公報,読める,検索の画面まで確かめた。検索して結果を取り出せるかは未確認,2026-12-25,,
+大阪市,www.keiyaku.city.osaka.lg.jp,契約・公報,読めない,接続がサイトの側で切れる,2026-12-25,未確認,
+神戸市,nyusatsukekka.city.kobe.lg.jp,契約・公報,人が開く,robots.txt が全体を断っている,2026-12-25,未確認,
+神戸市,www.city.kobe.hyogo.dbsr.jp,会議録,人が開く,robots.txt が入口のほかを断っている。会議録は自治体マップで読む,2026-12-25,未確認,
+札幌市,www.ppi.city.sapporo.jp,契約・公報,読めない,応答が無く時間切れ,2026-12-25,未確認,
+札幌市,sapporo.gijiroku.com,会議録,人が開く,robots.txt が本文の置き場（/voices/cgi/）を断っている。会議録は自治体マップで読む,2026-12-25,未確認,
+川崎市,keiyaku.city.kawasaki.jp,契約・公報,読める,検索の画面まで確かめた。検索して結果を取り出せるかは未確認,2026-12-25,,
+川崎市,www13.gijiroku.com,会議録,人が開く,robots.txt が本文の置き場（/voices/cgi/）を断っている。会議録は自治体マップで読む,2026-12-25,未確認,
+岡山市,keiyaku.city.okayama.jp,契約・公報,読める,検索の画面まで確かめた。検索して結果を取り出せるかは未確認,2026-12-25,,
+広島市,ppi.keiyaku.city.hiroshima.lg.jp,契約・公報,読める,検索の画面まで確かめた。検索して結果を取り出せるかは未確認,2026-12-25,,
+北九州市,ssl.city.kitakyushu.lg.jp,市の資料（PDF）,読める,,2026-12-25,,
+北九州市,kitakyushu-city01.viewer.kintoneapp.com,契約・公報,人が開く,robots.txt が全体を断っている,2026-12-25,見られる,2026-12-25
+福岡市,keiyaku.city.fukuoka.lg.jp,契約・公報,読める,,2026-12-25,,
+品川区,gikai.city.shinagawa.tokyo.jp,議会の資料,読める,,2026-12-25,,
+仙台市・盛岡市,www.epi-cloud.fwd.ne.jp,契約・公報（共同利用）,読める,検索の画面まで確かめた。検索して結果を取り出せるかは未確認,2026-12-25,,
+鴻巣市など埼玉県内,ebidjk2.ebid2.pref.saitama.lg.jp,契約・公報（共同利用）,読める,1 回目は接続が切れ、やり直すと開けた。検索して結果を取り出せるかは未確認,2026-12-25,,
+佐倉市など千葉県内,www.chiba-ep-bis.supercals.jp,契約・公報（共同利用）,読めない,入札の案内のページは開けるが、入口は別のドメイン（chibaepportal.supercals.jp）へ移る。そちらは許可していない,2026-12-25,未確認,
+世田谷区など都内,www.e-tokyo.lg.jp,契約・公報（共同利用）,人が開く,robots.txt が入口のほかを断っている,2026-12-25,未確認,
+海老名市など神奈川県内,ebid-joho.e-kanagawa.lg.jp,契約・公報（共同利用）,読める,検索の画面まで確かめた。検索して結果を取り出せるかは未確認,2026-12-25,,
+高松市,dennyu.pref.kagawa.lg.jp,契約・公報（共同利用）,読める,検索の画面まで確かめた。検索して結果を取り出せるかは未確認,2026-12-25,,
